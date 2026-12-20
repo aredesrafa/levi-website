@@ -3,6 +3,8 @@
   "page.description": "O Levi grava suas reuniões, escreve quem disse o quê e guarda os slides ao lado da fala. No seu Mac, grátis, sem bot e sem conta.",
   "nav.home": "Levi, início",
   "nav.language": "Idioma",
+  "nav.dark": "Mudar para o escuro",
+  "nav.light": "Mudar para o claro",
   "nav.suggest": "Ler em português",
   "get": "Baixar na Mac App Store",
   "get.short": "Baixar",
@@ -19,12 +21,16 @@
   "start.alt": "A lista de reuniões do Levi com a gravação automática ligada e uma gravação em andamento no topo.",
 
   "slides.h2": "O slide, ao lado do que foi dito",
-  "slides.p": "Ligue a captura de slides, e o Levi guarda os slides da chamada ao lado do que foi falado sobre eles.",
+  "slides.p": "Ligue uma vez e o resto é automático. O Levi percebe quando alguém está apresentando, guarda o slide quando ele muda e o põe ao lado do que foi dito.",
   "slides.alt": "A aba Slides de uma reunião: um cronograma à esquerda e o que foi dito sobre ele à direita.",
 
   "search.h2": "Ache em qualquer reunião",
   "search.p": "Digite uma palavra e veja todas as reuniões em que ela apareceu, com a frase em volta.",
   "search.alt": "Resultado de busca no Levi: a palavra “balcão” marcada em frases de seis reuniões.",
+
+  "spoken.h2": "Reuniões em sete idiomas",
+  "spoken.p": "O Levi transcreve todos eles e descobre sozinho qual está sendo falado. Os menus do app também existem em alemão.",
+  "spoken.list": "Português, English, Español, Français, Italiano, Русский, Українська",
 
   "files.h2": "Sem bot. Sem conta. Os arquivos são seus.",
   "files.p": "Ninguém a mais entra na chamada. O Levi grava e transcreve no seu Mac, e cada reunião vira uma pasta que você pode abrir, mover ou apagar.",
@@ -98,7 +104,7 @@
   "privacy.s6.h2": "Sem análises, sem relatórios de falhas, sem rastreamento",
   "privacy.s6.p": "O Levi Recorder não inclui nenhum SDK de análise, biblioteca de relatório de falhas ou framework de rastreamento de terceiros. Não sabemos quantas vezes você abriu o app, quais recursos usa ou se encontrou algum erro. Essa é uma escolha deliberada — adicionar esse tipo de instrumentação significaria enviar dados do seu dispositivo, o que contradiz o propósito inteiro do produto. Se você encontrar um bug e quiser nos contar, a página de contato existe exatamente para isso.",
   "privacy.s10.h2": "Este site",
-  "privacy.s10.p1": "Tudo o que está acima é sobre o app. Este site é outra coisa, então aqui está o que ele faz. Não há análise de visitas, rastreadores de anúncio nem cookies nossos. Ele é hospedado no GitHub Pages, que recebe o seu endereço IP, como qualquer servidor da web. A página de contato também carrega uma verificação da Cloudflare, que o recebe do mesmo modo.",
+  "privacy.s10.p1": "Tudo o que está acima é sobre o app. Este site é outra coisa, então aqui está o que ele faz. Não há análise de visitas, rastreadores de anúncio nem cookies nossos. Se você trocar entre claro e escuro, o seu navegador lembra a escolha; ela não é enviada para nós. Ele é hospedado no GitHub Pages, que recebe o seu endereço IP, como qualquer servidor da web. A página de contato também carrega uma verificação da Cloudflare, que o recebe do mesmo modo.",
   "privacy.s10.p2": "Se você nos escrever pelo formulário de contato, recebemos seu nome, seu e-mail e sua mensagem, e usamos isso só para responder. A Cloudflare verifica se o formulário foi enviado por uma pessoa e limita quantas mensagens vêm de um mesmo endereço IP, guardando essa contagem por um dia. O Resend entrega a mensagem na nossa caixa de entrada. Para apagar uma mensagem, é só pedir.",
   "privacy.s7.h2": "Crianças",
   "privacy.s7.p": "O Levi Recorder não é direcionado a crianças e não coletamos intencionalmente informações de ninguém com menos de 13 anos. Como o app não coleta nenhuma informação pessoal, isso é principalmente uma formalidade — mas vale deixar claro.",

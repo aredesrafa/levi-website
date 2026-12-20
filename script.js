@@ -1,5 +1,34 @@
 /* Levi: shared by every page. The pages are complete without it. */
 
+// Light and dark follow the system. The button overrides that, and choosing what
+// the system already uses goes back to following it.
+const root = document.documentElement;
+const system = matchMedia('(prefers-color-scheme: dark)');
+const currentTheme = () => root.dataset.theme || (system.matches ? 'dark' : 'light');
+const themeButton = document.querySelector('.theme');
+function themeChanged() {
+  themeButton.setAttribute('aria-label', themeButton.dataset[currentTheme() === 'dark' ? 'light' : 'dark']);
+  themeButton.title = themeButton.getAttribute('aria-label');
+  document.dispatchEvent(new Event('themechange'));
+}
+themeButton.addEventListener('click', () => {
+  const next = currentTheme() === 'dark' ? 'light' : 'dark', asSystem = next === (system.matches ? 'dark' : 'light');
+  if (asSystem) delete root.dataset.theme; else root.dataset.theme = next;
+  try { asSystem ? localStorage.removeItem('theme') : localStorage.setItem('theme', next); } catch {}
+  themeChanged();
+});
+system.addEventListener('change', themeChanged);
+// Another tab changed it, or the browser brought back a page from before the change.
+const reread = () => {
+  let saved; try { saved = localStorage.getItem('theme'); } catch { return; }
+  if (saved === 'light' || saved === 'dark') root.dataset.theme = saved; else delete root.dataset.theme;
+  themeChanged();
+};
+addEventListener('storage', reread);
+addEventListener('pageshow', (e) => { if (e.persisted) reread(); });
+themeButton.hidden = false;
+themeChanged();
+
 // App Store campaign: ?ct= (and the optional ?pt=) on the landing address
 // replaces the default ct=website on every store link, so App Store Connect
 // credits the install to that campaign.

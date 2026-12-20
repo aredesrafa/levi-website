@@ -20,6 +20,11 @@ const esc = (s) => s.replace(/&(?!\w+;)/g, '&amp;').replace(/</g, '&lt;').replac
 const asset = (path) => `/${path}?v=${createHash('sha256').update(readFileSync(path)).digest('hex').slice(0, 8)}`;
 const wordmark = readFileSync('assets/levi.svg', 'utf8').replace(/ style="[^"]*"/g, '').replace(/fill="white"/g, 'fill="currentColor"').replace('<svg', '<svg aria-hidden="true"').replace(/\n/g, '');
 
+const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+// Both versions are in the page and CSS shows one. Lazy images that are not shown are never downloaded.
+const themed = (light, dark, rest) => [['light', light], ['dark', dark]].map(([theme, src]) => `<img class="on-${theme}" src="${src}" ${rest} loading="lazy">`).join('');
+const icon = themed(asset('assets/icon-dark.webp'), asset('assets/icon-light.webp'), 'width="320" height="320" alt=""');
+
 const url = (lang, page) => `/${lang.dir}${PAGES[page][1]}`;
 
 function layout(lang, page, title, description, body, script = '') {
@@ -29,6 +34,12 @@ function layout(lang, page, title, description, body, script = '') {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Before the first paint: the saved choice, if there is one. Without it, CSS follows the system.
+    try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}${page === 'home' ? `
+    // The opening image is the largest thing on the page: start on the right one at once.
+    document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'image', fetchPriority: 'high', href: (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? '${asset(`assets/shots/${lang.code}/hero-dark.webp`)}' : '${asset(`assets/shots/${lang.code}/hero.webp`)}' }));` : ''}
+  </script>
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${here}">
@@ -52,8 +63,9 @@ ${LANGS.map((l) => `  <link rel="alternate" hreflang="${l.code}" href="${SITE}${
 </head>
 <body>
   <header class="top wrap">
-    <a class="wordmark" href="${url(lang, 'home')}" aria-label="${esc(t['nav.home'])}">${wordmark}</a>
+    <a class="wordmark" href="${url(lang, 'home')}" aria-label="${esc(t['nav.home'])}">${icon}${wordmark}</a>
     <a class="suggest" hidden></a>
+    <button class="theme" type="button" data-dark="${esc(t['nav.dark'])}" data-light="${esc(t['nav.light'])}" hidden><span class="on-light">${svg('M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z')}</span><span class="on-dark">${svg('M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4')}</span></button>
     <details class="langs">
       <summary aria-label="${esc(t['nav.language'])}: ${lang.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>${lang.name}</span></summary>
       <ul>
@@ -87,7 +99,10 @@ const get = (lang, { t } = lang, store = `<a class="btn store" href="${STORE}">$
           <button class="btn share" type="button" data-copied="${esc(t['share.copied'])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5M6 11H5v10h14V11h-1"/></svg><span>${t.share}</span></button>
           <p>${t.req}</p>
         </div>`;
-const shot = (lang, name, eager) => `<img src="${asset(`assets/shots/${lang.code}/${name}.webp`)}" width="2332" height="1654" alt="${esc(lang.t[name + '.alt'])}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+const shot = (lang, name) => themed(asset(`assets/shots/${lang.code}/${name}.webp`), asset(`assets/shots/${lang.code}/${name}-dark.webp`), `width="2332" height="1654" alt="${esc(lang.t[name + '.alt'])}"`);
+
+// What Levi 2.0 transcribes. The model claims more; only these are offered and tested.
+const SPOKEN = { English: 'en', Português: 'pt', Español: 'es', Français: 'fr', Italiano: 'it', Русский: 'ru', Українська: 'uk' };
 
 function home(lang) {
   const { t } = lang;
@@ -97,8 +112,7 @@ function home(lang) {
       <div class="stage">${shot(lang, name)}</div>
     </section>`;
   const faq = [1, 2, 3, 4].map((n) => `        <div><dt>${t['faq.q' + n]}</dt><dd>${t['faq.a' + n]}</dd></div>`).join('\n');
-  const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-  const folder = icon('M3 6.5h6.5l2 2.5H21v10.5H3z'), audio = icon('M4 10v4M8 7v10M12 4v16M16 8v8M20 10.5v3'), text = icon('M5 6h14M5 10h14M5 14h14M5 18h8');
+  const folder = svg('M3 6.5h6.5l2 2.5H21v10.5H3z'), audio = svg('M4 10v4M8 7v10M12 4v16M16 8v8M20 10.5v3'), text = svg('M5 6h14M5 10h14M5 14h14M5 18h8');
   return layout(lang, 'home', t['page.title'], t['page.description'], `
     <section class="hero">
       <div class="wrap intro">
@@ -108,9 +122,16 @@ function home(lang) {
           ${get(lang, lang, badge(lang))}
         </div>
       </div>
-      <div class="stage">${shot(lang, 'hero', true)}</div>
+      <div class="stage">${shot(lang, 'hero')}</div>
     </section>
 ${['start', 'slides', 'search'].map(scene).join('\n')}
+
+    <section class="spoken wrap">
+      <div class="say"><h2>${t['spoken.h2']}</h2><p>${t['spoken.p']}</p></div>
+      <ul>
+${t['spoken.list'].split(', ').map((name) => `        <li lang="${SPOKEN[name]}">${name}</li>`).join('\n')}
+      </ul>
+    </section>
 
     <section class="yours wrap">
       <div class="pair">
@@ -143,7 +164,7 @@ ${faq}
     </section>
 
     <section class="last wrap">
-      <img src="/assets/icon.webp" width="320" height="318" alt="">
+      ${icon}
       <h2>${t['hero.free']}</h2>
       ${get(lang)}
     </section>`);
@@ -165,7 +186,7 @@ ${['feedback', 'support', 'contact'].map((k, i) => `          <label><input type
         <label>${f('email_label')}<input type="email" name="email" autocomplete="email" required></label>
         <label>${f('msg_label')}<textarea name="message" rows="6" placeholder="${esc(f('msg_placeholder'))}" required></textarea></label>
         <!-- Turnstile widget "levirecorder-contact". The site key is public; the matching secret is the Worker's TURNSTILE_SECRET_KEY. -->
-        <div class="cf-turnstile" data-sitekey="0x4AAAAAAEFKp-Z23LwCv19W" data-theme="light" data-action="contact"></div>
+        <div id="turnstile" data-sitekey="0x4AAAAAAEFKp-Z23LwCv19W" data-action="contact"></div>
         <p class="error" id="formError" role="alert" hidden></p>
         <button type="submit" class="btn">${f('submit')}</button>
         <p class="note">${f('note')}</p>
@@ -177,7 +198,7 @@ ${['feedback', 'support', 'contact'].map((k, i) => `          <label><input type
       </div>
     </div>`, `
   <script src="${asset('contact.js')}" defer></script>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>`);
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&amp;onload=renderTurnstile" defer></script>`);
 }
 
 function privacy(lang) {

@@ -1,5 +1,6 @@
 // Renders the site images from the real Levi window page, with invented meetings.
 // Usage: node tools/shots.mjs [en,pt,es,fr,it] [hero,start,slides,search,styles,og]
+// The four windows also come as hero-dark, start-dark, slides-dark and search-dark.
 //
 // The page comes from a git tag of the app repo, read without touching its
 // checkout; meetings, slides and store titles come from levi-marketing/capturas.
@@ -33,6 +34,8 @@ const SHOTS = {
   slides: { prepare: `document.querySelector('#modes [data-m=slides]').click(); setTimeout(() => { const rs = document.querySelector('#rs'), [before, target] = document.querySelectorAll('#body .sr'); before.style.visibility = 'hidden'; rs.scrollTop += target.getBoundingClientRect().top - rs.getBoundingClientRect().top - 62; }, 150)` },
   search: { list: true, search: true },
 };
+// The same four windows for the dark version of the site.
+for (const name of Object.keys(SHOTS)) SHOTS[name + '-dark'] = { ...SHOTS[name], theme: 'dark' };
 const MOSAIC = [['retro', 'dark'], ['ink', 'dark'], ['vapor', 'light'], ['terminal', 'dark'], ['terminal', 'dark'], ['vapor', 'dark'], ['retro', 'light'], ['ink', 'light'], ['brutal', 'light'], ['ink', 'light'], ['retro', 'dark'], ['vapor', 'light'], ['brutal', 'light'], ['ink', 'dark'], ['terminal', 'dark'], ['retro', 'light']];
 
 /* ---------- what the app would answer to the page ---------- */

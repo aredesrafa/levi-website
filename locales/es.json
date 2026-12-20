@@ -3,6 +3,8 @@
   "page.description": "Levi graba tus reuniones, escribe quién dijo qué y guarda las diapositivas junto a lo que se dijo. En tu Mac, gratis, sin bot y sin cuenta.",
   "nav.home": "Levi, inicio",
   "nav.language": "Idioma",
+  "nav.dark": "Cambiar a oscuro",
+  "nav.light": "Cambiar a claro",
   "nav.suggest": "Leer en español",
   "get": "Consíguelo en el Mac App Store",
   "get.short": "Descargar",
@@ -19,12 +21,16 @@
   "start.alt": "La lista de reuniones de Levi con la grabación automática activada y una grabación en curso arriba.",
 
   "slides.h2": "La diapositiva, junto a lo que se dijo",
-  "slides.p": "Activa la captura de diapositivas y Levi guarda las de la llamada junto a lo que se habló sobre ellas.",
+  "slides.p": "Actívala una vez y lo demás es automático. Levi nota cuándo alguien está presentando, guarda la diapositiva cuando cambia y la pone junto a lo que se dijo.",
   "slides.alt": "La pestaña Diapositivas de una reunión: un calendario a la izquierda y lo que se dijo sobre él a la derecha.",
 
   "search.h2": "Encuéntralo en cualquier reunión",
   "search.p": "Escribe una palabra y verás todas las reuniones en las que apareció, con la frase que la rodea.",
   "search.alt": "Resultados de búsqueda en Levi: la palabra «mostrador» resaltada en frases de seis reuniones.",
+
+  "spoken.h2": "Reuniones en siete idiomas",
+  "spoken.p": "Levi los transcribe todos y averigua por sí solo cuál se está hablando. Los menús de la app también están en alemán.",
+  "spoken.list": "Español, English, Português, Français, Italiano, Русский, Українська",
 
   "files.h2": "Sin bot. Sin cuenta. Tus archivos.",
   "files.p": "Nadie más entra en la llamada. Levi graba y transcribe en tu Mac, y cada reunión se convierte en una carpeta que puedes abrir, mover o borrar.",
@@ -98,7 +104,7 @@
   "privacy.s6.h2": "Sin analíticas, sin informes de errores, sin rastreo",
   "privacy.s6.p": "Levi Recorder no incluye ningún SDK de analíticas, biblioteca de informes de errores ni framework de rastreo de terceros. No sabemos cuántas veces has abierto la app, qué funciones usas ni si encontraste un error. Esta es una decisión deliberada — añadir ese tipo de instrumentación significaría enviar datos fuera de tu dispositivo, lo que contradice el propósito del producto. Si encuentras un error y quieres informarnos, la página de contacto está ahí exactamente para eso.",
   "privacy.s10.h2": "Este sitio web",
-  "privacy.s10.p1": "Todo lo anterior trata sobre la app. Este sitio es otra cosa, así que esto es lo que hace. No tiene analítica, rastreadores publicitarios ni cookies nuestras. Está alojado en GitHub Pages, que recibe tu dirección IP, como cualquier servidor web. La página de contacto también carga una verificación de Cloudflare, que la recibe igualmente.",
+  "privacy.s10.p1": "Todo lo anterior trata sobre la app. Este sitio es otra cosa, así que esto es lo que hace. No tiene analítica, rastreadores publicitarios ni cookies nuestras. Si cambias entre claro y oscuro, tu navegador recuerda la elección; no se nos envía. Está alojado en GitHub Pages, que recibe tu dirección IP, como cualquier servidor web. La página de contacto también carga una verificación de Cloudflare, que la recibe igualmente.",
   "privacy.s10.p2": "Si nos escribes por el formulario de contacto, recibimos tu nombre, tu correo y tu mensaje, y los usamos solo para responderte. Cloudflare comprueba que el formulario lo envió una persona y limita cuántos mensajes llegan desde una misma dirección IP, guardando ese recuento durante un día. Resend entrega el mensaje en nuestro buzón. Para borrar un mensaje, basta con pedirlo.",
   "privacy.s7.h2": "Menores de edad",
   "privacy.s7.p": "Levi Recorder no está dirigido a menores de edad y no recopilamos conscientemente ninguna información de personas menores de 13 años. Dado que la app no recopila ninguna información personal, esto es principalmente una formalidad — pero vale la pena dejarlo claro.",

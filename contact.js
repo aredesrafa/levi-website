@@ -4,6 +4,18 @@ const error = document.getElementById('formError');
 const submit = form.querySelector('[type=submit]');
 const label = submit.textContent;
 
+// Cloudflare's check, in the theme of the page. It calls this when it is ready.
+const box = document.getElementById('turnstile');
+let widget, shown;
+window.renderTurnstile = () => {
+  const theme = currentTheme();
+  if (!window.turnstile || theme === shown) return;
+  if (widget) turnstile.remove(widget);
+  shown = theme;
+  widget = turnstile.render(box, { sitekey: box.dataset.sitekey, action: box.dataset.action, theme });
+};
+document.addEventListener('themechange', window.renderTurnstile);
+
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const missing = [...form.querySelectorAll('[required]')].filter((field) => {
@@ -29,7 +41,7 @@ form.addEventListener('submit', async (e) => {
   if (failure) {
     error.textContent = failure;
     error.hidden = false;
-    window.turnstile?.reset(); // tokens are single-use
+    if (widget) turnstile.reset(widget); // tokens are single-use
     return;
   }
   form.hidden = true;

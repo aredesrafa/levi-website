@@ -33,7 +33,7 @@ site has, the header offers a link to it.
 meetings, in the five languages:
 
 ```bash
-node tools/shots.mjs              # everything, about two minutes
+node tools/shots.mjs              # everything, about three minutes
 node tools/shots.mjs pt hero,og   # one language, some images
 node build.mjs                    # afterwards: image addresses carry a hash
 ```
@@ -42,6 +42,13 @@ It reads the page from a git tag of the `levi` repo (`LEVI_TAG`, default
 `mac-2.0.0-28`) and the meetings from `levi-marketing/capturas`, both expected
 under `~/Developer/LABS` (`LABS` changes that). It needs Google Chrome and
 `cwebp`. Show only what the published version of the app has.
+
+### Light and dark
+
+The pages follow the system. The button in the header overrides that, and the
+choice stays in the browser (`localStorage.theme`), as the privacy policy says;
+choosing what the system already uses clears it. The window images exist in both
+versions and only the one shown is downloaded.
 
 ### Rules of the content
 
@@ -53,6 +60,10 @@ under `~/Developer/LABS` (`LABS` changes that). It needs Google Chrome and
   `toolbox.marketingtools.apple.com`. Do not redraw them. Apple asks for one per
   layout, at least 40px tall, with a quarter of the height free around it and the
   credit line in the footer; that is why the closing button is plain text.
+- Transcription covers seven languages (Portuguese, English, Spanish, French,
+  Italian, Russian, Ukrainian). German is only in the app's menus.
+- Slide capture is off until the person turns it on, and may miss slides with
+  little text or very quick ones: never promise "every slide".
 - In Portuguese, "bot", never "robô".
 
 ## Local development

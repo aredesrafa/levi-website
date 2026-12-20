@@ -3,6 +3,8 @@
   "page.description": "Levi enregistre vos réunions, écrit qui a dit quoi et garde les diapos à côté des paroles. Sur votre Mac, gratuit, sans bot et sans compte.",
   "nav.home": "Levi, accueil",
   "nav.language": "Langue",
+  "nav.dark": "Passer en sombre",
+  "nav.light": "Passer en clair",
   "nav.suggest": "Lire en français",
   "get": "Télécharger dans le Mac App Store",
   "get.short": "Télécharger",
@@ -19,12 +21,16 @@
   "start.alt": "La liste des réunions de Levi avec l’enregistrement automatique activé et un enregistrement en cours en haut.",
 
   "slides.h2": "La diapo, à côté de ce qui a été dit",
-  "slides.p": "Activez la capture des diapositives : Levi garde celles de l’appel à côté de ce qui a été dit à leur sujet.",
+  "slides.p": "Activez-la une fois, le reste est automatique. Levi remarque quand quelqu’un fait une présentation, garde la diapositive quand elle change et la place à côté de ce qui a été dit.",
   "slides.alt": "L’onglet Diapositives d’une réunion : un planning à gauche et ce qui en a été dit à droite.",
 
   "search.h2": "Retrouvez-le dans toutes vos réunions",
   "search.p": "Tapez un mot pour voir toutes les réunions où il est apparu, avec la phrase autour.",
   "search.alt": "Résultats de recherche dans Levi : le mot « comptoir » surligné dans des phrases de six réunions.",
+
+  "spoken.h2": "Des réunions en sept langues",
+  "spoken.p": "Levi les transcrit toutes et reconnaît tout seul celle qui est parlée. Les menus de l’app existent aussi en allemand.",
+  "spoken.list": "Français, English, Português, Español, Italiano, Русский, Українська",
 
   "files.h2": "Sans bot. Sans compte. Vos fichiers.",
   "files.p": "Personne de plus ne rejoint l’appel. Levi enregistre et transcrit sur votre Mac, et chaque réunion devient un dossier que vous pouvez ouvrir, déplacer ou supprimer.",
@@ -98,7 +104,7 @@
   "privacy.s6.h2": "Pas d'analyses, pas de signalement de crash, pas de suivi",
   "privacy.s6.p": "Levi Recorder n'inclut aucun SDK d'analyse, de bibliothèque de rapport de crash ou de cadre de suivi tiers. Nous ne savons pas combien de fois vous avez ouvert l'application, quelles fonctionnalités vous utilisez, ni si vous avez rencontré une erreur. C'est un choix délibéré : ajouter ce type d'instrumentation signifierait envoyer des données depuis votre appareil, ce qui contredit le principe même du produit. Si vous rencontrez un bug et que vous souhaitez nous en informer, la page de contact est là exactement pour cela.",
   "privacy.s10.h2": "Ce site web",
-  "privacy.s10.p1": "Tout ce qui précède concerne l’app. Ce site est autre chose, voici donc ce qu’il fait. Il n’a ni mesure d’audience, ni traceur publicitaire, ni cookie de notre part. Il est hébergé sur GitHub Pages, qui reçoit votre adresse IP, comme tout serveur web. La page de contact charge aussi une vérification de Cloudflare, qui la reçoit également.",
+  "privacy.s10.p1": "Tout ce qui précède concerne l’app. Ce site est autre chose, voici donc ce qu’il fait. Il n’a ni mesure d’audience, ni traceur publicitaire, ni cookie de notre part. Si vous passez du clair au sombre, votre navigateur retient ce choix ; il ne nous est pas envoyé. Il est hébergé sur GitHub Pages, qui reçoit votre adresse IP, comme tout serveur web. La page de contact charge aussi une vérification de Cloudflare, qui la reçoit également.",
   "privacy.s10.p2": "Si vous nous écrivez via le formulaire de contact, nous recevons votre nom, votre e-mail et votre message, et nous les utilisons uniquement pour vous répondre. Cloudflare vérifie que le formulaire a été envoyé par une personne et limite le nombre de messages venant d’une même adresse IP, en conservant ce décompte pendant un jour. Resend remet le message dans notre boîte. Pour faire supprimer un message, il suffit de le demander.",
   "privacy.s7.h2": "Enfants",
   "privacy.s7.p": "Levi Recorder ne s'adresse pas aux enfants et nous ne collectons sciemment aucune information auprès de personnes de moins de 13 ans. Étant donné que l’app ne collecte aucune information personnelle, il s'agit principalement d'une formalité, mais il est bon de le préciser clairement.",
