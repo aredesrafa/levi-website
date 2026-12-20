@@ -4,19 +4,18 @@
 
   "nav.features": "Funzionalità",
   "nav.how": "Come funziona",
-  "nav.pricing": "Prezzi",
   "nav.privacy": "Privacy",
   "nav.contact": "Contatti",
   "nav.download": "Download",
   "mobile.download": "Scarica sul Mac App Store",
 
-  "hero.badge": "Mac App Store · Prova gratuita",
+  "hero.badge": "Mac App Store · Gratis",
   "hero.headline": "Registra riunioni.<br><span class=\"hero-orange\">Trascrivi localmente.</span>",
   "hero.sub": "Un registratore nativo per la barra dei menu del Mac per microfono + audio di sistema. Nessun bot, nessun account cloud, nessun abbonamento mensile.",
   "hero.pill1": "Entrambe le parti registrate",
   "hero.pill2": "Modalità Automatica",
   "hero.pill3": "Trascrizioni locali",
-  "hero.pill4": "Pro una tantum",
+  "hero.pill4": "Gratis, senza limiti",
   "hero.download": "Scarica sul Mac App Store",
   "hero.compat": "Funziona con Zoom, Google Meet, Teams, Slack, Discord e qualsiasi app VoIP",
 
@@ -25,7 +24,7 @@
   "belt.transcripts": "Trascrizioni locali",
   "belt.noise": "Riduzione del rumore",
   "belt.cloud": "Nessun cloud",
-  "belt.pro": "Pro una tantum",
+  "belt.pro": "Gratis, senza limiti",
 
   "features.header.h2": "Un solo lavoro, <span class=\"orange\">fatto bene.</span>",
   "features.header.p": "Tutto ciò che ti serve da un registratore di riunioni. Niente di superfluo.",
@@ -39,9 +38,9 @@
   "feat4.h3": "Riduzione del rumore",
   "feat4.p": "Ripulisce le registrazioni sul dispositivo senza alcun caricamento sul cloud. Sfondo più silenzioso, audio più chiaro da entrambe le parti.",
   "feat5.h3": "Nessun bot, nessun cloud",
-  "feat5.p": "La registrazione e la trascrizione avvengono interamente sul tuo Mac. Niente viene mai inviato a nessun server.",
+  "feat5.p": "Registrazione e trascrizione avvengono interamente sul tuo Mac. Il tuo audio non viene inviato a nessun server.",
   "feat6.h3": "Non intralcia",
-  "feat6.p": "Una minuscola icona nella barra dei menu. Nessuna finestra principale, nessun ingombro nel Dock, nessuna notifica costante. A differenza di Granola, Notion o Krisp, Levi non interferisce con il tuo flusso di lavoro.",
+  "feat6.p": "Una piccola icona nella barra dei menu e una finestra che si apre quando vuoi trovare e rileggere una riunione. Nessuna notifica continua.",
 
   "how.header.h2": "Come funziona.",
   "how.header.p": "Tre passaggi. Nessuna configurazione, nessuna dashboard.",
@@ -63,38 +62,15 @@
   "privacy_section.tag3": "L'audio rimane sul tuo Mac",
   "privacy_section.tag4": "Funziona con Claude, Gemini, GPT",
 
-  "pricing.header.h2": "Prezzi semplici.",
-  "pricing.header.p": "Inizia gratis. Paga una sola volta se ti serve di più.",
-
-  "pricing.free.tier": "Gratis",
-  "pricing.free.tagline": "5 ore di registrazione e trascrizione automatiche. Dopodiché, la registrazione manuale e la riduzione del rumore restano gratuite per sempre.",
-  "pricing.free.li1": "5 ore Modalità Automatica + trascrizione",
-  "pricing.free.li2": "Registrazione manuale — illimitata, per sempre",
-  "pricing.free.li3": "Riduzione del rumore — gratis per sempre",
-  "pricing.free.li4": "Microfono + audio di sistema",
-  "pricing.free.btn": "Scarica gratis",
-
-  "pricing.pro.badge": "Pro",
-  "pricing.pro.tier": "Levi Pro",
-  "pricing.pro.price_note": "una tantum",
-  "pricing.pro.tagline": "Registrazione e trascrizione automatiche illimitate con etichette degli speaker. Nessun abbonamento, mai.",
-  "pricing.pro.li1": "Modalità Automatica illimitata",
-  "pricing.pro.li2": "Trascrizione illimitata",
-  "pricing.pro.li3": "Etichette degli speaker",
-  "pricing.pro.li4": "Riduzione del rumore",
-  "pricing.pro.li5": "Supporto prioritario",
-  "pricing.pro.btn": "Passa a Pro",
-  "pricing.pro.fine": "Nessun abbonamento. Paga una volta, possiedilo per sempre.",
-
   "cta.h2": "Non perdere mai ciò che è stato detto.",
-  "cta.p": "Scarica Levi Recorder e provalo gratis sul tuo Mac.",
+  "cta.p": "Scarica Levi Recorder, gratis per il tuo Mac.",
   "cta.btn": "Scarica sul Mac App Store",
-  "cta.fine": "macOS 14.4 o successivo · Gratuito con l'opzione di upgrade a Pro una tantum",
+  "cta.fine": "macOS 14.4 o successivo · chip Apple",
 
   "footer.privacy": "Informativa sulla Privacy",
   "footer.appstore": "Mac App Store",
   "footer.contact": "Contatti",
-  "footer.copy": "© 2025 Levi Recorder",
+  "footer.copy": "© 2026 Levi Recorder",
 
   "contact.page.title": "Contatti — Levi Recorder",
   "contact.page.description": "Contatta il team di Levi Recorder per feedback, supporto o richieste generiche.",
@@ -137,11 +113,12 @@
   "privacy.s3.p2": "Durante il download del modello, il tuo dispositivo si connette a un server di distribuzione dei contenuti per recuperare i file del modello. Nessuna informazione di identificazione personale viene inviata in tale richiesta: è un semplice download di un file, come qualsiasi altro aggiornamento software. Una volta che i modelli sono sul tuo computer, la questione è chiusa. Levi non comunica con l'esterno, non verifica la presenza di aggiornamenti in background e non invia dati di utilizzo da nessuna parte.",
 
   "privacy.s4.h2": "Acquisti e App Store",
-  "privacy.s4.p": "Levi Recorder è distribuito tramite l'App Store di Apple. Se passi a Levi Pro, tale transazione è gestita interamente da Apple. Non vediamo il numero della tua carta di credito, il tuo indirizzo di fatturazione o alcun dettaglio di pagamento. Apple elabora l'acquisto e conferma che hai diritto all'app: questo è tutto. Se hai domande su un addebito o su un rimborso, il supporto Apple è il posto giusto a cui rivolgersi.",
+  "privacy.s4.p": "Levi Recorder è gratis ed è distribuito sull’App Store di Apple. Nell’app per Mac non c’è nulla da acquistare. Se in passato hai comprato Levi Pro, Apple ha gestito quel pagamento e noi non abbiamo mai visto la tua carta né il tuo indirizzo. Per domande su quell’addebito, il posto giusto è l’assistenza Apple.",
 
   "privacy.s5.h2": "Autorizzazioni di macOS",
   "privacy.s5.p1": "Per poter funzionare, Levi Recorder chiede alcune autorizzazioni a macOS. Ha bisogno di accedere al microfono per registrare la tua voce e deve avere il permesso di usare l'audio di sistema per registrare l'interlocutore durante una chiamata. Entrambi sono prompt standard per la privacy di macOS: vedrai una finestra di dialogo la prima volta che Levi ne avrà bisogno e potrai revocarli in qualsiasi momento in Impostazioni di Sistema. Levi chiede anche l'accesso a qualsiasi cartella tu scelga come destinazione della registrazione e ricorda quella scelta usando un bookmark di sicurezza di macOS in modo da non doverti chiedere di nuovo il permesso.",
   "privacy.s5.p2": "Queste autorizzazioni esistono interamente sul tuo dispositivo. Concederle non dà a noi alcun accesso al tuo microfono o ai tuoi file: dà accesso all'app, che rimane confinata nella sandbox del tuo Mac.",
+  "privacy.s5.p3": "Due permessi sono facoltativi. Registrazione schermo si usa solo se attivi la cattura delle slide: mentre una riunione viene registrata, Levi conserva immagini della finestra della riunione quando la slide cambia, nella cartella di quella riunione. Calendario si usa solo se chiedi a Levi di dare alle riunioni il nome dei tuoi eventi, e viene letto sul tuo Mac. Se usi l’app Tomas e scegli lì una bacheca per Levi, Levi le consegna il testo, le slide e i dati della riunione, sullo stesso Mac, mai l’audio.",
 
   "privacy.s6.h2": "Nessuna analisi, nessuna segnalazione di arresti anomali, nessun tracciamento",
   "privacy.s6.p": "Levi Recorder non include alcun SDK per le analisi, alcuna libreria di segnalazione degli arresti anomali né alcun framework di tracciamento di terze parti. Non sappiamo quante volte hai aperto l'app, quali funzionalità usi o se hai riscontrato un errore. Questa è una scelta deliberata: aggiungere quel tipo di strumentazione significherebbe inviare dati dal tuo dispositivo, il che contraddice lo scopo stesso del prodotto. Se riscontri un bug e vuoi farcelo sapere, la pagina dei contatti serve esattamente a questo.",
