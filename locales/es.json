@@ -4,7 +4,7 @@
   "nav.home": "Levi, inicio",
   "nav.language": "Idioma",
   "nav.suggest": "Leer en español",
-  "get": "Descargar en la Mac App Store",
+  "get": "Consíguelo en el Mac App Store",
   "get.short": "Descargar",
   "share": "Enviar a mi Mac",
   "share.copied": "Enlace copiado",
@@ -53,6 +53,7 @@
   "footer.privacy": "Privacidad",
   "footer.contact": "Contacto",
   "footer.appstore": "Mac App Store",
+  "footer.apple": "Apple, el logotipo de Apple, Mac y Mac App Store son marcas de Apple Inc., registradas en EE. UU. y en otros países.",
 
   "contact.page.title": "Contacto — Levi Recorder",
   "contact.page.description": "Ponte en contacto con el equipo de Levi Recorder para comentarios, soporte o consultas generales.",

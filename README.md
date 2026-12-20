@@ -49,6 +49,10 @@ under `~/Developer/LABS` (`LABS` changes that). It needs Google Chrome and
   contact page. The font is served from `assets/fonts/`.
 - Do not promise that nothing ever leaves the Mac: the person may keep the
   folder in a service that syncs.
+- `assets/badges/` holds Apple's Mac App Store badges, from
+  `toolbox.marketingtools.apple.com`. Do not redraw them. Apple asks for one per
+  layout, at least 40px tall, with a quarter of the height free around it and the
+  credit line in the footer; that is why the closing button is plain text.
 - In Portuguese, "bot", never "robô".
 
 ## Local development

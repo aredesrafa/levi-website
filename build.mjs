@@ -72,7 +72,7 @@ ${body}
       <a href="${STORE}">${t['footer.appstore']}</a>
       <a href="${url(lang, 'privacy')}"${page === 'privacy' ? ' aria-current="page"' : ''}>${t['footer.privacy']}</a>
       <a href="${url(lang, 'contact')}"${page === 'contact' ? ' aria-current="page"' : ''}>${t['footer.contact']}</a>
-    </nav>
+    </nav>${page === 'home' ? `\n    <p>${t['footer.apple']}</p>` : ''}
   </footer>
 </body>
 </html>
@@ -80,8 +80,10 @@ ${body}
 }
 
 // On a phone the store button cannot install a Mac app, so CSS swaps it for sharing the link.
-const get = ({ t }) => `<div class="get">
-          <a class="btn store" href="${STORE}">${t.get}</a>
+// The badge is Apple's own artwork, untouched, and their rules allow one per layout: the opening has it.
+const badge = ({ code, t }) => `<a class="store badge" href="${STORE}"><img src="${asset(`assets/badges/${code}.svg`)}" width="219" height="56" alt="${esc(t.get)}"></a>`;
+const get = (lang, { t } = lang, store = `<a class="btn store" href="${STORE}">${t.get}</a>`) => `<div class="get">
+          ${store}
           <button class="btn share" type="button" data-copied="${esc(t['share.copied'])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5M6 11H5v10h14V11h-1"/></svg><span>${t.share}</span></button>
           <p>${t.req}</p>
         </div>`;
@@ -103,7 +105,7 @@ function home(lang) {
         <h1>${t['hero.h1']}</h1>
         <div class="offer">
           <p class="free">${t['hero.free']}</p>
-          ${get(lang)}
+          ${get(lang, lang, badge(lang))}
         </div>
       </div>
       <div class="stage">${shot(lang, 'hero', true)}</div>
