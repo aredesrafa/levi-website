@@ -158,7 +158,8 @@
   --btn-ink: var(--a-on-accent);
 }
 
-/* ---------- picker: the little windows of the app's settings ---------- */
+/* ---------- picker: the little windows of the app's settings ----------
+   Its names use only fonts the system has, so showing it downloads nothing. */
 .lk{--p:#f8f5ef;--i:#1a1611;--m:#b9b3a9;--a:#1a1611;display:block;background:
   linear-gradient(var(--a) 0 0) calc(100% - 8px) 7px/16px 6px no-repeat,linear-gradient(var(--m) 0 0) 0 19px/100% 1px no-repeat,
   linear-gradient(var(--i) 0 0) 10px 28px/46% 4px no-repeat,linear-gradient(var(--m) 0 0) 10px 37px/66% 3px no-repeat,linear-gradient(var(--m) 0 0) 10px 45px/58% 3px no-repeat,var(--p)}
@@ -176,10 +177,10 @@
 .looks [data-v=ink] .lk { box-shadow: inset 0 0 0 1px rgb(128 124 116 / .5); }
 [data-v=brutal] { --pick: "Inter Tight", system-ui, sans-serif; }
 .looks [data-v=brutal] span { font-weight: 900; }
-[data-v=terminal] { --pick: ui-monospace, "SF Mono", Menlo, "JetBrains Mono", monospace; }
-[data-v=vapor] { --pick: "Times New Roman", Times, "Levi Serif", serif; }
+[data-v=terminal] { --pick: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+[data-v=vapor] { --pick: "Times New Roman", Times, serif; }
 .looks [data-v=vapor] span { font-weight: 700; font-style: italic; font-size: 1.12em; }
-[data-v=retro] { --pick: Futura, "Century Gothic", Outfit, sans-serif; }
+[data-v=retro] { --pick: Futura, "Century Gothic", sans-serif; }
 .looks [data-v=retro] span { font-weight: 500; }
 .looks :is([data-v=brutal], [data-v=terminal], [data-v=vapor]) .lk { border-radius: 0; }
 

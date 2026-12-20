@@ -1,4 +1,4 @@
-Every font here is under the SIL Open Font License 1.1 (https://scripts.sil.org/OFL).
+Every font here is under the SIL Open Font License 1.1 (full text in OFL.txt).
 The files are subsets with the Latin characters the site uses.
 
 InterTight.woff2                Copyright The Inter Project Authors (https://github.com/rsms/inter)

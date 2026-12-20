@@ -51,6 +51,7 @@
     --stage: #f3f0ea;
     --on-stage: #191815;
     --on-stage-soft: #5d5a54;
+    --icon-edge: drop-shadow(0 0 .6px rgb(255 255 255 / .75));
     --error: #ff9a8f;
     --show-light: none;
     --show-dark: block;
