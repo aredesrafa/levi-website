@@ -18,21 +18,23 @@ const label = () => {
   radios.forEach((r) => { r.checked = r.value === (currentLook() || 'ink'); });
 };
 
-// The images of one style in one theme, downloaded once and ready to be shown.
+// The images of one style in one theme, downloaded once and kept ready. Resolves
+// when the ones on screen can be shown; the others keep coming meanwhile.
 const ready = new Map();
 function fetchShots(look, mode) {
-  if (!shots.length) return Promise.resolve();
-  const key = look + mode;
-  if (!ready.has(key)) {
-    const images = [...new Set(shots.map((i) => i.dataset.shot))].map((name) => Object.assign(new Image(), { src: shotURL(name, look, mode) }));
-    const all = Promise.all(images.map((i) => i.decode())).then(() => images);
-    all.catch(() => ready.delete(key));
-    ready.set(key, all);
-  }
-  return ready.get(key);
+  const near = new Set(shots.filter((i) => { const r = i.getBoundingClientRect(); return r.width && r.bottom > -200 && r.top < innerHeight + 200; }).map((i) => i.dataset.shot));
+  return Promise.all([...new Set(shots.map((i) => i.dataset.shot))].sort((a, b) => near.has(b) - near.has(a)).map((name) => {
+    const src = shotURL(name, look, mode);
+    if (!ready.has(src)) {
+      const image = Object.assign(new Image(), { src }), done = image.decode().then(() => image);
+      done.catch(() => ready.delete(src));
+      ready.set(src, done);
+    }
+    return near.has(name) && ready.get(src);
+  }));
 }
 
-// Changes everything at once, and only when the new images are ready: no empty
+// Changes everything at once, when the new images on screen are ready: no empty
 // window, none left in the old style. The picker stays where the person sees it.
 let turn = 0;
 const want = { look: currentLook(), theme: root.dataset.theme || '' };
