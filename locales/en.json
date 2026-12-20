@@ -43,8 +43,11 @@
   "ai.sample": "[Marina] 00:00\nGood morning! Today we lock the plan for our second store. I’ll start with the date, then the floor plan and the budget.\n\n[Leo] 00:41\nCan we still make March 6? The oven supplier asked for one more week.\n\n[Marina] 01:03\nWe can. The oven arrives on February 12 and the counter is ready before that, in January.",
 
   "styles.h2": "Pick your Levi",
-  "styles.p": "Ink, Brutal, Terminal, Vaporwave and Retrofuturism, in light or dark.",
-  "styles.alt": "Levi windows in all five styles, side by side.",
+  "look.ink": "Ink",
+  "look.brutal": "Brutal",
+  "look.terminal": "Terminal",
+  "look.vapor": "Vaporwave",
+  "look.retro": "Retrofuturism",
 
   "faq.h2": "Questions",
   "faq.q1": "Is it really free?",
@@ -104,7 +107,7 @@
   "privacy.s6.h2": "No analytics, no crash reporting, no tracking",
   "privacy.s6.p": "Levi Recorder does not include any analytics SDK, crash reporting library, or third-party tracking framework. We do not know how many times you have opened the app, which features you use, or whether you encountered an error. This is a deliberate choice — adding that kind of instrumentation would mean sending data off your device, which contradicts the whole point of the product. If you run into a bug and want to tell us about it, the contact page is there for exactly that.",
   "privacy.s10.h2": "This website",
-  "privacy.s10.p1": "Everything above is about the app. This site is a separate thing, so here is what it does. It has no analytics, no advertising trackers, and no cookies of ours. If you switch between light and dark, your browser remembers the choice; it is not sent to us. It is hosted on GitHub Pages, which receives your IP address, as any web server does. The contact page also loads a check from Cloudflare, which receives it too.",
+  "privacy.s10.p1": "Everything above is about the app. This site is a separate thing, so here is what it does. It has no analytics, no advertising trackers, and no cookies of ours. If you change the style of the site, or switch between light and dark, your browser remembers the choice; it is not sent to us. It is hosted on GitHub Pages, which receives your IP address, as any web server does. The contact page also loads a check from Cloudflare, which receives it too.",
   "privacy.s10.p2": "If you write to us through the contact form, we receive your name, your email address, and your message, and we use them only to reply. Cloudflare checks that the form was sent by a person and limits how many messages come from one IP address, keeping that count for a day. Resend delivers the message to our inbox. To have a message deleted, just ask.",
   "privacy.s7.h2": "Children",
   "privacy.s7.p": "Levi Recorder is not directed at children and we do not knowingly collect any information from anyone under 13. Given that the app collects no personal information at all, this is mostly a formality — but it is worth stating clearly.",

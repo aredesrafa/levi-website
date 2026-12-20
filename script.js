@@ -1,33 +1,90 @@
 /* Levi: shared by every page. The pages are complete without it. */
 
-// Light and dark follow the system. The button overrides that, and choosing what
-// the system already uses goes back to following it.
+// Two choices dress the site, and both stay in this browser.
+// Theme: follows the system until the button says otherwise; choosing what the
+// system already uses goes back to following it. Style: Ink, or one of the app's.
 const root = document.documentElement;
 const system = matchMedia('(prefers-color-scheme: dark)');
-const currentTheme = () => root.dataset.theme || (system.matches ? 'dark' : 'light');
+const currentTheme = () => root.dataset.mode;
+const currentLook = () => root.dataset.look || '';
 const themeButton = document.querySelector('.theme');
-function themeChanged() {
-  themeButton.setAttribute('aria-label', themeButton.dataset[currentTheme() === 'dark' ? 'light' : 'dark']);
-  themeButton.title = themeButton.getAttribute('aria-label');
-  document.dispatchEvent(new Event('themechange'));
+const radios = [...document.querySelectorAll('.looks input')];
+const picker = document.querySelector('.looks');
+const shots = [...document.querySelectorAll('img[data-shot]')];
+const save = (key, value) => { try { value ? localStorage.setItem(key, value) : localStorage.removeItem(key); } catch {} };
+const label = () => {
+  themeButton.title = themeButton.dataset[currentTheme() === 'dark' ? 'light' : 'dark'];
+  themeButton.setAttribute('aria-label', themeButton.title);
+  radios.forEach((r) => { r.checked = r.value === (currentLook() || 'ink'); });
+};
+
+// The images of one style in one theme, downloaded once and ready to be shown.
+const ready = new Map();
+function fetchShots(look, mode) {
+  if (!shots.length) return Promise.resolve();
+  const key = look + mode;
+  if (!ready.has(key)) {
+    const images = [...new Set(shots.map((i) => i.dataset.shot))].map((name) => Object.assign(new Image(), { src: shotURL(name, look, mode) }));
+    const all = Promise.all(images.map((i) => i.decode())).then(() => images);
+    all.catch(() => ready.delete(key));
+    ready.set(key, all);
+  }
+  return ready.get(key);
 }
+
+// Changes everything at once, and only when the new images are ready: no empty
+// window, none left in the old style. The picker stays where the person sees it.
+let turn = 0;
+const want = { look: currentLook(), theme: root.dataset.theme || '' };
+async function wear(choice) {
+  const { look, theme } = Object.assign(want, choice), mine = ++turn, mode = theme || (system.matches ? 'dark' : 'light');
+  const option = radios.find((r) => r.value === (look || 'ink'))?.parentElement;
+  const waiting = setTimeout(() => option?.setAttribute('aria-busy', 'true'), 150);
+  try { await fetchShots(look, mode); } catch { if (mine === turn) { Object.assign(want, { look: currentLook(), theme: root.dataset.theme || '' }); label(); } return; } finally { clearTimeout(waiting); option?.removeAttribute('aria-busy'); }
+  if (mine !== turn) return;
+  save('look', look);
+  save('theme', theme);
+  const change = () => {
+    const before = picker.getBoundingClientRect(), inView = before.bottom > 0 && before.top < innerHeight;
+    if (theme) root.dataset.theme = theme; else delete root.dataset.theme;
+    if (look) root.dataset.look = look; else delete root.dataset.look;
+    root.dataset.mode = mode;
+    shots.forEach((i) => { i.src = shotURL(i.dataset.shot, look, i.dataset.mode); });
+    label();
+    if (inView) scrollBy({ top: picker.getBoundingClientRect().top - before.top, behavior: 'instant' });
+    document.dispatchEvent(new Event('themechange'));
+  };
+  if (document.startViewTransition && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.startViewTransition(change).ready.catch(() => {});
+  } else change();
+}
+
 themeButton.addEventListener('click', () => {
-  const next = currentTheme() === 'dark' ? 'light' : 'dark', asSystem = next === (system.matches ? 'dark' : 'light');
-  if (asSystem) delete root.dataset.theme; else root.dataset.theme = next;
-  try { asSystem ? localStorage.removeItem('theme') : localStorage.setItem('theme', next); } catch {}
-  themeChanged();
+  const now = want.theme || (system.matches ? 'dark' : 'light'), next = now === 'dark' ? 'light' : 'dark';
+  wear({ theme: next === (system.matches ? 'dark' : 'light') ? '' : next });
 });
-system.addEventListener('change', themeChanged);
+radios.forEach((radio) => {
+  const look = radio.value === 'ink' ? '' : radio.value;
+  radio.addEventListener('change', () => wear({ look }));
+  // Pointing at an option or reaching it with the keyboard is enough to start downloading it.
+  radio.parentElement.addEventListener('pointerenter', () => { fetchShots(look, currentTheme()).catch(() => {}); });
+});
+picker.addEventListener('focusin', () => {
+  const at = radios.findIndex((r) => r.checked);
+  for (const r of [radios.at(at - 1), radios[(at + 1) % radios.length]]) fetchShots(r.value === 'ink' ? '' : r.value, currentTheme()).catch(() => {});
+});
+system.addEventListener('change', () => wear());
 // Another tab changed it, or the browser brought back a page from before the change.
 const reread = () => {
-  let saved; try { saved = localStorage.getItem('theme'); } catch { return; }
-  if (saved === 'light' || saved === 'dark') root.dataset.theme = saved; else delete root.dataset.theme;
-  themeChanged();
+  try {
+    const theme = localStorage.getItem('theme'), look = localStorage.getItem('look');
+    wear({ look: radios.some((r) => r.value === look) ? look : '', theme: theme === 'light' || theme === 'dark' ? theme : '' });
+  } catch {}
 };
 addEventListener('storage', reread);
 addEventListener('pageshow', (e) => { if (e.persisted) reread(); });
 themeButton.hidden = false;
-themeChanged();
+label();
 
 // App Store campaign: ?ct= (and the optional ?pt=) on the landing address
 // replaces the default ct=website on every store link, so App Store Connect

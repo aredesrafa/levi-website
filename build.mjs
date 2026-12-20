@@ -1,7 +1,7 @@
 // Writes every page of the site from locales/*.json. No dependencies.
 // Usage: node build.mjs   (commit the result: GitHub Pages serves it as it is)
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
 const SITE = 'https://levirecorder.app';
 const STORE = 'https://apps.apple.com/app/levi-meeting-audio-recorder/id6765791159?ct=website&amp;mt=12';
@@ -21,8 +21,37 @@ const asset = (path) => `/${path}?v=${createHash('sha256').update(readFileSync(p
 const wordmark = readFileSync('assets/levi.svg', 'utf8').replace(/ style="[^"]*"/g, '').replace(/fill="white"/g, 'fill="currentColor"').replace('<svg', '<svg aria-hidden="true"').replace(/\n/g, '');
 
 const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-// Both versions are in the page and CSS shows one. Lazy images that are not shown are never downloaded.
-const themed = (light, dark, rest) => [['light', light], ['dark', dark]].map(([theme, src]) => `<img class="on-${theme}" src="${src}" ${rest} loading="lazy">`).join('');
+// The app's styles, in the order and with the names of its own settings. Ink is the one the pages are written in.
+const LOOKS = ['ink', 'brutal', 'terminal', 'vapor', 'retro'];
+// One version for all the window images of a language: scripts build the addresses of the other styles.
+const shotsVersion = Object.fromEntries(LANGS.map(({ code }) => [code, readdirSync(`assets/shots/${code}`).sort().reduce((h, f) => h.update(readFileSync(`assets/shots/${code}/${f}`)), createHash('sha256')).digest('hex').slice(0, 8)]));
+// Light and dark are both in the page and CSS shows one. Lazy images that are not shown are never downloaded.
+const shot = ({ code, t }, name, alt = t[name + '.alt']) => ['light', 'dark'].map((mode) =>
+  `<img class="on-${mode}" data-shot="${name}" data-mode="${mode}" src="/assets/shots/${code}/${name}${mode === 'dark' ? '-dark' : ''}.webp?v=${shotsVersion[code]}" width="2332" height="1654" alt="${esc(alt)}" loading="lazy">`).join('');
+// Runs before the first paint: the saved style and theme, and the right images from the start.
+const first = ({ code }, page) => `
+    (() => {
+      const root = document.documentElement, dark = matchMedia('(prefers-color-scheme: dark)').matches;
+      let theme, look;
+      try { theme = localStorage.getItem('theme'); look = localStorage.getItem('look'); } catch {}
+      if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+      if (${JSON.stringify(LOOKS.slice(1))}.includes(look)) root.dataset.look = look; else look = '';
+      const mode = root.dataset.mode = root.dataset.theme || (dark ? 'dark' : 'light');${page === 'home' ? `
+      window.shotURL = (name, look, mode) => '/assets/shots/${code}/' + name + (look ? '-' + look : '') + (mode === 'dark' ? '-dark' : '') + '.webp?v=${shotsVersion[code]}';
+      document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'image', fetchPriority: 'high', href: shotURL('hero', look, mode) }));
+      if (look) {
+        // The page is written in Ink: dress each image as it is parsed, before it can load.
+        const dress = () => document.querySelectorAll('img[data-shot]').forEach((i) => { const src = shotURL(i.dataset.shot, look, i.dataset.mode); if (i.getAttribute('src') !== src) i.src = src; });
+        const seen = new MutationObserver(dress);
+        seen.observe(root, { childList: true, subtree: true });
+        document.addEventListener('DOMContentLoaded', () => { dress(); seen.disconnect(); });
+      }` : ''}
+    })();
+  `;
+// Each option is a small window drawn in its own style, as in the app's settings.
+const picker = ({ t }, label) => `<fieldset class="looks" ${label}>
+${LOOKS.map((look) => `        <label data-v="${look}"><input type="radio" name="look" value="${look}"${look === 'ink' ? ' checked' : ''}><i class="lk"></i><span>${t['look.' + look]}</span></label>`).join('\n')}
+      </fieldset>`;
 const icon = `<img class="icon" src="${asset('assets/icon.webp')}" width="320" height="320" alt="">`;
 
 const url = (lang, page) => `/${lang.dir}${PAGES[page][1]}`;
@@ -34,12 +63,7 @@ function layout(lang, page, title, description, body, script = '') {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>
-    // Before the first paint: the saved choice, if there is one. Without it, CSS follows the system.
-    try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}${page === 'home' ? `
-    // The opening image is the largest thing on the page: start on the right one at once.
-    document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'image', fetchPriority: 'high', href: (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? '${asset(`assets/shots/${lang.code}/hero-dark.webp`)}' : '${asset(`assets/shots/${lang.code}/hero.webp`)}' }));` : ''}
-  </script>
+  <script>${first(lang, page)}</script>
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${here}">
@@ -59,10 +83,11 @@ ${LANGS.map((l) => `  <link rel="alternate" hreflang="${l.code}" href="${SITE}${
   <link rel="apple-touch-icon" href="/assets/icon-180.png">
   <link rel="preload" href="/assets/fonts/InterTight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${asset('styles.css')}">
+  <link rel="stylesheet" href="${asset('looks.css')}">
   <script src="${asset('script.js')}" defer></script>${script}
 </head>
 <body>
-  <header class="top wrap">
+  <header class="top"><div class="wrap">
     <a class="wordmark" href="${url(lang, 'home')}" aria-label="${esc(t['nav.home'])}">${icon}${wordmark}</a>
     <a class="suggest" hidden></a>
     <button class="theme" type="button" data-dark="${esc(t['nav.dark'])}" data-light="${esc(t['nav.light'])}" hidden><span class="on-light">${svg('M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z')}</span><span class="on-dark">${svg('M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4')}</span></button>
@@ -72,20 +97,20 @@ ${LANGS.map((l) => `  <link rel="alternate" hreflang="${l.code}" href="${SITE}${
 ${LANGS.map((l) => `        <li><a href="${url(l, page)}" lang="${l.file}" hreflang="${l.code}" data-suggest="${esc(l.t['nav.suggest'])}"${l === lang ? ' aria-current="true"' : ''}>${l.name}</a></li>`).join('\n')}
       </ul>
     </details>
-  </header>
+  </div></header>
 
   <main>
 ${body}
   </main>
 
-  <footer class="foot wrap">
+  <footer class="foot"><div class="wrap">
     <span>© 2026 Levi Recorder</span>
     <nav>
       <a href="${STORE}">${t['footer.appstore']}</a>
       <a href="${url(lang, 'privacy')}"${page === 'privacy' ? ' aria-current="page"' : ''}>${t['footer.privacy']}</a>
       <a href="${url(lang, 'contact')}"${page === 'contact' ? ' aria-current="page"' : ''}>${t['footer.contact']}</a>
-    </nav>${page === 'home' ? `\n    <p>${t['footer.apple']}</p>` : ''}
-  </footer>
+    </nav>${page === 'home' ? `\n    <p>${t['footer.apple']}</p>` : `\n    ${picker(lang, `aria-label="${esc(t['styles.h2'])}"`)}`}
+  </div></footer>
 </body>
 </html>
 `;
@@ -99,7 +124,6 @@ const get = (lang, { t } = lang, store = `<a class="btn store" href="${STORE}">$
           <button class="btn share" type="button" data-copied="${esc(t['share.copied'])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5M6 11H5v10h14V11h-1"/></svg><span>${t.share}</span></button>
           <p>${t.req}</p>
         </div>`;
-const shot = (lang, name) => themed(asset(`assets/shots/${lang.code}/${name}.webp`), asset(`assets/shots/${lang.code}/${name}-dark.webp`), `width="2332" height="1654" alt="${esc(lang.t[name + '.alt'])}"`);
 
 // What Levi 2.0 transcribes. The model claims more; only these are offered and tested.
 const SPOKEN = { English: 'en', Português: 'pt', Español: 'es', Français: 'fr', Italiano: 'it', Русский: 'ru', Українська: 'uk' };
@@ -124,7 +148,16 @@ function home(lang) {
       </div>
       <div class="stage">${shot(lang, 'hero')}</div>
     </section>
-${['start', 'slides', 'search'].map(scene).join('\n')}
+${scene('start')}
+
+    <section class="styles">
+      <div class="wrap">
+      <h2 id="looks">${t['styles.h2']}</h2>
+      ${picker(lang, 'aria-labelledby="looks"')}
+      </div>
+      <div class="view">${shot(lang, 'hero', '')}</div>
+    </section>
+${['slides', 'search'].map(scene).join('\n')}
 
     <section class="spoken wrap">
       <div class="say"><h2>${t['spoken.h2']}</h2><p>${t['spoken.p']}</p></div>
@@ -149,11 +182,6 @@ ${t['spoken.list'].split(', ').map((name) => `        <li lang="${SPOKEN[name]}"
         <div class="say"><h2>${t['ai.h2']}</h2><p>${t['ai.p']}</p></div>
         <pre class="sample">${esc(t['ai.sample'])}</pre>
       </div>
-    </section>
-
-    <section class="styles">
-      <div class="wrap say"><h2>${t['styles.h2']}</h2><p>${t['styles.p']}</p></div>
-      ${themed(asset(`assets/shots/${lang.code}/styles.webp`), asset(`assets/shots/${lang.code}/styles-dark.webp`), `width="2400" height="1200" alt="${esc(t['styles.alt'])}"`)}
     </section>
 
     <section class="faq wrap">

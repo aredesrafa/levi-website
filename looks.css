@@ -1,0 +1,379 @@
+/* The app's other four styles, worn by the site. Ink is styles.css alone.
+   Colors, gradients and shapes come from the app: meeting-window/page/style.css at mac-2.0.0-28.
+   data-look and data-mode are set before the first paint (build.mjs) and by script.js.
+   Fonts: the app uses the system's own, so they come first here too; the free ones from
+   assets/fonts are downloaded only where the system has none of them. */
+@font-face { font-family: "JetBrains Mono"; src: url(/assets/fonts/JetBrainsMono.woff2) format("woff2"); font-weight: 100 800; font-display: swap; }
+@font-face { font-family: "Levi Serif"; src: url(/assets/fonts/LiberationSerif-BoldItalic.ttf) format("truetype"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Outfit"; src: url(/assets/fonts/Outfit.ttf) format("truetype"); font-weight: 100 900; font-display: swap; }
+
+/* ---------- the app's tokens ---------- */
+:root[data-look=brutal] {
+  --a-paper: oklch(96.5% 0.035 95);
+  --a-paper-2: oklch(93% 0.06 95);
+  --a-paper-3: oklch(89% 0.09 95);
+  --a-rule: oklch(15% 0.01 95);
+  --a-neutral: oklch(40% 0.02 95);
+  --a-muted: oklch(30% 0.02 95);
+  --a-ink: oklch(15% 0.01 95);
+  --a-accent: oklch(87% 0.18 95);
+  --a-on-accent: oklch(15% 0.01 95);
+  --a-pop: oklch(72% 0.19 350);
+  --a-rec: oklch(60% 0.24 27);
+  --a-mark: oklch(82% 0.13 350);
+}
+:root[data-look=brutal][data-mode=dark] {
+  --a-paper: oklch(22% 0.035 290);
+  --a-paper-2: oklch(27% 0.045 290);
+  --a-paper-3: oklch(33% 0.055 290);
+  --a-rule: oklch(95% 0.02 95);
+  --a-neutral: oklch(74% 0.03 290);
+  --a-muted: oklch(84% 0.03 290);
+  --a-ink: oklch(95% 0.02 95);
+  --a-on-accent: oklch(15% 0.01 95);
+  --a-mark: oklch(45% 0.16 350);
+}
+:root[data-look=terminal] {
+  --a-paper: oklch(96.5% 0.006 160);
+  --a-paper-2: oklch(93.5% 0.008 160);
+  --a-paper-3: oklch(90% 0.010 160);
+  --a-rule: oklch(82% 0.012 160);
+  --a-neutral: oklch(50% 0.015 160);
+  --a-muted: oklch(40% 0.015 160);
+  --a-ink: oklch(20% 0.015 160);
+  --a-accent: oklch(45% 0.13 152);
+  --a-on-accent: oklch(98% 0.01 152);
+  --a-rec: oklch(54% 0.20 27);
+  --a-mark: oklch(88% 0.10 150);
+}
+:root[data-look=terminal][data-mode=dark] {
+  --a-paper: oklch(16% 0.012 160);
+  --a-paper-2: oklch(19.5% 0.014 160);
+  --a-paper-3: oklch(24% 0.016 160);
+  --a-rule: oklch(31% 0.020 160);
+  --a-neutral: oklch(62% 0.030 155);
+  --a-muted: oklch(74% 0.040 155);
+  --a-ink: oklch(91% 0.030 155);
+  --a-accent: oklch(82% 0.19 150);
+  --a-on-accent: oklch(16% 0.02 160);
+  --a-rec: oklch(68% 0.19 27);
+  --a-mark: oklch(36% 0.08 150);
+}
+:root[data-look=vapor] {
+  --a-paper: oklch(97.5% 0.012 325);
+  --a-paper-2: oklch(93.5% 0.028 325);
+  --a-paper-3: oklch(89% 0.045 325);
+  --a-rule: oklch(86% 0.035 315);
+  --a-neutral: oklch(47% 0.08 305);
+  --a-muted: oklch(39% 0.09 300);
+  --a-ink: oklch(25% 0.10 290);
+  --a-accent: oklch(48% 0.095 200);
+  --a-on-accent: oklch(99% 0.01 200);
+  --a-rec: oklch(54% 0.22 25);
+  --a-mark: oklch(89% 0.10 195);
+  --plastic: oklch(90% 0.026 310);
+  --hi: oklch(99% 0.01 320);
+  --lo: oklch(66% 0.07 305);
+  --edge: oklch(38% 0.10 295);
+  --bar: linear-gradient(90deg,oklch(88% 0.085 195),oklch(87% 0.075 270) 45%,oklch(86% 0.10 345));
+  --title: linear-gradient(90deg,oklch(45% 0.095 205),oklch(45% 0.17 295) 55%,oklch(52% 0.20 350));
+  --on-title: oklch(99% 0.01 325);
+  --echo-1: oklch(84% 0.12 345);
+  --echo-2: oklch(86% 0.10 195);
+  --a-shade: oklch(30% 0.12 300 / 0.28);
+  --a-voice-1: oklch(58% 0.21 350);
+}
+:root[data-look=vapor][data-mode=dark] {
+  --a-paper: oklch(21% 0.065 292);
+  --a-paper-2: oklch(26% 0.085 295);
+  --a-paper-3: oklch(32% 0.105 298);
+  --a-rule: oklch(36% 0.09 298);
+  --a-neutral: oklch(72% 0.085 315);
+  --a-muted: oklch(81% 0.07 320);
+  --a-ink: oklch(95% 0.025 325);
+  --a-accent: oklch(83% 0.125 195);
+  --a-on-accent: oklch(20% 0.06 250);
+  --a-rec: oklch(68% 0.21 25);
+  --a-mark: oklch(43% 0.10 205);
+  --plastic: oklch(34% 0.085 296);
+  --hi: oklch(58% 0.13 305);
+  --lo: oklch(24% 0.08 292);
+  --edge: oklch(12% 0.05 290);
+  --bar: linear-gradient(90deg,oklch(41% 0.085 210),oklch(35% 0.14 292) 45%,oklch(43% 0.16 348));
+  --echo-1: oklch(50% 0.20 345);
+  --echo-2: oklch(48% 0.10 200);
+  --a-shade: oklch(8% 0.05 290 / 0.6);
+  --a-voice-1: oklch(74% 0.18 350);
+}
+:root[data-look=retro] {
+  --a-paper: oklch(89.5% 0.052 78);
+  --a-paper-2: oklch(95.5% 0.028 85);
+  --a-paper-3: oklch(84% 0.065 74);
+  --a-rule: oklch(78% 0.065 70);
+  --a-neutral: oklch(44% 0.055 48);
+  --a-muted: oklch(38% 0.06 45);
+  --a-ink: oklch(27% 0.06 40);
+  --a-accent: oklch(70% 0.17 55);
+  --a-on-accent: oklch(22% 0.05 40);
+  --a-rec: oklch(53% 0.21 27);
+  --a-mark: oklch(85% 0.13 88);
+  --shell: oklch(96.5% 0.025 88);
+  --b1: oklch(40% 0.11 25);
+  --b2: oklch(58% 0.19 35);
+  --b3: oklch(70% 0.17 55);
+  --b4: oklch(82% 0.14 82);
+  --a-voice-1: oklch(62% 0.19 42);
+}
+:root[data-look=retro][data-mode=dark] {
+  --a-paper: oklch(25% 0.042 215);
+  --a-paper-2: oklch(34% 0.052 212);
+  --a-paper-3: oklch(39% 0.058 210);
+  --a-rule: oklch(41% 0.052 210);
+  --a-neutral: oklch(75% 0.045 100);
+  --a-muted: oklch(83% 0.045 92);
+  --a-ink: oklch(94% 0.04 88);
+  --a-accent: oklch(78% 0.16 65);
+  --a-rec: oklch(68% 0.20 27);
+  --a-mark: oklch(45% 0.09 75);
+  --shell: oklch(30% 0.048 213);
+  --b1: oklch(52% 0.09 195);
+  --b2: oklch(60% 0.18 32);
+  --b3: oklch(72% 0.17 55);
+  --b4: oklch(84% 0.14 85);
+  --a-voice-1: oklch(72% 0.17 45);
+}
+
+/* ---------- the same jobs as in styles.css ---------- */
+:root:is([data-look=brutal], [data-look=terminal], [data-look=vapor], [data-look=retro]) {
+  --paper: var(--a-paper);
+  --ink: var(--a-ink);
+  --soft: var(--a-muted);
+  --line: var(--a-rule);
+  --raised: var(--a-paper-2);
+  --hover: var(--a-paper-3);
+  --press: var(--a-pop, var(--a-accent));
+  --field: var(--a-neutral);
+  --error: var(--a-rec);
+  --btn: var(--a-accent);
+  --btn-ink: var(--a-on-accent);
+}
+
+/* ---------- picker: the little windows of the app's settings ---------- */
+.lk{--p:#f8f5ef;--i:#1a1611;--m:#b9b3a9;--a:#1a1611;display:block;background:
+  linear-gradient(var(--a) 0 0) calc(100% - 8px) 7px/16px 6px no-repeat,linear-gradient(var(--m) 0 0) 0 19px/100% 1px no-repeat,
+  linear-gradient(var(--i) 0 0) 10px 28px/46% 4px no-repeat,linear-gradient(var(--m) 0 0) 10px 37px/66% 3px no-repeat,linear-gradient(var(--m) 0 0) 10px 45px/58% 3px no-repeat,var(--p)}
+[data-mode=dark] .lk{--p:#120f0b;--i:#ebe7e0;--m:#56514a;--a:#ebe7e0}
+[data-v=brutal] .lk{--p:#fbf4da;--i:#0c0b07;--m:#0c0b07;--a:#f472b6;background:linear-gradient(var(--a) 0 0) calc(100% - 8px) 6px/18px 8px no-repeat,linear-gradient(var(--m) 0 0) 0 19px/100% 3px no-repeat,linear-gradient(#f9d21c 0 0) 0 0/100% 19px no-repeat,linear-gradient(var(--i) 0 0) 10px 29px/52% 7px no-repeat,linear-gradient(var(--m) 0 0) 10px 43px/70% 3px no-repeat,var(--p);box-shadow:inset 0 0 0 2px var(--i)}
+[data-mode=dark] [data-v=brutal] .lk{--p:#1a182a;--i:#f3eedd;--m:#f3eedd}
+[data-v=terminal] .lk{--p:#f0f5f2;--i:#1f7a42;--m:#9fb3a7;--a:#1f7a42}
+[data-mode=dark] [data-v=terminal] .lk{--p:#090f0b;--i:#4ee087;--m:#33523f;--a:#4ee087}
+[data-v=vapor] .lk{background:linear-gradient(90deg,#00696f,#5b38a6 55%,#b01e78) 14px 26px/calc(100% - 28px) 7px no-repeat,linear-gradient(#fbf3fb 0 0) 14px 33px/calc(100% - 28px) 100% no-repeat,radial-gradient(circle at 70% 27px,#ffc98a 0 15px,transparent 15.5px),linear-gradient(#8fe0ea,#c9c6ff 45%,#ffb3dc)}
+[data-mode=dark] [data-v=vapor] .lk{background:linear-gradient(90deg,#00696f,#5b38a6 55%,#b01e78) 14px 26px/calc(100% - 28px) 7px no-repeat,linear-gradient(#1c1233 0 0) 14px 33px/calc(100% - 28px) 100% no-repeat,radial-gradient(circle at 70% 27px,#ffb07a 0 15px,transparent 15.5px),linear-gradient(#0d0a28,#5a1472 60%,#d8456b)}
+[data-v=retro] .lk{--p:#f0d9b5;--i:#fbf2e0;--t1:#77282a;background:linear-gradient(var(--i) 0 0) 34px 29px/calc(100% - 44px) 11px no-repeat,linear-gradient(var(--i) 0 0) 34px 44px/calc(100% - 44px) 11px no-repeat,
+  radial-gradient(circle at 100% 100%,transparent 7.5px,#f7bd4f 8px 11px,#f08416 11px 14px,#d8461f 14px 17px,var(--t1) 17px 19.5px,transparent 20px) 10px 8px/20px 20px no-repeat,
+  linear-gradient(var(--t1) 0 25%,#d8461f 0 50%,#f08416 0 75%,#f7bd4f 0) 30px 8px/100% 12px no-repeat,linear-gradient(90deg,var(--t1) 0 25%,#d8461f 0 50%,#f08416 0 75%,#f7bd4f 0) 10px 28px/12px 100% no-repeat,var(--p)}
+[data-mode=dark] [data-v=retro] .lk{--p:#03272e;--i:#093640;--t1:#007a76}
+.looks [data-v=ink] .lk { box-shadow: inset 0 0 0 1px rgb(128 124 116 / .5); }
+[data-v=brutal] { --pick: "Inter Tight", system-ui, sans-serif; }
+.looks [data-v=brutal] span { font-weight: 900; }
+[data-v=terminal] { --pick: ui-monospace, "SF Mono", Menlo, "JetBrains Mono", monospace; }
+[data-v=vapor] { --pick: "Times New Roman", Times, "Levi Serif", serif; }
+.looks [data-v=vapor] span { font-weight: 700; font-style: italic; font-size: 1.12em; }
+[data-v=retro] { --pick: Futura, "Century Gothic", Outfit, sans-serif; }
+.looks [data-v=retro] span { font-weight: 500; }
+.looks :is([data-v=brutal], [data-v=terminal], [data-v=vapor]) .lk { border-radius: 0; }
+
+/* ---------- Brutal: thick outline, hard shadow, flat yellow, heavy type ---------- */
+:root[data-look=brutal] {
+  --weight: 900;
+  --r-btn: 0; --r-box: 0; --r-field: 0; --r-pill: 0; --r-stage: 0;
+  --edge-line: 2px solid var(--ink);
+  --hard: 4px 4px 0 var(--ink);
+  --stage: oklch(22% 0.035 290);
+  --on-stage: oklch(95% 0.02 95);
+  --shot: oklch(15% 0.01 95);
+  --shot-shade: var(--a-pop);
+}
+:root[data-look=brutal][data-mode=dark] { --stage: oklch(96.5% 0.035 95); --on-stage: oklch(15% 0.01 95); }
+[data-look=brutal] body { font-weight: 500; }
+[data-look=brutal] :is(h1, h2) { letter-spacing: -.042em; }
+[data-look=brutal] :focus-visible { outline: 3px solid var(--a-pop); outline-offset: 2px; border-radius: 0; }
+[data-look=brutal] :is(.top, .foot) { background: var(--a-accent); color: var(--a-on-accent); }
+[data-look=brutal] .top { border-bottom: 3px solid var(--ink); }
+[data-look=brutal] .foot { border-top: 3px solid var(--ink); }
+[data-look=brutal] .foot a:is(:hover, [aria-current]) { color: inherit; text-decoration-thickness: 2px; }
+[data-look=brutal] .icon { --icon-edge: none; }
+[data-look=brutal] .langs ul { border-radius: 0; border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); color: var(--ink); }
+[data-look=brutal] .langs li a { border-radius: 0; }
+[data-look=brutal] .langs li a:hover { background: var(--a-accent); color: var(--a-on-accent); }
+[data-look=brutal] .btn { border: var(--edge-line); box-shadow: var(--hard); font-weight: 800; transition: transform 80ms, box-shadow 80ms; }
+[data-look=brutal] .btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
+[data-look=brutal] .stage { border: 3px solid var(--ink); }
+[data-look=brutal] .hero .stage { border-inline: 0; }
+[data-look=brutal] .styles { border-block: 3px solid var(--ink); }
+[data-look=brutal] img[data-shot] { box-shadow: 0 0 0 3px var(--shot), 12px 12px 0 3px var(--shot-shade); }
+[data-look=brutal] .spoken ul { border-top: 3px solid var(--ink); gap: 10px; font-size: clamp(18px, 2vw, 26px); font-weight: 800; }
+[data-look=brutal] .spoken li { padding: 4px 12px; background: var(--ink); color: var(--paper); }
+[data-look=brutal] .pair { border-top: 3px solid var(--ink); }
+[data-look=brutal] :is(.files > p, .files li) { border-bottom-width: 2px; }
+[data-look=brutal] .files b { font-weight: 800; }
+[data-look=brutal] .sample { border: var(--edge-line); box-shadow: 6px 6px 0 var(--ink); }
+[data-look=brutal] .faq dl > div { border-top-width: 2px; }
+[data-look=brutal] .faq dt { font-weight: 800; }
+[data-look=brutal] :is(.contact input, .contact textarea) { border: var(--edge-line); box-shadow: var(--hard); }
+[data-look=brutal] .kinds span { border: var(--edge-line); box-shadow: none; font-weight: 700; }
+[data-look=brutal] .policy section { border-top: 3px solid var(--ink); }
+
+/* ---------- Terminal: monospaced, cold, one phosphor green ---------- */
+:root[data-look=terminal] {
+  --head: ui-monospace, "SF Mono", Menlo, "JetBrains Mono", monospace;
+  --text: var(--head);
+  --mono: var(--head);
+  --r-btn: 0; --r-box: 0; --r-field: 0; --r-pill: 0; --r-stage: 0;
+  --press: var(--ink);
+  --stage: oklch(16% 0.012 160);
+  --on-stage: oklch(91% 0.030 155);
+}
+:root[data-look=terminal][data-mode=dark] { --stage: oklch(88% 0.10 150); --on-stage: oklch(16% 0.012 160); }
+[data-look=terminal] body { font-size: 16px; line-height: 1.6; }
+[data-look=terminal] h1 { font-size: clamp(30px, 5vw, 66px); letter-spacing: -.05em; line-height: 1.12; }
+[data-look=terminal] h2 { font-size: clamp(24px, 3vw, 38px); letter-spacing: -.04em; line-height: 1.2; }
+[data-look=terminal] :is(.say, .faq, .policy section) h2::before { content: "# "; color: var(--a-accent); }
+[data-look=terminal] :focus-visible { outline-color: var(--a-accent); border-radius: 0; }
+[data-look=terminal] .top { border-bottom: 1px solid var(--line); }
+[data-look=terminal] .foot { border-top: 1px dashed var(--line); font-size: 15px; }
+[data-look=terminal] .langs ul { border-radius: 0; box-shadow: 0 0 0 1px var(--a-accent); }
+[data-look=terminal] .langs li a { border-radius: 0; }
+[data-look=terminal] .langs li a[aria-current] { color: var(--a-accent); }
+[data-look=terminal] .btn { font-size: 16px; }
+[data-look=terminal] .btn:hover { color: var(--paper); }
+[data-look=terminal] .free { font-size: 20px; letter-spacing: -.03em; }
+[data-look=terminal] .say p { font-size: 16px; line-height: 1.6; }
+[data-look=terminal] :is(.files > p, .files li) { border-bottom-style: dashed; }
+[data-look=terminal] :is(.faq dl > div, .spoken ul, .pair, .policy section) { border-top: 1px dashed var(--line); }
+[data-look=terminal] .files { font-size: 16px; }
+[data-look=terminal] .files svg { color: var(--a-accent); }
+[data-look=terminal] .spoken ul { font-size: clamp(17px, 1.9vw, 24px); }
+[data-look=terminal] .spoken li::before { content: "["; color: var(--a-accent); }
+[data-look=terminal] .spoken li::after { content: "]"; color: var(--a-accent); }
+[data-look=terminal] .sample { box-shadow: inset 0 0 0 1px var(--line); }
+[data-look=terminal] .faq dt { font-size: 18px; }
+[data-look=terminal] .contact :is(input, textarea):focus { outline-color: var(--a-accent); border-color: var(--a-accent); }
+[data-look=terminal] :is(.contact input, .contact textarea) { font-size: 16px; }
+[data-look=terminal] .policy .lead { font-size: 18px; line-height: 1.6; }
+
+/* ---------- Vaporwave: lilac plastic windows over the sunset ---------- */
+:root[data-look=vapor] {
+  --head: "Times New Roman", Times, "Levi Serif", serif;
+  --text: Geneva, Tahoma, Verdana, system-ui, sans-serif;
+  --weight: 700;
+  --r-btn: 0; --r-box: 0; --r-field: 0; --r-pill: 0; --r-stage: 0;
+  --btn: var(--plastic);
+  --btn-ink: var(--ink);
+  --press: var(--a-paper-2);
+  --up: inset 1px 1px 0 var(--hi), inset -1px -1px 0 var(--edge), inset -2px -2px 0 var(--lo);
+  --down: inset 1px 1px 0 var(--edge), inset 2px 2px 0 var(--lo), inset -1px -1px 0 var(--hi);
+  --window: 0 0 0 1px var(--edge), 0 0 0 4px var(--plastic), 0 0 0 5px var(--edge), 11px 11px 0 var(--a-shade);
+  /* the night sky behind light windows, and the day behind dark ones */
+  --scene: url(/assets/looks/floor-dark.svg) bottom/100% 26% no-repeat, linear-gradient(oklch(30% 0.14 310), oklch(16% 0.07 285)) bottom/100% 26% no-repeat, linear-gradient(oklch(17% 0.07 280), oklch(27% 0.13 295) 38%, oklch(43% 0.19 335) 74%);
+  --sun: url(/assets/looks/sun-dark.svg);
+  --stage: oklch(17% 0.07 280);
+  --on-stage: oklch(95% 0.025 325);
+}
+:root[data-look=vapor][data-mode=dark] {
+  --scene: url(/assets/looks/floor-light.svg) bottom/100% 26% no-repeat, linear-gradient(oklch(93% 0.05 345), oklch(84% 0.09 200)) bottom/100% 26% no-repeat, linear-gradient(oklch(86% 0.075 210), oklch(87% 0.07 290) 34%, oklch(86% 0.10 345) 60%, oklch(90% 0.075 55) 74%);
+  --sun: url(/assets/looks/sun-light.svg);
+  --stage: oklch(86% 0.075 210);
+  --on-stage: oklch(25% 0.10 290);
+}
+[data-look=vapor] body { font-size: 16px; line-height: 1.55; }
+[data-look=vapor] :is(h1, h2) { font-style: italic; letter-spacing: -.005em; text-shadow: .045em .045em 0 var(--echo-1), .09em .09em 0 var(--echo-2); }
+[data-look=vapor] .styles h2 { text-shadow: none; }
+[data-look=vapor] .policy section h2 { text-shadow: none; }
+[data-look=vapor] :focus-visible { outline: 1px dashed var(--ink); outline-offset: 2px; border-radius: 0; }
+[data-look=vapor] .top { background: var(--bar); box-shadow: inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--edge), inset 0 -2px 0 var(--lo); }
+[data-look=vapor] .foot { background: var(--plastic); color: var(--ink); box-shadow: inset 0 1px 0 var(--edge), inset 0 2px 0 var(--hi); font-size: 15px; }
+[data-look=vapor] .langs ul { border-radius: 0; background: var(--plastic); box-shadow: var(--up), 0 0 0 1px var(--edge), 6px 6px 0 var(--a-shade); }
+[data-look=vapor] .langs li a { border-radius: 0; }
+[data-look=vapor] .langs li a:hover { background: var(--title); color: var(--on-title); }
+[data-look=vapor] .btn { box-shadow: 0 0 0 1px var(--ink), var(--up); font-size: 16px; font-weight: 700; }
+[data-look=vapor] .btn:active { box-shadow: 0 0 0 1px var(--ink), var(--down); }
+[data-look=vapor] :is(.stage, .styles) { background: var(--scene), var(--stage); }
+[data-look=vapor] .hero .stage { background: var(--sun) calc(50% + min(34vw, 440px)) 18px/clamp(110px, 13vw, 190px) no-repeat, var(--scene), var(--stage); }
+[data-look=vapor] .scene .stage { box-shadow: 0 0 0 1px var(--edge), 0 0 0 4px var(--plastic), 0 0 0 5px var(--edge); }
+[data-look=vapor] .free { font-size: 20px; letter-spacing: 0; }
+[data-look=vapor] .say p { font-size: 17px; }
+[data-look=vapor] .spoken ul { font-size: clamp(17px, 1.9vw, 25px); letter-spacing: 0; }
+[data-look=vapor] .pair { border: 0; padding-block: clamp(28px, 3.5vw, 48px); }
+/* windows: a title bar, plain paper for the text, a plastic frame */
+[data-look=vapor] :is(.files, .sample, .faq dl, .policy section, .contact form) { position: relative; margin: 5px 16px 16px 5px; padding: calc(26px + 16px) 22px 22px; background: var(--paper); box-shadow: var(--window); }
+[data-look=vapor] :is(.files, .sample, .faq dl, .policy section, .contact form)::before { content: ""; position: absolute; inset: 0 0 auto; height: 26px; background: repeating-linear-gradient(oklch(100% 0 0 / .5) 0 1px, transparent 1px 4px) 50% 8px/calc(100% - 24px) 9px no-repeat, var(--title); box-shadow: 0 1px 0 var(--edge); }
+[data-look=vapor] .files { font-size: 16px; }
+[data-look=vapor] .files li:last-child { border-bottom: 0; }
+[data-look=vapor] .faq dl > div:first-child { border-top: 0; padding-top: 12px; }
+[data-look=vapor] .faq dt { font-size: 18px; letter-spacing: 0; }
+[data-look=vapor] .policy section { margin-block: 36px; border: 0; }
+[data-look=vapor] .policy .lead { font-size: 19px; }
+[data-look=vapor] .contact form { padding: calc(26px + 28px) 28px 28px; }
+[data-look=vapor] :is(.contact input, .contact textarea) { border: 0; box-shadow: var(--down), 0 0 0 1px var(--lo); background: var(--a-paper); font-size: 16px; }
+[data-look=vapor] .contact [aria-invalid=true] { box-shadow: var(--down), 0 0 0 2px var(--error); }
+[data-look=vapor] .kinds span { background: var(--plastic); box-shadow: var(--up); }
+[data-look=vapor] .kinds input:checked + span { background: var(--title); color: var(--on-title); box-shadow: var(--down); }
+
+/* ---------- Retrofuturism: a 1972 cabin, four stripes and walnut ---------- */
+:root[data-look=retro] {
+  --head: Futura, "Century Gothic", Outfit, sans-serif;
+  --text: "Avenir Next", Outfit, system-ui, sans-serif;
+  --weight: 500;
+  --r-btn: 999px; --r-box: 22px; --r-field: 16px; --r-pill: 999px; --r-stage: 44px/38px;
+  --bands: var(--b1) 0 25%, var(--b2) 0 50%, var(--b3) 0 75%, var(--b4) 0;
+  --press: var(--b4);
+  --stage: oklch(25% 0.042 215);
+  --on-stage: oklch(94% 0.04 88);
+}
+:root[data-look=retro][data-mode=dark] { --a-on-accent: oklch(22% 0.05 40); --stage: oklch(89.5% 0.052 78); --on-stage: oklch(27% 0.06 40); }
+[data-look=retro] :is(h1, h2) { letter-spacing: -.03em; }
+[data-look=retro] h1 { font-size: clamp(38px, 6vw, 84px); line-height: 1.04; }
+[data-look=retro] h2 { font-size: clamp(29px, 3.8vw, 52px); line-height: 1.08; }
+[data-look=retro] :focus-visible { outline: 3px solid var(--a-accent); outline-offset: 2px; }
+[data-look=retro] .top { padding-bottom: 16px; background: linear-gradient(var(--bands)) bottom/100% 16px no-repeat, var(--shell); }
+[data-look=retro] .langs ul { border-radius: 20px; background: var(--shell); box-shadow: 0 0 0 2px var(--ink), 0 14px 32px rgb(0 0 0 / .22); }
+[data-look=retro] .langs li a { border-radius: 14px; }
+[data-look=retro] .btn { font-family: var(--head); font-weight: 500; letter-spacing: .01em; }
+[data-look=retro] .btn:hover { color: var(--a-on-accent); }
+[data-look=retro] :is(.hero .stage, .view, .scene .stage) { background: linear-gradient(var(--bands)) 0 calc(100% - 72px)/100% 48px no-repeat, var(--stage); }
+[data-look=retro] .free { font: 500 25px/1.2 var(--head); }
+[data-look=retro] .spoken ul { border-top: 0; padding-top: 0; gap: 10px; font: 500 clamp(19px, 2vw, 27px)/1.25 var(--head); }
+[data-look=retro] .spoken li { display: flex; align-items: center; gap: .5em; padding: .4em .8em .4em .6em; border-radius: 999px; background: var(--shell); }
+[data-look=retro] .spoken li::before { content: ""; width: .6em; height: .6em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, oklch(98% 0.02 88 / .75), transparent 45%), var(--a-accent); box-shadow: 0 0 0 1.5px var(--ink); }
+[data-look=retro] .pair { border-top: 2px solid var(--line); }
+[data-look=retro] .files { display: grid; gap: 8px; }
+[data-look=retro] .files ul { display: grid; gap: 8px; }
+[data-look=retro] :is(.files > p, .files li) { border: 0; padding-inline: 20px; border-radius: 22px; background: var(--shell); }
+[data-look=retro] .files b { font-family: var(--head); font-weight: 500; }
+[data-look=retro] .sample { background: var(--shell); }
+[data-look=retro] .faq dl { display: grid; gap: 10px; }
+[data-look=retro] .faq dl > div { border: 0; padding: 22px 26px; border-radius: 22px; background: var(--shell); }
+[data-look=retro] .faq dt { font-family: var(--head); font-weight: 500; }
+[data-look=retro] :is(.contact input, .contact textarea) { background: var(--shell); border: 1.5px solid var(--ink); }
+[data-look=retro] .kinds span { background: var(--shell); box-shadow: inset 0 0 0 1.5px var(--ink); font-family: var(--head); }
+[data-look=retro] .kinds input:checked + span { background: var(--a-accent); color: var(--a-on-accent); }
+[data-look=retro] .policy section { border-top-width: 2px; }
+/* the walnut panel, the same in both themes */
+[data-look=retro] .foot { --ink: oklch(95% 0.035 88); color: oklch(84% 0.055 82); box-shadow: 0 -1px 0 oklch(50% 0.08 55), inset 0 1px 0 oklch(46% 0.08 50); background: repeating-linear-gradient(91deg, oklch(20% 0.04 38 / .5) 0 1px, transparent 1px 7px, oklch(34% 0.06 45 / .35) 7px 9px, transparent 9px 17px), linear-gradient(oklch(32% 0.06 45), oklch(25% 0.05 40)); }
+
+[data-look] .policy section h2 { font-size: 23px; line-height: 1.2; }
+[data-look] .sent h2 { font-size: 34px; }
+
+@media (max-width: 820px) {
+  [data-look=brutal] img[data-shot] { box-shadow: 0 0 0 2px var(--shot), 8px 8px 0 2px var(--shot-shade); }
+  [data-look=terminal] body, [data-look=vapor] body { font-size: 15px; }
+  [data-look=vapor] .say p { font-size: 16px; }
+  [data-look=terminal] .suggest { font-size: 12px; letter-spacing: -.02em; white-space: nowrap; }
+  [data-look=vapor] :is(.files, .sample, .faq dl, .policy section) { padding: calc(26px + 12px) 16px 16px; }
+  [data-look=vapor] .contact form { padding: calc(26px + 20px) 16px 20px; }
+  [data-look=vapor] .hero .stage { background-position: calc(100% - 24px) 6px, bottom, bottom, 0 0, 0 0; }
+  :root[data-look=retro] { --r-stage: 30px/26px; }
+  [data-look=retro] .top { padding-bottom: 12px; background-size: 100% 12px, auto; }
+  [data-look=retro] :is(.hero .stage, .view, .scene .stage) { background-position: 0 calc(100% - 40px), 0 0; background-size: 100% 32px, auto; }
+}

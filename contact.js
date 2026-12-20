@@ -2,7 +2,7 @@
 const form = document.getElementById('contactForm');
 const error = document.getElementById('formError');
 const submit = form.querySelector('[type=submit]');
-const label = submit.textContent;
+const submitText = submit.textContent;
 
 // Cloudflare's check, in the theme of the page. It calls this when it is ready.
 const box = document.getElementById('turnstile');
@@ -37,7 +37,7 @@ form.addEventListener('submit', async (e) => {
     failure = form.dataset.errConnection;
   }
   submit.disabled = false;
-  submit.textContent = label;
+  submit.textContent = submitText;
   if (failure) {
     error.textContent = failure;
     error.hidden = false;

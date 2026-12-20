@@ -1,0 +1,7 @@
+Every font here is under the SIL Open Font License 1.1 (https://scripts.sil.org/OFL).
+The files are subsets with the Latin characters the site uses.
+
+InterTight.woff2                Copyright The Inter Project Authors (https://github.com/rsms/inter)
+JetBrainsMono.woff2             Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+Outfit.ttf                      Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
+LiberationSerif-BoldItalic.ttf  Digitized data copyright (c) 2010 Google Corporation. Copyright (c) 2012 Red Hat, Inc.

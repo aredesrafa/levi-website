@@ -30,12 +30,13 @@ site has, the header offers a link to it.
 ### Images
 
 `tools/shots.mjs` photographs the real window page of the app, with invented
-meetings, in the five languages:
+meetings: four windows, in five languages, five styles, light and dark (200
+files, about 16 MB), plus one sharing image per language.
 
 ```bash
-node tools/shots.mjs              # everything, about three minutes
-node tools/shots.mjs pt hero,og   # one language, some images
-node build.mjs                    # afterwards: image addresses carry a hash
+node tools/shots.mjs                                  # everything, about 15 minutes
+LOOKS=retro MODES=dark node tools/shots.mjs pt hero   # or only a part
+node build.mjs                                        # afterwards: image addresses carry a hash
 ```
 
 It reads the page from a git tag of the `levi` repo (`LEVI_TAG`, default
@@ -43,14 +44,25 @@ It reads the page from a git tag of the `levi` repo (`LEVI_TAG`, default
 under `~/Developer/LABS` (`LABS` changes that). It needs Google Chrome and
 `cwebp`. Show only what the published version of the app has.
 
-### Light and dark
+### Styles, light and dark
 
-The pages follow the system. The button in the header overrides that, and the
-choice stays in the browser (`localStorage.theme`), as the privacy policy says;
-choosing what the system already uses clears it. The window images exist in both
-versions and only the one shown is downloaded. Behind them is the opposite of
-the page: dark on light pages, light on dark ones. The app icon is always the
-black one.
+The site wears the five styles of the app. Ink is `styles.css` and the default;
+Brutal, Terminal, Vaporwave and Retrofuturism are in `looks.css`, with colors
+and shapes copied from the app's `meeting-window/page/style.css`. When a style
+changes in the app, change it here and redo the images.
+
+- The picker is in the middle of the home page and in the footer of the others.
+  Light and dark follow the system until the header button says otherwise.
+- Both choices stay in the browser (`localStorage.look` and `.theme`), as the
+  privacy policy says. The script in the `<head>` applies them before the first
+  paint; without JavaScript the site is in Ink and follows the system.
+- A first visit downloads Ink only. Another style's images come when the person
+  points at it, and the change happens once they are ready.
+- Behind the windows there is always a background that contrasts with them. The
+  app icon is always the black one, and Apple's badge never changes.
+- The app uses system fonts, so the styles do too (Times New Roman, Geneva,
+  Futura, Avenir Next, SF Mono). Where they do not exist the page downloads free
+  ones from `assets/fonts/`: Liberation Serif, Outfit and JetBrains Mono.
 
 ### Rules of the content
 
@@ -205,8 +217,9 @@ build.mjs + locales/*.json                   source of every page
 index.html, contact.html, privacy.html       generated, English
 pt/ es/ fr/ it/                              generated, other languages
 sitemap.xml, robots.txt                      generated
-styles.css                                   styles of every page
-script.js                                    campaign links, sharing, language menu
+styles.css                                   every page, in Ink
+looks.css                                    the app's other four styles
+script.js                                    styles and theme, campaign links, sharing, language menu
 contact.js                                   contact form
 assets/                                      font, icon, wordmark, images
 tools/shots.mjs, tools/serve.mjs             image generator, local preview

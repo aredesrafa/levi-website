@@ -1,6 +1,7 @@
 // Renders the site images from the real Levi window page, with invented meetings.
-// Usage: node tools/shots.mjs [en,pt,es,fr,it] [hero,start,slides,search,styles,og]
-// For the dark pages each one, except og, also comes as <name>-dark: dark windows, or the styles on a light background.
+// Usage: node tools/shots.mjs [en,pt,es,fr,it] [hero,start,slides,search,og]
+//        LOOKS=ink,brutal MODES=dark node tools/shots.mjs pt hero   (default: every style, light and dark)
+// Files: <window>[-<style>][-dark].webp, where Ink has no style in the name; og.jpg is always Ink.
 //
 // The page comes from a git tag of the app repo, read without touching its
 // checkout; meetings, slides and store titles come from levi-marketing/capturas.
@@ -34,9 +35,8 @@ const SHOTS = {
   slides: { prepare: `document.querySelector('#modes [data-m=slides]').click(); setTimeout(() => { const rs = document.querySelector('#rs'), [before, target] = document.querySelectorAll('#body .sr'); before.style.visibility = 'hidden'; rs.scrollTop += target.getBoundingClientRect().top - rs.getBoundingClientRect().top - 62; }, 150)` },
   search: { list: true, search: true },
 };
-// The same four windows for the dark version of the site.
-for (const name of Object.keys(SHOTS)) SHOTS[name + '-dark'] = { ...SHOTS[name], theme: 'dark' };
-const MOSAIC = [['retro', 'dark'], ['ink', 'dark'], ['vapor', 'light'], ['terminal', 'dark'], ['terminal', 'dark'], ['vapor', 'dark'], ['retro', 'light'], ['ink', 'light'], ['brutal', 'light'], ['ink', 'light'], ['retro', 'dark'], ['vapor', 'light'], ['brutal', 'light'], ['ink', 'dark'], ['terminal', 'dark'], ['retro', 'light']];
+const LOOKS = (process.env.LOOKS || 'ink,brutal,terminal,vapor,retro').split(',');
+const MODES = (process.env.MODES || 'light,dark').split(',');
 
 /* ---------- what the app would answer to the page ---------- */
 const clock = (s) => [s / 60, s % 60].map((n) => String(Math.floor(n)).padStart(2, '0')).join(':');
@@ -104,13 +104,11 @@ async function photograph(lang, { prepare, look, theme, scale, search, ...rest }
 /* ---------- composition ---------- */
 const font = (await readFile(new URL('assets/fonts/InterTight.woff2', ROOT))).toString('base64');
 const frame = (image, paper, zoom, extra = '') => `<div class="w" style="width:${WIN.w * zoom}px;background:${paper};--z:${zoom}px;${extra}"><div class="b"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div><img src="data:image/png;base64,${image}"></div>`;
-const NIGHT = '#191815', PAPER = '#f3f0ea'; // --stage in styles.css, light and dark
-const SHADOW = { [NIGHT]: 'box-shadow:0 0 0 1px rgb(0 0 0/.5),0 30px 80px rgb(0 0 0/.45)', [PAPER]: 'box-shadow:0 0 0 1px rgb(0 0 0/.1),0 6px 14px rgb(0 0 0/.12)' };
-const sheet = (body, round, ground = NIGHT) => `<!doctype html><meta charset="utf-8"><style>
+const sheet = (body, round) => `<!doctype html><meta charset="utf-8"><style>
 @font-face{font-family:Title;font-weight:100 900;src:url(data:font/woff2;base64,${font})}
-*{margin:0;box-sizing:border-box}body{height:100vh;overflow:hidden;background:${ground};color:#fff}
+*{margin:0;box-sizing:border-box}body{height:100vh;overflow:hidden;background:#191815;color:#fff}
 h1{position:absolute;left:0;right:0;top:44px;text-align:center;font:600 52px/1.1 Title;letter-spacing:-.018em;white-space:nowrap}
-.w{position:absolute;overflow:hidden;${round ? 'border-radius:calc(var(--z)*16);' + SHADOW[ground] : ''}}
+.w{position:absolute;overflow:hidden;${round ? 'border-radius:calc(var(--z)*16);box-shadow:0 0 0 1px rgb(0 0 0/.5),0 30px 80px rgb(0 0 0/.45)' : ''}}
 .b{display:flex;gap:calc(var(--z)*9);align-items:center;height:calc(var(--z)*${WIN.bar});padding-left:calc(var(--z)*9)}
 .b i{width:calc(var(--z)*14);height:calc(var(--z)*14);border-radius:50%;box-shadow:inset 0 0 0 .5px rgb(0 0 0/.18)}
 img{display:block;width:100%}</style>${body}`;
@@ -129,20 +127,17 @@ try {
     const deck = await tab(1600, 1000, 1); slides[lang] = [];
     for (const [n, [, kind]] of MEETING.slides.entries()) { await deck.show(slideHTML(lang, kind, n + 1)); slides[lang].push(Buffer.from(await deck.photo({ format: 'jpeg', quality: 90 }), 'base64')); }
     await deck.close();
-    for (const name of (process.argv[3] || [...Object.keys(SHOTS), 'styles', 'styles-dark', 'og'].join()).split(',')) {
-      const file = new URL(name === 'og' ? 'og.jpg' : `${name}.webp`, out).pathname;
-      if (name.startsWith('styles')) {
-        const z = 0.5, w = WIN.w * z + 26, h = (WIN.h + WIN.bar) * z + 26, seen = {};
-        for (const [look, theme] of MOSAIC) seen[look + theme] ??= await photograph(lang, { look, theme, scale: 1.5 * z });
-        const body = '<div style="position:absolute;left:-340px;top:-470px;transform:rotate(-8deg)">' + MOSAIC.map(([look, theme], k) => frame(...seen[look + theme], z, `left:${(k % 4) * w - (Math.floor(k / 4) % 2) * 190 + 60}px;top:${Math.floor(k / 4) * h}px`)).join('') + '</div>';
-        await webp(await compose(sheet(body, true, name === 'styles-dark' ? PAPER : NIGHT), 1600, 800, 1.5), file);
-      } else if (name === 'og') {
-        const title = JSON.parse(await readFile(new URL(`locales/${LOCALES[lang]}.json`, ROOT)))['hero.h1'], z = 1;
-        await writeFile(file, await compose(sheet(`<h1>${title}</h1>` + frame(...await photograph(lang, { scale: z }), z, `left:${(1200 - WIN.w * z) / 2}px;top:138px`), true), 1200, 630, 1, { format: 'jpeg', quality: 86 }));
-      } else {
-        const scale = 2.2; await webp(await compose(sheet(frame(...await photograph(lang, { ...SHOTS[name], scale }), 1), false), WIN.w, WIN.h + WIN.bar, scale), file);
+    for (const name of (process.argv[3] || [...Object.keys(SHOTS), 'og'].join()).split(',')) {
+      if (name === 'og') {
+        const title = JSON.parse(await readFile(new URL(`locales/${LOCALES[lang]}.json`, ROOT)))['hero.h1'];
+        await writeFile(new URL('og.jpg', out), await compose(sheet(`<h1>${title}</h1>` + frame(...await photograph(lang, { scale: 1 }), 1, `left:${(1200 - WIN.w) / 2}px;top:138px`), true), 1200, 630, 1, { format: 'jpeg', quality: 86 }));
+        continue;
       }
-      console.log(file);
+      for (const look of LOOKS) for (const theme of MODES) {
+        const file = `${name}${look === 'ink' ? '' : '-' + look}${theme === 'dark' ? '-dark' : ''}.webp`, scale = 2.2;
+        await webp(await compose(sheet(frame(...await photograph(lang, { ...SHOTS[name], look, theme, scale }), 1), false), WIN.w, WIN.h + WIN.bar, scale), new URL(file, out).pathname);
+      }
+      console.log(lang, name);
     }
   }
 } finally {
