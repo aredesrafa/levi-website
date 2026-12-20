@@ -1,92 +1,41 @@
-/* Levi Recorder — Contact page interactions */
+/* Levi: contact form. The spam controls are described in README.md. */
+const form = document.getElementById('contactForm');
+const error = document.getElementById('formError');
+const submit = form.querySelector('[type=submit]');
+const label = submit.textContent;
 
-// ── Nav mobile toggle (shared behaviour) ──
-const navToggle  = document.getElementById('navToggle');
-const mobileMenu = document.getElementById('mobileMenu');
-
-navToggle?.addEventListener('click', () => {
-  const isOpen = mobileMenu.classList.toggle('open');
-  navToggle.setAttribute('aria-expanded', String(isOpen));
-  mobileMenu.setAttribute('aria-hidden', String(!isOpen));
-  document.body.style.overflow = isOpen ? 'hidden' : '';
-});
-
-// ── Type tabs ──
-const tabs   = document.querySelectorAll('.contact-tab');
-const typeEl = document.getElementById('formType');
-
-tabs.forEach(tab => {
-  tab.addEventListener('click', () => {
-    tabs.forEach(t => {
-      t.classList.remove('active');
-      t.setAttribute('aria-selected', 'false');
-    });
-    tab.classList.add('active');
-    tab.setAttribute('aria-selected', 'true');
-
-    typeEl.value = tab.dataset.type;
-  });
-});
-
-// ── Form submit with success state ──
-const form      = document.getElementById('contactForm');
-const success   = document.getElementById('contactSuccess');
-const formError = document.getElementById('formError');
-
-form?.addEventListener('submit', async e => {
+form.addEventListener('submit', async (e) => {
   e.preventDefault();
-
-  let valid = true;
-  form.querySelectorAll('[required]').forEach(field => {
-    field.classList.remove('error');
-    if (!field.value.trim()) {
-      field.classList.add('error');
-      valid = false;
-    }
+  const missing = [...form.querySelectorAll('[required]')].filter((field) => {
+    const bad = !field.value.trim() || !field.checkValidity();
+    field.setAttribute('aria-invalid', bad);
+    return bad;
   });
-  if (!valid) return;
+  if (missing.length) return missing[0].focus();
 
-  const submitBtn   = form.querySelector('.form-submit');
-  const originalHTML = submitBtn.innerHTML;
-  submitBtn.disabled = true;
-  submitBtn.querySelector('span').textContent = window.t('contact.sending') || 'Sending…';
-  formError.hidden = true;
-
-  const controller = new AbortController();
-  const timeout    = setTimeout(() => controller.abort(), 10000);
-
+  submit.disabled = true;
+  submit.textContent = form.dataset.sending;
+  error.hidden = true;
+  let failure;
   try {
-    const res = await fetch(form.action, {
-      method: 'POST',
-      body: new FormData(form),
-      headers: { Accept: 'application/json' },
-      signal: controller.signal,
-    });
-    clearTimeout(timeout);
-
+    const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(10000) });
     const data = await res.json();
-
-    if (res.ok && data.success) {
-      form.hidden    = true;
-      success.hidden = false;
-    } else {
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = originalHTML;
-      formError.textContent = data.message || window.t('contact.err.generic') || 'Something went wrong. Please try again.';
-      formError.hidden = false;
-      window.turnstile?.reset();
-    }
+    if (!res.ok || !data.success) failure = data.message || form.dataset.errGeneric;
   } catch {
-    clearTimeout(timeout);
-    submitBtn.disabled = false;
-    submitBtn.innerHTML = originalHTML;
-    formError.textContent = window.t('contact.err.connection') || 'Could not send message. Please check your connection and try again.';
-    formError.hidden = false;
-    window.turnstile?.reset();
+    failure = form.dataset.errConnection;
   }
+  submit.disabled = false;
+  submit.textContent = label;
+  if (failure) {
+    error.textContent = failure;
+    error.hidden = false;
+    window.turnstile?.reset(); // tokens are single-use
+    return;
+  }
+  form.hidden = true;
+  const sent = document.getElementById('contactSuccess');
+  sent.hidden = false;
+  sent.focus();
 });
 
-// Clear error state on input
-form?.querySelectorAll('input, textarea').forEach(field => {
-  field.addEventListener('input', () => field.classList.remove('error'));
-});
+form.addEventListener('input', (e) => e.target.removeAttribute('aria-invalid'));

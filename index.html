@@ -1,340 +1,139 @@
 <!DOCTYPE html>
-<html lang="en" data-i18n-title="page.title">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Levi Recorder — Record meetings. Transcribe locally.</title>
-  <meta name="description" content="A native Mac menu bar recorder for mic and system audio. Local transcripts. No bots, no cloud." data-i18n-attr="content:page.description">
-  <meta property="og:title" content="Levi Recorder — Record meetings. Transcribe locally." data-i18n-attr="content:page.title">
-  <meta property="og:description" content="A native Mac menu bar recorder for mic and system audio. Local transcripts. No bots, no cloud." data-i18n-attr="content:page.description">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Levi: record and transcribe meetings on your Mac</title>
+  <meta name="description" content="Levi records your meetings, writes down who said what and keeps the slides next to the words. On your Mac, free, with no bot and no account.">
+  <link rel="canonical" href="https://levirecorder.app/">
+  <link rel="alternate" hreflang="en" href="https://levirecorder.app/">
+  <link rel="alternate" hreflang="pt" href="https://levirecorder.app/pt/">
+  <link rel="alternate" hreflang="es" href="https://levirecorder.app/es/">
+  <link rel="alternate" hreflang="fr" href="https://levirecorder.app/fr/">
+  <link rel="alternate" hreflang="it" href="https://levirecorder.app/it/">
+  <link rel="alternate" hreflang="x-default" href="https://levirecorder.app/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Levi">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://levirecorder.app/">
+  <meta property="og:title" content="Levi: record and transcribe meetings on your Mac">
+  <meta property="og:description" content="Levi records your meetings, writes down who said what and keeps the slides next to the words. On your Mac, free, with no bot and no account.">
+  <meta property="og:image" content="https://levirecorder.app/assets/shots/en/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Momo+Trust+Display&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="/assets/icon-180.png">
+  <link rel="apple-touch-icon" href="/assets/icon-180.png">
+  <link rel="preload" href="/assets/fonts/InterTight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=893be693">
+  <script src="/script.js?v=56eb5b12" defer></script>
 </head>
 <body>
-
-  <!-- ─── Nav ─── -->
-  <header class="nav" id="nav">
-    <div class="container nav-inner">
-      <a href="/" class="logo" aria-label="Levi Recorder home">
-        <img src="assets/icontray-levi-recorder.svg" alt="" class="logo-tray" aria-hidden="true">
-        <img src="assets/levi.svg" alt="Levi" class="logo-wordmark">
-      </a>
-
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#features" data-i18n="nav.features">Features</a>
-        <a href="#how" data-i18n="nav.how">How it works</a>
-        <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
-        <a href="contact.html" data-i18n="nav.contact">Contact</a>
-      </nav>
-
-      <div class="lang-switcher">
-        <button class="lang-btn-globe" aria-label="Language" aria-haspopup="dialog" aria-controls="lang-modal">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-        </button>
-      </div>
-
-      <a href="https://apps.apple.com/us/app/levi-meeting-audio-recorder/id6765791159?ct=website&mt=12" class="btn btn-primary btn-sm nav-cta" target="_blank" rel="noopener" data-i18n="nav.download">Download</a>
-
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span>
-        <span></span>
-      </button>
-    </div>
+  <header class="top wrap">
+    <a class="wordmark" href="/" aria-label="Levi, home"><svg aria-hidden="true" width="86" height="40" viewBox="0 0 86 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.66678 39.2611C5.3585 39.2611 3.49539 38.5714 2.07745 37.1921C0.692483 35.78 0 33.9245 0 31.6256V2.31527H8.01302V30.2463C8.01302 30.8703 8.21087 31.3793 8.60658 31.7734C9.00228 32.1675 9.49691 32.3645 10.0905 32.3645H14.9214V39.2611H7.66678Z" fill="currentColor"/><path d="M32.2251 40C29.3563 40 26.8666 39.4089 24.7562 38.2266C22.6458 37.0115 20.997 35.3038 19.8099 33.1035C18.6558 30.8703 18.0787 28.243 18.0787 25.2217C18.0787 22.2003 18.6558 19.5895 19.8099 17.3892C20.964 15.1888 22.5798 13.4811 24.6573 12.266C26.7677 11.0509 29.2409 10.4433 32.0767 10.4433C35.0116 10.4433 37.5012 11.1002 39.5457 12.4138C41.6231 13.7274 43.173 15.6322 44.1952 18.1281C45.2504 20.624 45.6956 23.6289 45.5307 27.1429H26.1412C26.405 29.2447 27.0975 30.8867 28.2186 32.069C29.3398 33.2512 30.7907 33.8424 32.5714 33.8424C34.0223 33.8424 35.2094 33.4975 36.1327 32.8079C37.056 32.0854 37.6331 31.2151 37.8639 30.197H45.3328C45.0031 32.2332 44.2282 33.9901 43.0081 35.468C41.821 36.913 40.3041 38.0296 38.4575 38.8177C36.6109 39.6059 34.5334 40 32.2251 40ZM32.1262 16.5517C30.5104 16.5517 29.1749 17.0772 28.1197 18.1281C27.0645 19.1461 26.405 20.5255 26.1412 22.266H37.6166C37.4847 20.197 36.8747 18.7356 35.7865 17.8818C34.6983 16.9951 33.4782 16.5517 32.1262 16.5517Z" fill="currentColor"/><path d="M60.536 40C59.0521 40 57.832 39.4745 56.8757 38.4236C55.9194 37.3727 54.9631 35.5008 54.0069 32.8079L46.1917 11.1823H54.452L60.536 29.803L66.4715 11.1823H74.534L66.9662 32.7094C66.0099 35.4351 65.0536 37.3399 64.0973 38.4236C63.174 39.4745 61.9869 40 60.536 40Z" fill="currentColor"/><path d="M81.4989 8.12808C80.2128 8.12808 79.1246 7.75041 78.2343 6.99507C77.3769 6.23974 76.9482 5.25452 76.9482 4.03941C76.9482 2.85714 77.3769 1.88834 78.2343 1.133C79.1246 0.377668 80.2128 0 81.4989 0C82.7519 0 83.8071 0.377668 84.6645 1.133C85.5548 1.88834 86 2.85714 86 4.03941C86 5.25452 85.5548 6.23974 84.6645 6.99507C83.8071 7.75041 82.7519 8.12808 81.4989 8.12808ZM77.4923 39.2611V11.1823H85.5054V39.2611H77.4923Z" fill="currentColor"/></svg></a>
+    <a class="suggest" hidden></a>
+    <details class="langs">
+      <summary aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>English</span></summary>
+      <ul>
+        <li><a href="/" lang="en" hreflang="en" data-suggest="Read in English" aria-current="true">English</a></li>
+        <li><a href="/pt/" lang="pt-BR" hreflang="pt" data-suggest="Ler em português">Português</a></li>
+        <li><a href="/es/" lang="es" hreflang="es" data-suggest="Leer en español">Español</a></li>
+        <li><a href="/fr/" lang="fr" hreflang="fr" data-suggest="Lire en français">Français</a></li>
+        <li><a href="/it/" lang="it" hreflang="it" data-suggest="Leggi in italiano">Italiano</a></li>
+      </ul>
+    </details>
   </header>
 
-  <!-- Mobile menu -->
-  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-    <a href="#features" data-i18n="nav.features">Features</a>
-    <a href="#how" data-i18n="nav.how">How it works</a>
-    <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
-    <a href="contact.html" data-i18n="nav.contact">Contact</a>
-    <a href="https://apps.apple.com/us/app/levi-meeting-audio-recorder/id6765791159?ct=website&mt=12" class="btn btn-primary" target="_blank" rel="noopener" data-i18n="mobile.download">Download on Mac App Store</a>
-  </div>
+  <main>
 
-
-  <!-- ─── Hero ─── -->
-  <section class="hero" id="top">
-    <div class="hero-grid" aria-hidden="true"></div>
-
-    <div class="hero-body">
-
-      <!-- Left col: real app screenshot, flush left + bottom -->
-      <div class="hero-screenshot-wrap">
-        <img
-          src="assets/hero-screenshot.png"
-          alt="Levi Recorder popover showing Recording state with recent transcribed meetings"
-          class="hero-screenshot"
-          draggable="false"
-        >
-      </div>
-
-      <!-- Right col: text -->
-      <div class="hero-text">
-        <div class="hero-badge animate-in" style="--d:0.05s">
-          <span class="badge-pulse"></span>
-          <span data-i18n="hero.badge">Mac App Store · Free</span>
+    <section class="hero">
+      <div class="wrap intro">
+        <h1>Record and transcribe meetings on your Mac</h1>
+        <div class="offer">
+          <p class="free">Free. No account.</p>
+          <div class="get">
+          <a class="btn store" href="https://apps.apple.com/app/levi-meeting-audio-recorder/id6765791159?ct=website&amp;mt=12">Download on the Mac App Store</a>
+          <button class="btn share" type="button" data-copied="Link copied"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5M6 11H5v10h14V11h-1"/></svg><span>Send to my Mac</span></button>
+          <p>macOS 14.4 or later · Apple silicon</p>
         </div>
-
-        <h1 class="hero-headline animate-in" style="--d:0.15s" data-i18n-html="hero.headline">
-          Record meetings.<br><span class="hero-orange">Transcribe locally.</span>
-        </h1>
-
-        <p class="hero-sub animate-in" style="--d:0.25s" data-i18n="hero.sub">
-          A native Mac menu bar recorder for mic&nbsp;+&nbsp;system audio. No bots, no cloud account, no monthly fee.
-        </p>
-
-        <ul class="hero-pills animate-in" style="--d:0.32s" aria-label="Key features">
-          <li data-i18n="hero.pill1">Both sides recorded</li>
-          <li data-i18n="hero.pill2">Auto Mode</li>
-          <li data-i18n="hero.pill3">Local transcripts</li>
-          <li data-i18n="hero.pill4">Free, no limits</li>
-        </ul>
-
-        <div class="hero-actions animate-in" style="--d:0.4s">
-          <a href="https://apps.apple.com/us/app/levi-meeting-audio-recorder/id6765791159?ct=website&mt=12" class="btn btn-primary btn-lg" target="_blank" rel="noopener">
-            <svg width="17" height="17" viewBox="-150 -296.79925 1300 1780.7955" fill="currentColor" aria-hidden="true"><path d="M979.042 925.187c-17.954 41.478-39.206 79.657-63.828 114.76-33.563 47.852-61.044 80.975-82.222 99.37-32.83 30.191-68.006 45.654-105.672 46.533-27.041 0-59.652-7.695-97.611-23.304-38.085-15.535-73.084-23.23-105.086-23.23-33.563 0-69.56 7.695-108.061 23.23-38.561 15.61-69.625 23.744-93.376 24.55-36.12 1.539-72.123-14.364-108.06-47.78-22.938-20.006-51.627-54.302-85.997-102.887-36.875-51.884-67.191-112.048-90.942-180.64C12.751 781.703 0 709.96 0 640.504c0-79.562 17.192-148.183 51.627-205.687 27.063-46.189 63.066-82.625 108.127-109.372 45.06-26.748 93.749-40.379 146.182-41.25 28.69 0 66.312 8.874 113.066 26.315 46.622 17.5 76.557 26.374 89.682 26.374 9.812 0 43.068-10.377 99.443-31.064 53.313-19.185 98.307-27.13 135.168-24 99.883 8.061 174.923 47.435 224.828 118.372-89.33 54.126-133.52 129.935-132.64 227.187.806 75.751 28.287 138.788 82.295 188.84 24.476 23.23 51.81 41.184 82.222 53.935-6.595 19.126-13.557 37.447-20.958 55.034zM749.964 23.751c0 59.373-21.692 114.81-64.928 166.122-52.176 61-115.286 96.248-183.724 90.686a184.836 184.836 0 01-1.378-22.498c0-56.998 24.813-117.998 68.878-167.873 21.999-25.253 49.978-46.25 83.907-63 33.856-16.5 65.88-25.625 95.999-27.188.88 7.937 1.246 15.875 1.246 23.75z"/></svg>
-            <span data-i18n="hero.download">Download on the Mac App Store</span>
-          </a>
-        </div>
-
-        <p class="hero-compat animate-in" style="--d:0.48s" data-i18n="hero.compat">
-          Works with Zoom, Google Meet, Teams, Slack, Discord &amp; any VoIP app
-        </p>
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- ─── Feature belt ─── -->
-  <div class="belt" aria-hidden="true">
-    <div class="container belt-inner">
-      <span data-i18n="belt.both">Both sides recorded</span>
-      <span class="sep">·</span>
-      <span data-i18n="belt.auto">Auto Mode</span>
-      <span class="sep">·</span>
-      <span data-i18n="belt.transcripts">Local transcripts</span>
-      <span class="sep">·</span>
-      <span data-i18n="belt.noise">Noise reduction</span>
-      <span class="sep">·</span>
-      <span data-i18n="belt.cloud">No cloud</span>
-      <span class="sep">·</span>
-      <span data-i18n="belt.pro">Free, no limits</span>
-    </div>
-  </div>
-
-
-  <!-- ─── Features ─── -->
-  <section class="features section-warm" id="features">
-    <div class="container">
-      <header class="section-header">
-        <h2 data-i18n-html="features.header.h2">One job,&nbsp;<span class="orange">done well.</span></h2>
-        <p data-i18n="features.header.p">Everything you need from a meeting recorder. Nothing you don't.</p>
-      </header>
-
-      <div class="features-grid">
-
-        <div class="feature-card reveal">
-          <div class="ficon">
-            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-              <rect x="8" y="2" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M4 10c0 3.866 3.134 7 7 7s7-3.134 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              <line x1="11" y1="17" x2="11" y2="20.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              <line x1="8" y1="20.5" x2="14" y2="20.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3 data-i18n="feat1.h3">Both sides recorded</h3>
-          <p data-i18n="feat1.p">Captures your mic and the audio from your Mac in one file. No need to record separately or mix later.</p>
-        </div>
-
-        <div class="feature-card reveal" style="--delay:60ms">
-          <div class="ficon">
-            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-              <circle cx="11" cy="11" r="3" stroke="currentColor" stroke-width="1.5"/>
-              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.5 2"/>
-              <path d="M11 1v2M11 19v2M1 11h2M19 11h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3 data-i18n="feat2.h3">Auto Mode</h3>
-          <p data-i18n="feat2.p">Starts recording automatically when meeting apps use the microphone. No manual timer needed.</p>
-        </div>
-
-        <div class="feature-card reveal" style="--delay:120ms">
-          <div class="ficon">
-            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-              <rect x="3" y="3" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M7 8h8M7 11.5h5M7 15h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3 data-i18n="feat3.h3">Local transcripts</h3>
-          <p data-i18n-html="feat3.p">Creates a plain <code>.txt</code> sidecar next to the <code>.m4a</code> after recording ends. Speaker labels included.</p>
-        </div>
-
-        <div class="feature-card reveal" style="--delay:0ms">
-          <div class="ficon">
-            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-              <path d="M1.5 11S4 7.5 7 7.5c2.2 0 3.8 1.8 5 3.5s2.8 3.5 5 3.5c3 0 3.5-3.5 3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <h3 data-i18n="feat4.h3">Noise reduction</h3>
-          <p data-i18n="feat4.p">Cleans recordings on-device with no cloud upload. Quieter background, clearer audio from both sides.</p>
-        </div>
-
-        <div class="feature-card reveal" style="--delay:60ms">
-          <div class="ficon">
-            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-              <path d="M11 2C6.03 2 2 6.03 2 11s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9Z" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M7.5 8.5 14.5 8.5M7.5 11H12M7.5 13.5H10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
-              <path d="M14.5 11.5l-2 2-1-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <h3 data-i18n="feat5.h3">No bots, no cloud</h3>
-          <p data-i18n="feat5.p">Recording and transcription run entirely on your Mac. Your audio is not sent to any server.</p>
-        </div>
-
-        <div class="feature-card reveal" style="--delay:120ms">
-          <div class="ficon">
-            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-              <path d="M11 3a8 8 0 1 0 0 16A8 8 0 0 0 11 3Z" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M11 7v4l2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M4.5 4.5 3 3M17.5 4.5 19 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/>
-            </svg>
-          </div>
-          <h3 data-i18n="feat6.h3">Stays out of the way</h3>
-          <p data-i18n="feat6.p">A small menu bar icon, and one window that opens when you want to find and reread a meeting. No constant notifications.</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ─── How it works ─── -->
-  <section class="how section-dark" id="how">
-    <div class="container">
-      <header class="section-header section-header--dark">
-        <h2 data-i18n="how.header.h2">How it works.</h2>
-        <p data-i18n="how.header.p">Three steps. No setup, no dashboard.</p>
-      </header>
-
-      <div class="steps">
-        <div class="step reveal">
-          <div class="step-num" aria-hidden="true">01</div>
-          <div class="step-divider" aria-hidden="true"></div>
-          <h3 data-i18n="step1.h3">Meeting starts</h3>
-          <p data-i18n="step1.p">Levi watches for microphone activity. The moment a meeting app activates the mic, recording begins automatically — no clicks, no timers.</p>
-        </div>
-        <div class="step reveal" style="--delay:80ms">
-          <div class="step-num" aria-hidden="true">02</div>
-          <div class="step-divider" aria-hidden="true"></div>
-          <h3 data-i18n="step2.h3">Meeting ends</h3>
-          <p data-i18n-html="step2.p">When mic activity stops, Levi stops recording. The audio is mixed, optionally denoised, and saved as a compact <code>.m4a</code> — all in the background.</p>
-        </div>
-        <div class="step reveal" style="--delay:160ms">
-          <div class="step-num" aria-hidden="true">03</div>
-          <h3 data-i18n="step3.h3">Get audio&nbsp;+&nbsp;transcript</h3>
-          <p data-i18n-html="step3.p">A <code>.m4a</code> and a <code>.txt</code> transcript with speaker labels land in your chosen folder. Ready to search, share, or archive.</p>
         </div>
       </div>
-    </div>
-  </section>
+      <div class="stage"><img src="/assets/shots/en/hero.webp?v=4814bb47" width="2332" height="1654" alt="The Levi window with a transcribed meeting: each person’s words with their name and time, and the slide shown beside them." fetchpriority="high"></div>
+    </section>
 
+    <section class="scene wrap start">
+      <div class="say"><h2>Starts when your meeting starts</h2><p>When a call turns on the microphone, Levi records you and everyone else. When the call ends, it stops.</p></div>
+      <div class="stage"><img src="/assets/shots/en/start.webp?v=05d912fa" width="2332" height="1654" alt="The Levi meeting list with Automatic turned on and a recording in progress at the top." loading="lazy"></div>
+    </section>
 
-  <!-- ─── About quote ─── -->
-  <section class="about section-warm">
-    <div class="container about-inner">
-      <span class="about-eyebrow" data-i18n="about.eyebrow">What Levi is</span>
-      <blockquote class="reveal" data-i18n-html="about.quote">
-        "Levi is <strong>not a meeting bot</strong> and <strong>not a cloud notes service</strong>. It's a quiet macOS
-        app that captures mic and system audio, optionally cleans the recording,
-        and creates a local transcript you can actually use."
-      </blockquote>
-    </div>
-  </section>
+    <section class="scene wrap slides">
+      <div class="say"><h2>The slide, next to what was said</h2><p>Turn on slide capture, and Levi keeps the slides from the call beside the words spoken over them.</p></div>
+      <div class="stage"><img src="/assets/shots/en/slides.webp?v=15ec85ee" width="2332" height="1654" alt="The Slides tab of a meeting: a schedule on the left and what was said about it on the right." loading="lazy"></div>
+    </section>
 
+    <section class="scene wrap search">
+      <div class="say"><h2>Find it in any meeting</h2><p>Type a word to see every meeting where it came up, with the sentence around it.</p></div>
+      <div class="stage"><img src="/assets/shots/en/search.webp?v=25f8f537" width="2332" height="1654" alt="Search results in Levi: the word “counter” highlighted in sentences from six meetings." loading="lazy"></div>
+    </section>
 
-  <!-- ─── Privacy ─── -->
-  <section class="privacy section-hero" id="privacy">
-    <div class="container privacy-inner">
-      <div class="privacy-shield" aria-hidden="true">
-        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
-          <path d="M18 3 5 8v10c0 7.18 5.58 13.9 13 15.9C25.42 31.9 31 25.18 31 18V8L18 3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M13 18l4 4 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+    <section class="yours wrap">
+      <div class="pair">
+        <div class="say"><h2><span>No bot.</span> <span>No account.</span> <span>Your files.</span></h2><p>Nobody extra joins the call. Levi records and transcribes on your Mac, and each meeting becomes a folder you can open, move or delete.</p></div>
+        <div class="files">
+          <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h6.5l2 2.5H21v10.5H3z"/></svg><b>meeting_2026-12-15_10-00-00</b></p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10.5v3"/></svg><b>.m4a</b><span>the audio</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 10h14M5 14h14M5 18h8"/></svg><b>.txt</b><span>the conversation, as text</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h6.5l2 2.5H21v10.5H3z"/></svg><b>slides</b><span>the slides</span></li>
+          </ul>
+        </div>
       </div>
+      <div class="pair">
+        <div class="say"><h2>Your text, in the AI you choose</h2><p>The transcript is plain text that says who spoke and when. Copy it and paste it into the assistant you already use.</p></div>
+        <pre class="sample">[Marina] 00:00
+Good morning! Today we lock the plan for our second store. I’ll start with the date, then the floor plan and the budget.
 
-      <h2 class="reveal" data-i18n="privacy_section.h2">Built for your&nbsp;AI workflow.</h2>
+[Leo] 00:41
+Can we still make March 6? The oven supplier asked for one more week.
 
-      <p class="privacy-body reveal" data-i18n="privacy_section.body">
-        Transcription runs entirely on your Mac — audio never leaves your device.
-        Once the transcript is ready, feed it into whichever AI you trust:
-        use Claude, Gemini, ChatGPT, or any other tool to generate summaries,
-        action items, or project context. Levi gives you the raw material;
-        you choose what to do with it.
-      </p>
-
-      <div class="privacy-tags reveal">
-        <span><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M5 7l1.5 1.5L9.5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-i18n="privacy_section.tag1">No cloud account</span></span>
-        <span><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M5 7l1.5 1.5L9.5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-i18n="privacy_section.tag2">No bots joining calls</span></span>
-        <span><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M5 7l1.5 1.5L9.5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-i18n="privacy_section.tag3">Audio stays on your Mac</span></span>
-        <span><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M5 7l1.5 1.5L9.5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-i18n="privacy_section.tag4">Works with Claude, Gemini, GPT</span></span>
+[Marina] 01:03
+We can. The oven arrives on February 12 and the counter is ready before that, in January.</pre>
       </div>
-    </div>
-  </section>
+    </section>
 
+    <section class="styles">
+      <div class="wrap say"><h2>Pick your Levi</h2><p>Ink, Brutal, Terminal, Vaporwave and Retrofuturism, in light or dark.</p></div>
+      <img src="/assets/shots/en/styles.webp?v=85b3d6e9" width="2400" height="1200" alt="Levi windows in all five styles, side by side." loading="lazy">
+    </section>
 
+    <section class="faq wrap">
+      <h2>Questions</h2>
+      <dl>
+        <div><dt>Is it really free?</dt><dd>Yes. The Mac app has nothing to buy and no recording limit.</dd></div>
+        <div><dt>Which meeting apps does it work with?</dt><dd>Any app or browser that uses the microphone, including Zoom, Google Meet, Teams, Slack and Discord. You can also start a recording yourself.</dd></div>
+        <div><dt>What leaves my Mac?</dt><dd>Levi doesn’t upload your recordings or transcripts. It connects to the internet only to download the transcription models. If your meetings folder is in iCloud Drive or another syncing service, that service keeps its own copy.</dd></div>
+        <div><dt>Do I need to tell the other people?</dt><dd>Yes, tell them. Levi doesn’t appear in the call, so nobody will know unless you say so, and in many places recording requires everyone’s consent.</dd></div>
+      </dl>
+    </section>
 
+    <section class="last wrap">
+      <img src="/assets/icon.webp" width="320" height="318" alt="">
+      <h2>Free. No account.</h2>
+      <div class="get">
+          <a class="btn store" href="https://apps.apple.com/app/levi-meeting-audio-recorder/id6765791159?ct=website&amp;mt=12">Download on the Mac App Store</a>
+          <button class="btn share" type="button" data-copied="Link copied"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5M6 11H5v10h14V11h-1"/></svg><span>Send to my Mac</span></button>
+          <p>macOS 14.4 or later · Apple silicon</p>
+        </div>
+    </section>
+  </main>
 
-  <!-- ─── Bottom CTA ─── -->
-  <section class="cta-section section-hero">
-    <div class="container cta-inner">
-      <img src="assets/icon-levi-app-dark.png" alt="Levi Recorder icon" class="cta-icon" width="72" height="72">
-      <h2 class="reveal" data-i18n="cta.h2">Never lose what&nbsp;was said.</h2>
-      <p class="reveal" data-i18n="cta.p">Download Levi Recorder, free for your Mac.</p>
-      <a href="https://apps.apple.com/us/app/levi-meeting-audio-recorder/id6765791159?ct=website&mt=12" class="btn btn-primary btn-lg reveal" target="_blank" rel="noopener" data-i18n="cta.btn">Download on the Mac App Store</a>
-      <p class="cta-fine reveal" data-i18n="cta.fine">macOS 14.4 or later · Apple silicon</p>
-    </div>
-  </section>
-
-
-  <!-- ─── Footer ─── -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <a href="/" class="logo" aria-label="Levi Recorder home">
-        <img src="assets/icontray-levi-recorder.svg" alt="" class="logo-tray" aria-hidden="true">
-        <img src="assets/levi.svg" alt="Levi" class="logo-wordmark">
-      </a>
-      <nav class="footer-links" aria-label="Footer navigation">
-        <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
-        <a href="https://apps.apple.com/us/app/levi-meeting-audio-recorder/id6765791159?ct=website&mt=12" target="_blank" rel="noopener" data-i18n="footer.appstore">Mac App Store</a>
-        <a href="contact.html" data-i18n="footer.contact">Contact</a>
-      </nav>
-      <p class="footer-copy" data-i18n="footer.copy">© 2026 Levi Recorder</p>
-    </div>
+  <footer class="foot wrap">
+    <span>© 2026 Levi Recorder</span>
+    <nav>
+      <a href="https://apps.apple.com/app/levi-meeting-audio-recorder/id6765791159?ct=website&amp;mt=12">Mac App Store</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/contact">Contact</a>
+    </nav>
   </footer>
-
-  <!-- Language Modal -->
-  <div id="lang-modal" class="lang-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Select Language">
-    <div class="lang-modal-backdrop" data-close-modal></div>
-    <div class="lang-modal-content">
-      <button class="lang-modal-close" data-close-modal aria-label="Close modal">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-      </button>
-      <div class="lang-options">
-        <button class="lang-option lang-option--active" data-locale="en">English <span class="lang-option-indicator"></span></button>
-        <button class="lang-option" data-locale="pt-BR">Português <span class="lang-option-indicator"></span></button>
-        <button class="lang-option" data-locale="es">Español <span class="lang-option-indicator"></span></button>
-        <button class="lang-option" data-locale="it">Italiano <span class="lang-option-indicator"></span></button>
-        <button class="lang-option" data-locale="fr">Français <span class="lang-option-indicator"></span></button>
-      </div>
-    </div>
-  </div>
-
-  <script src="i18n.js"></script>
-  <script src="script.js"></script>
 </body>
 </html>

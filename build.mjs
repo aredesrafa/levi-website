@@ -1,0 +1,217 @@
+// Writes every page of the site from locales/*.json. No dependencies.
+// Usage: node build.mjs   (commit the result: GitHub Pages serves it as it is)
+import { createHash } from 'node:crypto';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+
+const SITE = 'https://levirecorder.app';
+const STORE = 'https://apps.apple.com/app/levi-meeting-audio-recorder/id6765791159?ct=website&amp;mt=12';
+// English lives at the root: the app opens /contact and the store links to /privacy.html.
+const LANGS = [
+  { code: 'en', file: 'en', dir: '', name: 'English', og: 'en_US' },
+  { code: 'pt', file: 'pt-BR', dir: 'pt/', name: 'Português', og: 'pt_BR' },
+  { code: 'es', file: 'es', dir: 'es/', name: 'Español', og: 'es_ES' },
+  { code: 'fr', file: 'fr', dir: 'fr/', name: 'Français', og: 'fr_FR' },
+  { code: 'it', file: 'it', dir: 'it/', name: 'Italiano', og: 'it_IT' },
+].map((l) => ({ ...l, t: JSON.parse(readFileSync(`locales/${l.file}.json`)) }));
+const PAGES = { home: ['index.html', ''], contact: ['contact.html', 'contact'], privacy: ['privacy.html', 'privacy.html'] };
+
+const esc = (s) => s.replace(/&(?!\w+;)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// A changed file gets a new address, so nobody sees a new page with an old style sheet.
+const asset = (path) => `/${path}?v=${createHash('sha256').update(readFileSync(path)).digest('hex').slice(0, 8)}`;
+const wordmark = readFileSync('assets/levi.svg', 'utf8').replace(/ style="[^"]*"/g, '').replace(/fill="white"/g, 'fill="currentColor"').replace('<svg', '<svg aria-hidden="true"').replace(/\n/g, '');
+
+const url = (lang, page) => `/${lang.dir}${PAGES[page][1]}`;
+
+function layout(lang, page, title, description, body, script = '') {
+  const { t } = lang, here = SITE + url(lang, page);
+  return `<!DOCTYPE html>
+<html lang="${lang.file}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}">
+  <link rel="canonical" href="${here}">
+${LANGS.map((l) => `  <link rel="alternate" hreflang="${l.code}" href="${SITE}${url(l, page)}">`).join('\n')}
+  <link rel="alternate" hreflang="x-default" href="${SITE}${url(LANGS[0], page)}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Levi">
+  <meta property="og:locale" content="${lang.og}">
+  <meta property="og:url" content="${here}">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:image" content="${SITE}/assets/shots/${lang.code}/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/icon-180.png">
+  <link rel="apple-touch-icon" href="/assets/icon-180.png">
+  <link rel="preload" href="/assets/fonts/InterTight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="${asset('styles.css')}">
+  <script src="${asset('script.js')}" defer></script>${script}
+</head>
+<body>
+  <header class="top wrap">
+    <a class="wordmark" href="${url(lang, 'home')}" aria-label="${esc(t['nav.home'])}">${wordmark}</a>
+    <a class="suggest" hidden></a>
+    <details class="langs">
+      <summary aria-label="${esc(t['nav.language'])}: ${lang.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>${lang.name}</span></summary>
+      <ul>
+${LANGS.map((l) => `        <li><a href="${url(l, page)}" lang="${l.file}" hreflang="${l.code}" data-suggest="${esc(l.t['nav.suggest'])}"${l === lang ? ' aria-current="true"' : ''}>${l.name}</a></li>`).join('\n')}
+      </ul>
+    </details>
+  </header>
+
+  <main>
+${body}
+  </main>
+
+  <footer class="foot wrap">
+    <span>© 2026 Levi Recorder</span>
+    <nav>
+      <a href="${STORE}">${t['footer.appstore']}</a>
+      <a href="${url(lang, 'privacy')}"${page === 'privacy' ? ' aria-current="page"' : ''}>${t['footer.privacy']}</a>
+      <a href="${url(lang, 'contact')}"${page === 'contact' ? ' aria-current="page"' : ''}>${t['footer.contact']}</a>
+    </nav>
+  </footer>
+</body>
+</html>
+`;
+}
+
+// On a phone the store button cannot install a Mac app, so CSS swaps it for sharing the link.
+const get = ({ t }) => `<div class="get">
+          <a class="btn store" href="${STORE}">${t.get}</a>
+          <button class="btn share" type="button" data-copied="${esc(t['share.copied'])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5M6 11H5v10h14V11h-1"/></svg><span>${t.share}</span></button>
+          <p>${t.req}</p>
+        </div>`;
+const shot = (lang, name, eager) => `<img src="${asset(`assets/shots/${lang.code}/${name}.webp`)}" width="2332" height="1654" alt="${esc(lang.t[name + '.alt'])}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+
+function home(lang) {
+  const { t } = lang;
+  const scene = (name) => `
+    <section class="scene wrap ${name}">
+      <div class="say"><h2>${t[name + '.h2']}</h2><p>${t[name + '.p']}</p></div>
+      <div class="stage">${shot(lang, name)}</div>
+    </section>`;
+  const faq = [1, 2, 3, 4].map((n) => `        <div><dt>${t['faq.q' + n]}</dt><dd>${t['faq.a' + n]}</dd></div>`).join('\n');
+  const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const folder = icon('M3 6.5h6.5l2 2.5H21v10.5H3z'), audio = icon('M4 10v4M8 7v10M12 4v16M16 8v8M20 10.5v3'), text = icon('M5 6h14M5 10h14M5 14h14M5 18h8');
+  return layout(lang, 'home', t['page.title'], t['page.description'], `
+    <section class="hero">
+      <div class="wrap intro">
+        <h1>${t['hero.h1']}</h1>
+        <div class="offer">
+          <p class="free">${t['hero.free']}</p>
+          ${get(lang)}
+        </div>
+      </div>
+      <div class="stage">${shot(lang, 'hero', true)}</div>
+    </section>
+${['start', 'slides', 'search'].map(scene).join('\n')}
+
+    <section class="yours wrap">
+      <div class="pair">
+        <div class="say"><h2>${t['files.h2'].split(/(?<=\.) /).map((s) => `<span>${s}</span>`).join(' ')}</h2><p>${t['files.p']}</p></div>
+        <div class="files">
+          <p>${folder}<b>meeting_2026-12-15_10-00-00</b></p>
+          <ul>
+            <li>${audio}<b>.m4a</b><span>${t['files.audio']}</span></li>
+            <li>${text}<b>.txt</b><span>${t['files.text']}</span></li>
+            <li>${folder}<b>slides</b><span>${t['files.slides']}</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="say"><h2>${t['ai.h2']}</h2><p>${t['ai.p']}</p></div>
+        <pre class="sample">${esc(t['ai.sample'])}</pre>
+      </div>
+    </section>
+
+    <section class="styles">
+      <div class="wrap say"><h2>${t['styles.h2']}</h2><p>${t['styles.p']}</p></div>
+      <img src="${asset(`assets/shots/${lang.code}/styles.webp`)}" width="2400" height="1200" alt="${esc(t['styles.alt'])}" loading="lazy">
+    </section>
+
+    <section class="faq wrap">
+      <h2>${t['faq.h2']}</h2>
+      <dl>
+${faq}
+      </dl>
+    </section>
+
+    <section class="last wrap">
+      <img src="/assets/icon.webp" width="320" height="318" alt="">
+      <h2>${t['hero.free']}</h2>
+      ${get(lang)}
+    </section>`);
+}
+
+function contact(lang) {
+  const { t } = lang, f = (k) => t['contact.form.' + k];
+  // Field names, the Turnstile widget and the hidden trap are part of the spam controls (README).
+  return layout(lang, 'contact', t['contact.page.title'], t['contact.page.description'], `
+    <div class="contact wrap">
+      <h1>${t['contact.title']}</h1>
+      <form id="contactForm" action="https://levi-contact.infinitybuilder.workers.dev" method="POST" novalidate
+        data-sending="${esc(t['contact.sending'])}" data-err-generic="${esc(t['contact.err.generic'])}" data-err-connection="${esc(t['contact.err.connection'])}">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+        <div class="kinds">
+${['feedback', 'support', 'contact'].map((k, i) => `          <label><input type="radio" name="type" value="${k}"${i ? '' : ' checked'}><span>${t['contact.tab.' + k]}</span></label>`).join('\n')}
+        </div>
+        <label>${f('name_label')}<input type="text" name="name" autocomplete="name" required></label>
+        <label>${f('email_label')}<input type="email" name="email" autocomplete="email" required></label>
+        <label>${f('msg_label')}<textarea name="message" rows="6" placeholder="${esc(f('msg_placeholder'))}" required></textarea></label>
+        <!-- Turnstile widget "levirecorder-contact". The site key is public; the matching secret is the Worker's TURNSTILE_SECRET_KEY. -->
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAEFKp-Z23LwCv19W" data-theme="light" data-action="contact"></div>
+        <p class="error" id="formError" role="alert" hidden></p>
+        <button type="submit" class="btn">${f('submit')}</button>
+        <p class="note">${f('note')}</p>
+      </form>
+      <div class="sent" id="contactSuccess" tabindex="-1" hidden>
+        <h2>${t['contact.success.h2']}</h2>
+        <p>${t['contact.success.p']}</p>
+        <a href="${url(lang, 'home')}">${t['contact.success.btn']}</a>
+      </div>
+    </div>`, `
+  <script src="${asset('contact.js')}" defer></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>`);
+}
+
+function privacy(lang) {
+  const { t } = lang;
+  const sections = ['s1', 's2', 's3', 's4', 's5', 's6', 's10', 's7', 's8', 's9'].map((s) => `
+      <section>
+        <h2>${t[`privacy.${s}.h2`]}</h2>
+${['p', 'p1', 'p2', 'p3'].map((p) => t[`privacy.${s}.${p}`]).filter(Boolean).map((p) => `        <p>${p.replace('href="contact.html"', `href="${url(lang, 'contact')}"`)}</p>`).join('\n')}
+      </section>`).join('');
+  return layout(lang, 'privacy', t['privacy.page.title'], t['privacy.page.description'], `
+    <article class="policy wrap">
+      <header>
+        <h1>${t['privacy.title']}</h1>
+        <p class="lead">${t['privacy.lead']}</p>
+        <p class="note">${t['privacy.eyebrow']}</p>
+      </header>${sections}
+    </article>`);
+}
+
+for (const lang of LANGS) {
+  if (lang.dir) mkdirSync(lang.dir, { recursive: true });
+  for (const [page, make] of Object.entries({ home, contact, privacy })) {
+    const html = make(lang);
+    if (html.includes('undefined')) throw new Error(`missing text in ${lang.code} ${page}`);
+    writeFileSync(lang.dir + PAGES[page][0], html);
+  }
+}
+
+const entry = (lang, page) => `  <url>
+    <loc>${SITE}${url(lang, page)}</loc>
+${LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l.code}" href="${SITE}${url(l, page)}"/>`).join('\n')}
+  </url>`;
+writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${Object.keys(PAGES).flatMap((page) => LANGS.map((l) => entry(l, page))).join('\n')}
+</urlset>
+`);
+writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+console.log(`${LANGS.length * 3} pages, sitemap.xml, robots.txt`);

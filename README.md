@@ -1,29 +1,66 @@
-# Levi Recorder — Marketing Website
+# Levi Recorder: website
 
-Static marketing site for **Levi Meeting Audio Recorder**, served at
-**https://levirecorder.app**. Plain HTML/CSS/JS (no framework, no build step)
-plus a small Cloudflare Worker that backs the contact form.
+The site of **Levi**, served at **https://levirecorder.app**: plain HTML, CSS
+and JS, plus a small Cloudflare Worker behind the contact form.
 
-## Stack
+## How it is made
 
-- **Static pages:** `index.html`, `contact.html`, `privacy.html`.
-- **Styles:** `styles.css` (home), `contact.css`, `privacy.css`.
-- **Scripts:** `script.js` (home interactions),
-  `contact.js` (contact form), `i18n.js` (localization).
-- **Localization:** `locales/*.json` (en, pt-BR, es, it, fr) loaded by `i18n.js`.
-- **Contact backend:** `worker/` — Cloudflare Worker `levi-contact` that
-  receives the form POST and sends mail via the Resend API.
+Three pages (home, contact, privacy) in five languages. `build.mjs` writes all
+fifteen, `sitemap.xml` and `robots.txt` from the texts in `locales/*.json`:
+
+```bash
+node build.mjs
+```
+
+**Never edit the generated pages by hand**: change `locales/` (text),
+`build.mjs` (structure) or `styles.css`, run the build and commit the result.
+There are no dependencies to install.
+
+| Language | Home | Contact | Privacy |
+| --- | --- | --- | --- |
+| English | `/` | `/contact` | `/privacy.html` |
+| Portuguese, Spanish, French, Italian | `/pt/`, `/es/`, `/fr/`, `/it/` | `/pt/contact`… | `/pt/privacy.html`… |
+
+`/contact` and `/privacy.html` must keep working: the Mac app opens the first
+and the App Store listing points to the second.
+
+Nobody is redirected by language. When the browser prefers another language the
+site has, the header offers a link to it.
+
+### Images
+
+`tools/shots.mjs` photographs the real window page of the app, with invented
+meetings, in the five languages:
+
+```bash
+node tools/shots.mjs              # everything, about two minutes
+node tools/shots.mjs pt hero,og   # one language, some images
+node build.mjs                    # afterwards: image addresses carry a hash
+```
+
+It reads the page from a git tag of the `levi` repo (`LEVI_TAG`, default
+`mac-2.0.0-28`) and the meetings from `levi-marketing/capturas`, both expected
+under `~/Developer/LABS` (`LABS` changes that). It needs Google Chrome and
+`cwebp`. Show only what the published version of the app has.
+
+### Rules of the content
+
+- No trackers and no third-party requests, except the Cloudflare check on the
+  contact page. The font is served from `assets/fonts/`.
+- Do not promise that nothing ever leaves the Mac: the person may keep the
+  folder in a service that syncs.
+- In Portuguese, "bot", never "robô".
 
 ## Local development
 
-It is a static site, so any static server works:
-
 ```bash
-python3 -m http.server 8000   # then open http://localhost:8000
+node tools/serve.mjs 8000   # then open http://localhost:8000
 ```
 
-`localhost:8000` / `127.0.0.1:8000` are already in the Worker's CORS allow-list,
-so the contact form works locally against the deployed Worker.
+It answers like GitHub Pages (`/contact` serves `contact.html`). Only
+`localhost:8000` and `127.0.0.1:8000` are in the Worker's CORS allow-list. From
+another port the browser hides the Worker's answer, **but the message is still
+sent**, so do not submit the form just to try it.
 
 ## Deploy
 
@@ -76,10 +113,10 @@ here — the August bot never reused one. Turnstile is what actually stops that.
 The widget is `levirecorder-contact` in the Cloudflare dashboard
 (Turnstile → Edit Widget), mode **Managed**, with three hostnames:
 `levirecorder.app`, `www.levirecorder.app`, `localhost`. Its site key is public
-and lives on the `.cf-turnstile` div in `contact.html`.
+and lives on the `.cf-turnstile` div, written by `build.mjs`.
 
 `localhost` is there so the form can be exercised against
-`python3 -m http.server 8000`; the manual widget flow does not add it for you,
+a local server; the manual widget flow does not add it for you,
 only the "Set up with Spin" flow does.
 
 The secret key is a Worker secret and is never committed:
@@ -141,15 +178,21 @@ ad  →  levirecorder.app/?ct=googleads  →  apps.apple.com/...?ct=googleads&mt
 `ct=website`. Without this the token would stay on the landing page and never
 reach the App Store, so paid installs would be miscredited to "website".
 
+On a phone the store button becomes "Send to my Mac", which shares the page's
+address (keeping `ct`) and asks for nothing.
+
 ## File map
 
 ```
-index.html / contact.html / privacy.html   pages
-styles.css / contact.css / privacy.css      styles
-script.js                                    home interactions
+build.mjs + locales/*.json                   source of every page
+index.html, contact.html, privacy.html       generated, English
+pt/ es/ fr/ it/                              generated, other languages
+sitemap.xml, robots.txt                      generated
+styles.css                                   styles of every page
+script.js                                    campaign links, sharing, language menu
 contact.js                                   contact form
-i18n.js + locales/*.json                     localization (en, pt-BR, es, it, fr)
-assets/                                       images, logos, icons
-worker/                                       Cloudflare Worker (contact → Resend)
-CNAME                                         custom domain (levirecorder.app)
+assets/                                      font, icon, wordmark, images
+tools/shots.mjs, tools/serve.mjs             image generator, local preview
+worker/                                      Cloudflare Worker (contact → Resend)
+CNAME                                        custom domain (levirecorder.app)
 ```

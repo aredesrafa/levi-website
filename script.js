@@ -1,66 +1,36 @@
-/* Levi Recorder — site interactions */
+/* Levi: shared by every page. The pages are complete without it. */
 
-// ── Nav scroll state ──
-const nav = document.getElementById('nav');
-function updateNav() {
-  nav.classList.toggle('scrolled', window.scrollY > 24);
+// App Store campaign: ?ct= (and the optional ?pt=) on the landing address
+// replaces the default ct=website on every store link, so App Store Connect
+// credits the install to that campaign.
+const campaign = new URLSearchParams(location.search);
+document.querySelectorAll('a[href*="apps.apple.com"]').forEach((link) => {
+  const url = new URL(link.href);
+  for (const key of ['ct', 'pt']) if (campaign.get(key)) url.searchParams.set(key, campaign.get(key));
+  link.href = url;
+});
+
+// "Send to my Mac": the phone's own share sheet, or the link copied.
+document.querySelectorAll('.share').forEach((button) => {
+  const label = button.querySelector('span'), text = label.textContent;
+  button.addEventListener('click', async () => {
+    const url = document.querySelector('link[rel=canonical]').href + (campaign.get('ct') ? '?ct=' + encodeURIComponent(campaign.get('ct')) : '');
+    if (navigator.share) return navigator.share({ title: document.title, url }).catch(() => {});
+    try { await navigator.clipboard.writeText(url); } catch { return prompt(text, url); }
+    label.textContent = button.dataset.copied;
+    setTimeout(() => { label.textContent = text; }, 2500);
+  });
+});
+
+// Offers the visitor's own language instead of switching the page under them.
+const langs = document.querySelector('.langs');
+const options = [...langs.querySelectorAll('a')];
+const wanted = (navigator.languages || [navigator.language]).map((l) => options.find((a) => a.hreflang === l.slice(0, 2).toLowerCase())).find(Boolean);
+if (wanted && !wanted.hasAttribute('aria-current')) {
+  const offer = document.querySelector('.suggest');
+  Object.assign(offer, { href: wanted.href, lang: wanted.lang, textContent: wanted.dataset.suggest, hidden: false });
 }
-window.addEventListener('scroll', updateNav, { passive: true });
-updateNav();
-
-// ── Mobile menu toggle ──
-const navToggle  = document.getElementById('navToggle');
-const mobileMenu = document.getElementById('mobileMenu');
-
-navToggle?.addEventListener('click', () => {
-  const isOpen = mobileMenu.classList.toggle('open');
-  navToggle.setAttribute('aria-expanded', String(isOpen));
-  mobileMenu.setAttribute('aria-hidden', String(!isOpen));
-  document.body.style.overflow = isOpen ? 'hidden' : '';
-});
-
-mobileMenu?.querySelectorAll('a').forEach(a => {
-  a.addEventListener('click', () => {
-    mobileMenu.classList.remove('open');
-    navToggle.setAttribute('aria-expanded', 'false');
-    mobileMenu.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  });
-});
-
-// ── Scroll-triggered reveals ──
-const io = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      io.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-// ── Placeholder: prevent dead # anchors ──
-document.querySelectorAll('a[href="#"]').forEach(a => {
-  a.addEventListener('click', e => e.preventDefault());
-});
-
-// ── App Store campaign attribution ──
-// Mac App Store links default to ct=website. When a visitor arrives with an
-// Apple campaign token on the landing URL (e.g. ?ct=googleads from a Google Ads
-// Final URL), propagate it to every App Store link so App Store Connect
-// attributes the install to that campaign instead of "website". Also forwards
-// the optional provider token (pt). Without this the token never reaches the
-// App Store and paid installs would be miscredited to organic/website.
-(() => {
-  const params = new URLSearchParams(location.search);
-  const ct = params.get('ct');
-  const pt = params.get('pt');
-  if (!ct && !pt) return;
-  document.querySelectorAll('a[href*="apps.apple.com"]').forEach(link => {
-    const url = new URL(link.href);
-    if (ct) url.searchParams.set('ct', ct);
-    if (pt) url.searchParams.set('pt', pt);
-    link.href = url.toString();
-  });
-})();
+// The campaign and the menu survive a change of language.
+options.concat(document.querySelector('.suggest')).forEach((a) => { if (a.href) a.href += location.search; });
+document.addEventListener('click', (e) => { if (!langs.contains(e.target)) langs.open = false; });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && langs.open) { langs.open = false; langs.querySelector('summary').focus(); } });
