@@ -120,7 +120,7 @@
 
   "privacy.page.title": "Privacy Policy — Levi Recorder",
   "privacy.page.description": "Levi Recorder privacy policy. Short version: your audio and transcripts never leave your Mac.",
-  "privacy.eyebrow": "Last updated — May 2025",
+  "privacy.eyebrow": "Last updated — December 2026",
   "privacy.title": "Privacy Policy",
   "privacy.lead": "The short version: Levi Recorder does not collect your data, does not store your audio anywhere outside your Mac, and does not know who you are. The longer version is below, and we tried to keep it readable.",
 
@@ -146,8 +146,11 @@
   "privacy.s6.h2": "No analytics, no crash reporting, no tracking",
   "privacy.s6.p": "Levi Recorder does not include any analytics SDK, crash reporting library, or third-party tracking framework. We do not know how many times you have opened the app, which features you use, or whether you encountered an error. This is a deliberate choice — adding that kind of instrumentation would mean sending data off your device, which contradicts the whole point of the product. If you run into a bug and want to tell us about it, the contact page is there for exactly that.",
 
+  "privacy.s10.h2": "This website",
+  "privacy.s10.p1": "Everything above is about the app. This site is a separate thing, so here is what it does. It has no analytics, no advertising trackers, and no cookies of ours. It is hosted on GitHub Pages and loads its fonts from Google Fonts, so those two services receive your IP address, as any web server does.",
+  "privacy.s10.p2": "If you write to us through the contact form, we receive your name, your email address, and your message, and we use them only to reply. Cloudflare checks that the form was sent by a person and limits how many messages come from one IP address, keeping that count for a day. Resend delivers the message to our inbox. To have a message deleted, just ask.",
   "privacy.s7.h2": "Children",
-  "privacy.s7.p": "Levi Recorder is not directed at children and we do not knowingly collect any information from anyone under 13. Given that we collect no personal information from anyone at all, this is mostly a formality — but it is worth stating clearly.",
+  "privacy.s7.p": "Levi Recorder is not directed at children and we do not knowingly collect any information from anyone under 13. Given that the app collects no personal information at all, this is mostly a formality — but it is worth stating clearly.",
 
   "privacy.s8.h2": "Changes to this policy",
   "privacy.s8.p": "If something about how Levi Recorder works changes in a way that affects your privacy, we will update this page and note the date at the top. We do not anticipate major changes — the nature of the product makes it unlikely — but we will be upfront if anything shifts.",

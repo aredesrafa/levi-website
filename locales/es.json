@@ -120,7 +120,7 @@
 
   "privacy.page.title": "Política de privacidad — Levi Recorder",
   "privacy.page.description": "Política de privacidad de Levi Recorder. Versión corta: tu audio y transcripciones nunca salen de tu Mac.",
-  "privacy.eyebrow": "Última actualización — Mayo 2025",
+  "privacy.eyebrow": "Última actualización — Diciembre de 2026",
   "privacy.title": "Política de privacidad",
   "privacy.lead": "La versión corta: Levi Recorder no recopila tus datos, no almacena tu audio fuera de tu Mac y no sabe quién eres. La versión larga está a continuación, y tratamos de mantenerla legible.",
 
@@ -146,8 +146,11 @@
   "privacy.s6.h2": "Sin analíticas, sin informes de errores, sin rastreo",
   "privacy.s6.p": "Levi Recorder no incluye ningún SDK de analíticas, biblioteca de informes de errores ni framework de rastreo de terceros. No sabemos cuántas veces has abierto la app, qué funciones usas ni si encontraste un error. Esta es una decisión deliberada — añadir ese tipo de instrumentación significaría enviar datos fuera de tu dispositivo, lo que contradice el propósito del producto. Si encuentras un error y quieres informarnos, la página de contacto está ahí exactamente para eso.",
 
+  "privacy.s10.h2": "Este sitio web",
+  "privacy.s10.p1": "Todo lo anterior trata sobre la app. Este sitio es otra cosa, así que esto es lo que hace. No tiene analítica, rastreadores publicitarios ni cookies nuestras. Está alojado en GitHub Pages y carga sus fuentes desde Google Fonts, por lo que esos dos servicios reciben tu dirección IP, como cualquier servidor web.",
+  "privacy.s10.p2": "Si nos escribes por el formulario de contacto, recibimos tu nombre, tu correo y tu mensaje, y los usamos solo para responderte. Cloudflare comprueba que el formulario lo envió una persona y limita cuántos mensajes llegan desde una misma dirección IP, guardando ese recuento durante un día. Resend entrega el mensaje en nuestro buzón. Para borrar un mensaje, basta con pedirlo.",
   "privacy.s7.h2": "Menores de edad",
-  "privacy.s7.p": "Levi Recorder no está dirigido a menores de edad y no recopilamos conscientemente ninguna información de personas menores de 13 años. Dado que no recopilamos información personal de nadie, esto es principalmente una formalidad — pero vale la pena dejarlo claro.",
+  "privacy.s7.p": "Levi Recorder no está dirigido a menores de edad y no recopilamos conscientemente ninguna información de personas menores de 13 años. Dado que la app no recopila ninguna información personal, esto es principalmente una formalidad — pero vale la pena dejarlo claro.",
 
   "privacy.s8.h2": "Cambios en esta política",
   "privacy.s8.p": "Si algo sobre el funcionamiento de Levi Recorder cambia de una manera que afecta tu privacidad, actualizaremos esta página y anotaremos la fecha en la parte superior. No anticipamos cambios importantes — la naturaleza del producto lo hace poco probable — pero seremos transparentes si algo cambia.",

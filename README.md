@@ -8,7 +8,7 @@ plus a small Cloudflare Worker that backs the contact form.
 
 - **Static pages:** `index.html`, `contact.html`, `privacy.html`.
 - **Styles:** `styles.css` (home), `contact.css`, `privacy.css`.
-- **Scripts:** `script.js` (home interactions + conversion tracking),
+- **Scripts:** `script.js` (home interactions),
   `contact.js` (contact form), `i18n.js` (localization).
 - **Localization:** `locales/*.json` (en, pt-BR, es, it, fr) loaded by `i18n.js`.
 - **Contact backend:** `worker/` — Cloudflare Worker `levi-contact` that
@@ -117,43 +117,10 @@ Blocked submissions return `success: true` on purpose — a bot that sees a
 rejection starts probing for the rule that stopped it. Drops are visible in
 `npx wrangler tail`.
 
-## Analytics & conversion tracking
+## Measurement
 
-Two trackers are loaded on every page (see the `<head>` of each `.html`):
-
-| Tool             | ID                         | Purpose                              |
-| ---------------- | -------------------------- | ------------------------------------ |
-| Google Analytics | `G-3L5J12BFJ0`             | GA4 traffic/behavior                 |
-| Google Ads       | `AW-18232657346`           | Conversion tracking for paid traffic |
-
-### macOS Download conversion (Google Ads)
-
-The key paid-campaign signal is a **download click from a real macOS visitor**.
-It is implemented in `script.js` (`leviIsRealMac()` + a delegated click listener
-on every `a[href*="apps.apple.com"]`):
-
-- Fires **only** when the visitor is on real macOS — explicitly excludes
-  iPhone/iPad/Android/Windows, including iPadOS Safari which masquerades as Mac
-  (filtered via `navigator.maxTouchPoints`).
-- On a qualifying click it sends two events:
-  ```js
-  gtag('event', 'conversion', { send_to: 'AW-18232657346/UoHVCI3Krb4cEMKLgfZD' });
-  gtag('event', 'download_click_macos', { link_location: '…' });
-  ```
-- The `conversion` event feeds the Google Ads conversion action
-  **"macOS Download Click"** (category *Inscrição / Sign-up*, primary, count
-  *One*, 90-day click window, data-driven attribution, value 1).
-- Ad-click attribution is handled by Google automatically via the `gclid`
-  (auto-tagging is on); we do **not** gate on it. Google only counts clicks that
-  carried a `gclid` within the conversion window.
-- The `download_click_macos` GA4 event is currently for analysis only. It can be
-  marked as a GA4 Key Event and imported into Ads later if we move off the native
-  conversion (do **not** run both as Primary for the same action — that
-  double-counts).
-
-> We cannot measure the *actual* App Store install from the website — the Mac App
-> Store has no install postback to Google Ads. The download click is the proxy
-> conversion. To estimate real installs, see App Store campaign tracking below.
+The site has no analytics or advertising trackers. The only signal is the App Store
+campaign token below.
 
 ### App Store campaign tracking
 
@@ -174,31 +141,12 @@ ad  →  levirecorder.app/?ct=googleads  →  apps.apple.com/...?ct=googleads&mt
 `ct=website`. Without this the token would stay on the landing page and never
 reach the App Store, so paid installs would be miscredited to "website".
 
-## Pending manual steps / things to remember
-
-These are **not** in code and must be done in the respective consoles:
-
-- [ ] **Google Ads — Final URL + suffix:** set the ad **Final URL** to the site
-      (`https://levirecorder.app/`), not the App Store directly, so the visitor
-      lands on the site and the conversion can fire. Put the campaign token in the
-      **Final URL suffix**: `ct=googleads` (plus any `utm_*` you want). The site
-      then propagates `ct` to the App Store link (see App Store campaign tracking
-      above). `mt=12` is an App Store param and is not needed on the site URL.
-- [ ] **Google Ads — campaign goal:** ensure the **Inscrição** goal (which holds
-      `macOS Download Click`) is active on the campaigns. It is set as an
-      account-default goal, so it should apply automatically.
-- [ ] **Google Ads status:** the conversion shows *"Configuração incorreta"*
-      until the first real conversions (clicks carrying a `gclid`) arrive — this
-      clears on its own (up to ~24h). Verify with **Google Tag Assistant** on a
-      Mac: load the site, click Download, confirm the `conversion` hit with
-      `send_to: AW-18232657346/UoHVCI3Krb4cEMKLgfZD`.
-
 ## File map
 
 ```
 index.html / contact.html / privacy.html   pages
 styles.css / contact.css / privacy.css      styles
-script.js                                    home + conversion tracking
+script.js                                    home interactions
 contact.js                                   contact form
 i18n.js + locales/*.json                     localization (en, pt-BR, es, it, fr)
 assets/                                       images, logos, icons
