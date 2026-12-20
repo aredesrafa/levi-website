@@ -7,7 +7,6 @@
 }
 :root {
   color-scheme: light;
-  --night: #191815; /* background of the rendered images, the same in both themes */
   --paper: #fff;
   --ink: #191815;
   --soft: #5d5a54;
@@ -16,7 +15,10 @@
   --hover: #f3f2ef;
   --press: #3a3832;
   --field: #8b877f;
-  --stage: var(--night);
+  /* Behind the app's images, the opposite of the page. The styles image has it baked in (tools/shots.mjs). */
+  --stage: #191815;
+  --on-stage: #f6f4f0;
+  --on-stage-soft: #b5b1a8;
   --error: #b3261e;
   --show-light: block;
   --show-dark: none;
@@ -35,7 +37,9 @@
     --hover: #33302a;
     --press: #d6d2c9;
     --field: #8f8b82;
-    --stage: #2f2c27;
+    --stage: #f3f0ea;
+    --on-stage: #191815;
+    --on-stage-soft: #5d5a54;
     --error: #ff9a8f;
     --show-light: none;
     --show-dark: block;
@@ -51,7 +55,10 @@
   --hover: #33302a;
   --press: #d6d2c9;
   --field: #8f8b82;
-  --stage: #2f2c27;
+  --stage: #f3f0ea;
+  --on-stage: #191815;
+  --on-stage-soft: #5d5a54;
+  --icon-edge: drop-shadow(0 0 .6px rgb(255 255 255 / .75));
   --error: #ff9a8f;
   --show-light: none;
   --show-dark: block;
@@ -61,6 +68,7 @@
 html { -webkit-text-size-adjust: 100%; }
 body { font: 400 18px/1.5 "Inter Tight", system-ui, sans-serif; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 img, svg { display: block; }
+.icon { filter: var(--icon-edge, none); }
 .on-light { display: var(--show-light); }
 .on-dark { display: var(--show-dark); }
 img { max-width: 100%; height: auto; }
@@ -148,10 +156,10 @@ h2 { font-size: clamp(32px, 4.2vw, 56px); }
 .sample { font: 400 16px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: pre-wrap; padding: clamp(20px, 2.5vw, 32px); background: var(--raised); border-radius: 14px; }
 
 /* Styles */
-.styles { margin-top: var(--gap); background: var(--night); color: #f6f4f0; padding-top: clamp(64px, 8vw, 112px); }
+.styles { margin-top: var(--gap); background: var(--stage); color: var(--on-stage); padding-top: clamp(64px, 8vw, 112px); }
 .styles .say { padding-bottom: 24px; }
 h2 span { display: inline-block; }
-.styles .say p { color: #b5b1a8; }
+.styles .say p { color: var(--on-stage-soft); }
 .styles img { width: 100%; min-height: 420px; object-fit: cover; -webkit-mask: linear-gradient(transparent, #000 26%); mask: linear-gradient(transparent, #000 26%); }
 
 /* Questions */

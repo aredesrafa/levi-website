@@ -48,7 +48,9 @@ under `~/Developer/LABS` (`LABS` changes that). It needs Google Chrome and
 The pages follow the system. The button in the header overrides that, and the
 choice stays in the browser (`localStorage.theme`), as the privacy policy says;
 choosing what the system already uses clears it. The window images exist in both
-versions and only the one shown is downloaded.
+versions and only the one shown is downloaded. Behind them is the opposite of
+the page: dark on light pages, light on dark ones. The app icon is always the
+black one.
 
 ### Rules of the content
 

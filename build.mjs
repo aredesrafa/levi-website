@@ -23,7 +23,7 @@ const wordmark = readFileSync('assets/levi.svg', 'utf8').replace(/ style="[^"]*"
 const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 // Both versions are in the page and CSS shows one. Lazy images that are not shown are never downloaded.
 const themed = (light, dark, rest) => [['light', light], ['dark', dark]].map(([theme, src]) => `<img class="on-${theme}" src="${src}" ${rest} loading="lazy">`).join('');
-const icon = themed(asset('assets/icon-dark.webp'), asset('assets/icon-light.webp'), 'width="320" height="320" alt=""');
+const icon = `<img class="icon" src="${asset('assets/icon.webp')}" width="320" height="320" alt="">`;
 
 const url = (lang, page) => `/${lang.dir}${PAGES[page][1]}`;
 
@@ -153,7 +153,7 @@ ${t['spoken.list'].split(', ').map((name) => `        <li lang="${SPOKEN[name]}"
 
     <section class="styles">
       <div class="wrap say"><h2>${t['styles.h2']}</h2><p>${t['styles.p']}</p></div>
-      <img src="${asset(`assets/shots/${lang.code}/styles.webp`)}" width="2400" height="1200" alt="${esc(t['styles.alt'])}" loading="lazy">
+      ${themed(asset(`assets/shots/${lang.code}/styles.webp`), asset(`assets/shots/${lang.code}/styles-dark.webp`), `width="2400" height="1200" alt="${esc(t['styles.alt'])}"`)}
     </section>
 
     <section class="faq wrap">
