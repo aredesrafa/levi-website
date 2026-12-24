@@ -207,7 +207,7 @@ campaign token below.
 
 ### App Store campaign tracking
 
-Download links default to `?ct=website&mt=12`. The `ct` (campaign text) shows up
+Download links default to `?ct=website&mt=12` (the iPhone ones, `mt=8`). The `ct` (campaign text) shows up
 in **App Store Connect → Analytics → Acquisition**, and `mt=12` routes to the Mac
 App Store.
 
@@ -225,7 +225,8 @@ ad  →  levirecorder.app/?ct=googleads  →  apps.apple.com/...?ct=googleads&mt
 reach the App Store, so paid installs would be miscredited to "website".
 
 On a phone the store button becomes "Send to my Mac", which shares the page's
-address (keeping `ct`) and asks for nothing.
+address (keeping `ct`) and asks for nothing. On an iPhone the opening offers the
+iPhone app first.
 
 ## File map
 
@@ -236,10 +237,12 @@ pt/ es/ fr/ it/                              generated, other languages
 sitemap.xml, robots.txt                      generated
 styles.css                                   every page, in Ink
 looks.css                                    the app's other four styles
+phone.css, assets/phone/                     iPhone screens of the home page, generated
 script.js                                    styles and theme, campaign links, sharing, language menu
 contact.js                                   contact form
 assets/                                      font, icon, wordmark, images
 tools/shots.mjs, tools/serve.mjs             image generator, local preview
+tools/phone.mjs                              iPhone screens generator
 worker/                                      Cloudflare Worker (contact → Resend)
 CNAME                                        custom domain (levirecorder.app)
 ```

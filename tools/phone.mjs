@@ -4,12 +4,13 @@
 //
 // The page and the conversation that comes with the iPhone app are read from a git tag of the app repo
 // (LEVI, default ~/Developer/LABS/levi; LEVI_IOS_TAG), without touching its checkout. Needs cwebp.
+// The meetings on the list and their slides follow assets/shots: run it again after tools/shots.mjs.
 // Output: assets/phone/<language>.json, assets/phone/<language>-<n>.webp and phone.css.
 //
 // Every tag becomes l-<tag>, every class l-<name> and every id l-i-<name>, so neither style sheet reaches the other.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
-import { homedir, tmpdir } from 'node:os';
+import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
@@ -20,17 +21,18 @@ const ROOT = fileURLToPath(new URL('../', import.meta.url)), OUT = join(ROOT, 'a
 const git = (path, encoding = 'utf8') => execFileSync('git', ['-C', LEVI, 'show', `${TAG}:${path}`], { encoding, maxBuffer: 1 << 26 });
 const LOCALES = { en: 'en', pt: 'pt-BR', es: 'es', fr: 'fr', it: 'it' };
 const SCREEN = { width: 393, height: 852, top: 59, bottom: 34 }; // iPhone 16, in points
-const NOW = new Date(2026, 11, 15, 9, 41);
-// The other meetings on the list, all invented: when, minutes, where from, people.
-const OTHERS = [[0, 8, 30, 38, 'mac', ['Marina', 'Leo', 'Anna']], [1, 16, 0, 24, 'local', ['Leo', 'Martin']], [1, 9, 30, 41, 'mac', ['Marina', 'Sofia']], [4, 14, 0, 32, 'mac', ['Marina', 'Victor']]];
+const NOW = new Date(2026, 11, 16, 9, 41);
+// The other meetings on the list are the ones of the Mac window in the same page (assets/shots), seen the day after:
+// days ago, hour, minute, how long, people. The first one brings its slides, cut from that image.
+const OTHERS = [[1, 10, 0, 38, ['Marina', 'Leo', 'Anna']], [2, 16, 0, 24, ['Leo', 'Martin']], [2, 9, 30, 41, ['Marina', 'Sofia']], [5, 11, 0, 32, ['Anna', 'Daniel']]];
 const TITLES = {
-  en: ['Downtown store opening', 'Woodwork visit', 'Summer menu', 'Bean suppliers'],
-  pt: ['Abertura da loja do centro', 'Visita à marcenaria', 'Cardápio de verão', 'Fornecedores de grãos'],
-  es: ['Apertura de la tienda del centro', 'Visita a la carpintería', 'Menú de verano', 'Proveedores de café'],
-  fr: ['Ouverture de la boutique du centre', 'Visite à la menuiserie', 'Carte d’été', 'Fournisseurs de café'],
-  it: ['Apertura del negozio in centro', 'Visita in falegnameria', 'Menù estivo', 'Fornitori di caffè'],
+  en: ['Opening the Village store', 'Woodwork', 'Summer menu', 'Interview: front of house'],
+  pt: ['Abertura da loja da Vila', 'Marcenaria', 'Cardápio de verão', 'Entrevista: atendimento'],
+  es: ['Apertura de la tienda del Centro', 'Carpintería', 'Carta de verano', 'Entrevista: atención'],
+  fr: ['Ouverture de la boutique du Centre', 'Menuiserie', 'Carte d’été', 'Entretien : accueil'],
+  it: ['Apertura del negozio in Centro', 'Falegnameria', 'Menu estivo', 'Colloquio: accoglienza'],
 };
-const THUMBS = [1, 3, 5], LEVELS = [.2, .34, .5, .3, .62, .8, .55, .36, .7, .92, .64, .4, .28, .5, .74, .6, .34, .22, .46, .68, .88, .7, .42, .3, .56, .78, .5, .3, .44, .66, .4, .24];
+const THUMBS = [1, 2, 3], LEVELS = [.2, .34, .5, .3, .62, .8, .55, .36, .7, .92, .64, .4, .28, .5, .74, .6, .34, .22, .46, .68, .88, .7, .42, .3, .56, .78, .5, .3, .44, .66, .4, .24];
 
 const [html, app, i18n, css] = ['index.html', 'app.js', 'i18n.js', 'style.css'].map((f) => git('meeting-window/page/' + f));
 const tick = (ms = 0) => new Promise((ok) => setTimeout(ok, ms));
@@ -43,7 +45,7 @@ async function open(lang, look, theme, screen) {
   const item = (n, title, at, minutes, origin, names, more) => ({ id: 'm' + n, file: true, title, startedAt: at.toISOString(), durationMs: minutes * 6e4, origin, readOnly: origin !== 'local', audio: true, slides: 0, transcript: { state: 'done', revision: 1, version: '1', speakers: Object.keys(voices(names)) }, people: { revision: 1, voices: voices(names) }, ...more });
   const day = (ago, h, m) => new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate() - ago, h, m);
   const own = item(0, talk.title, day(0, 9, 10), 1, 'local', talk.people, { durationMs: talk.durationMs });
-  const others = OTHERS.map(([ago, h, m, minutes, origin, names], i) => item(i + 1, TITLES[lang][i], day(ago, h, m), minutes, origin, names, i ? {} : { slides: talk.slides.length, thumbs: THUMBS.map((n) => n + '.jpg') }));
+  const others = OTHERS.map(([ago, h, m, minutes, names], i) => item(i + 1, TITLES[lang][i], day(ago, h, m), minutes, 'mac', names, i ? {} : { slides: 4, thumbs: THUMBS.map((n) => n + '.jpg') }));
   const { window } = new JSDOM(html.replace(/<script.*?<\/script>|<meta http-equiv.*?>|<link.*?>/g, ''), { url: 'https://levi.test/', runScripts: 'outside-only', pretendToBeVisual: true });
   const say = (e) => window.levi.receive(e);
   Object.assign(window, {
@@ -87,7 +89,7 @@ function write(node, lang) {
   const tag = node.localName, svg = node.namespaceURI.endsWith('svg'), kids = [...node.childNodes].map((n) => write(n, lang)).join('');
   const cls = [...(node.id ? ['l-i-' + node.id] : []), ...names(node.getAttribute('class') || '')].join(' ');
   const keep = [...node.attributes].filter((a) => svg ? !['class', 'id', 'aria-hidden'].includes(a.name) : ['style', 'aria-selected', 'aria-checked', 'aria-pressed'].includes(a.name)).map((a) => ` ${a.name}="${esc(a.value)}"`).join('');
-  if (tag === 'img') return `<img${cls && ` class="${cls}"`} src="/assets/phone/${lang}-${/(\d+)\.jpg/.exec(node.src)[1]}.webp" width="240" height="150" alt="" loading="lazy">`;
+  if (tag === 'img') return `<img${cls && ` class="${cls}"`} src="/assets/phone/${lang}-${/(\d+)\.jpg/.exec(node.src)[1]}.webp" width="150" height="91" alt="" loading="lazy">`;
   return `<${svg ? tag : 'l-' + tag}${cls && ` class="${cls}"`}${keep}>${VOID.test(tag) ? '' : kids}</${svg ? tag : 'l-' + tag}>`;
 }
 function markup(document, lang) {
@@ -171,7 +173,9 @@ function voices() {
       const l = /look="(\w+)"/.exec(s)?.[1], th = /theme="(\w+)"/.exec(s)?.[1];
       if ((!l || l === look) && (!th || th === theme)) rule.walkDecls(/^--color-voice-[1-4]$/, (d) => { v[d.prop.slice(-1)] = d.value; });
     }
-    out.push(`${look || mode === 'dark' ? ':root' : ''}${look && `[data-look="${look}"]`}${mode === 'dark' ? '[data-mode="dark"]' : ''}${look || mode === 'dark' ? ' ' : ''}.room{${Object.entries(v).map(([n, c]) => `--v${n}:${c}`).join(';')}}`);
+    const rule = `.room{${Object.entries(v).map(([n, c]) => `--v${n}:${c}`).join(';')}}`;
+    if (look && out.some((o) => o === (mode === 'dark' ? ':root[data-mode="dark"] ' : '') + rule)) continue; // same as in Ink
+    out.push(`${look || mode === 'dark' ? ':root' : ''}${look && `[data-look="${look}"]`}${mode === 'dark' ? '[data-mode="dark"]' : ''}${look || mode === 'dark' ? ' ' : ''}${rule}`);
   }
   return out.join('\n') + '\n';
 }
@@ -187,8 +191,7 @@ for (const lang of Object.keys(LOCALES)) {
   }
   writeFileSync(join(OUT, lang + '.json'), JSON.stringify({ people: talk.people, ...screens }, null, 1) + '\n');
   for (const n of THUMBS) {
-    const raw = join(tmpdir(), `levi-${lang}-${n}.jpg`); writeFileSync(raw, git(`ios/Example/${lang}/${n}.jpg`, 'buffer'));
-    execFileSync('cwebp', ['-quiet', '-q', '80', '-m', '6', '-resize', '240', '0', raw, '-o', join(OUT, `${lang}-${n}.webp`)]); rmSync(raw);
+    execFileSync('cwebp', ['-quiet', '-q', '85', '-m', '6', '-crop', String(422 + 176 * n), '730', '150', '91', join(ROOT, `assets/shots/${lang}/start.webp`), '-o', join(OUT, `${lang}-${n}.webp`)]);
   }
 }
 // The same screens in every style and theme, so no rule of theirs is taken for unused.

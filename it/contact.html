@@ -10,10 +10,11 @@
       try { theme = localStorage.getItem('theme'); look = localStorage.getItem('look'); } catch {}
       if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
       if (["brutal","terminal","vapor","retro"].includes(look)) root.dataset.look = look; else look = '';
+      if (/iPhone/.test(navigator.userAgent)) root.dataset.iphone = '';
       const mode = root.dataset.mode = root.dataset.theme || (dark ? 'dark' : 'light');
     })();
   </script>
-  <title>Contatti — Levi Recorder</title>
+  <title>Contatti · Levi Recorder</title>
   <meta name="description" content="Contatta il team di Levi Recorder per feedback, supporto o richieste generiche.">
   <link rel="canonical" href="https://levirecorder.app/it/contact">
   <link rel="alternate" hreflang="en" href="https://levirecorder.app/contact">
@@ -26,7 +27,7 @@
   <meta property="og:site_name" content="Levi">
   <meta property="og:locale" content="it_IT">
   <meta property="og:url" content="https://levirecorder.app/it/contact">
-  <meta property="og:title" content="Contatti — Levi Recorder">
+  <meta property="og:title" content="Contatti · Levi Recorder">
   <meta property="og:description" content="Contatta il team di Levi Recorder per feedback, supporto o richieste generiche.">
   <meta property="og:image" content="https://levirecorder.app/assets/shots/it/og.jpg">
   <meta property="og:image:width" content="1200">
@@ -35,9 +36,9 @@
   <link rel="icon" href="/assets/icon-180.png">
   <link rel="apple-touch-icon" href="/assets/icon-180.png">
   <link rel="preload" href="/assets/fonts/InterTight.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=cdcc17c3">
+  <link rel="stylesheet" href="/styles.css?v=61253ef4">
   <link rel="stylesheet" href="/looks.css?v=7c126ec6">
-  <script src="/script.js?v=a875c8cb" defer></script>
+  <script src="/script.js?v=f99d0370" defer></script>
   <script src="/contact.js?v=9423d5d6" defer></script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&amp;onload=renderTurnstile" defer></script>
 </head>

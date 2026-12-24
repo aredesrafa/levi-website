@@ -10,11 +10,12 @@
       try { theme = localStorage.getItem('theme'); look = localStorage.getItem('look'); } catch {}
       if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
       if (["brutal","terminal","vapor","retro"].includes(look)) root.dataset.look = look; else look = '';
+      if (/iPhone/.test(navigator.userAgent)) root.dataset.iphone = '';
       const mode = root.dataset.mode = root.dataset.theme || (dark ? 'dark' : 'light');
     })();
   </script>
-  <title>Contact — Levi Recorder</title>
-  <meta name="description" content="Contactez l'équipe Levi Recorder pour nous faire part de vos commentaires, obtenir de l'aide ou pour des questions d'ordre général.">
+  <title>Contact · Levi Recorder</title>
+  <meta name="description" content="Contactez l’équipe Levi Recorder pour nous faire part de vos commentaires, obtenir de l’aide ou pour des questions d’ordre général.">
   <link rel="canonical" href="https://levirecorder.app/fr/contact">
   <link rel="alternate" hreflang="en" href="https://levirecorder.app/contact">
   <link rel="alternate" hreflang="pt" href="https://levirecorder.app/pt/contact">
@@ -26,8 +27,8 @@
   <meta property="og:site_name" content="Levi">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:url" content="https://levirecorder.app/fr/contact">
-  <meta property="og:title" content="Contact — Levi Recorder">
-  <meta property="og:description" content="Contactez l'équipe Levi Recorder pour nous faire part de vos commentaires, obtenir de l'aide ou pour des questions d'ordre général.">
+  <meta property="og:title" content="Contact · Levi Recorder">
+  <meta property="og:description" content="Contactez l’équipe Levi Recorder pour nous faire part de vos commentaires, obtenir de l’aide ou pour des questions d’ordre général.">
   <meta property="og:image" content="https://levirecorder.app/assets/shots/fr/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -35,9 +36,9 @@
   <link rel="icon" href="/assets/icon-180.png">
   <link rel="apple-touch-icon" href="/assets/icon-180.png">
   <link rel="preload" href="/assets/fonts/InterTight.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=cdcc17c3">
+  <link rel="stylesheet" href="/styles.css?v=61253ef4">
   <link rel="stylesheet" href="/looks.css?v=7c126ec6">
-  <script src="/script.js?v=a875c8cb" defer></script>
+  <script src="/script.js?v=f99d0370" defer></script>
   <script src="/contact.js?v=9423d5d6" defer></script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&amp;onload=renderTurnstile" defer></script>
 </head>
@@ -63,7 +64,7 @@
     <div class="contact wrap">
       <h1>Comment pouvons-nous vous aider ?</h1>
       <form id="contactForm" action="https://levi-contact.infinitybuilder.workers.dev" method="POST" novalidate
-        data-sending="Envoi en cours…" data-err-generic="Un problème est survenu. Veuillez réessayer." data-err-connection="Impossible d'envoyer le message. Vérifiez votre connexion et réessayez.">
+        data-sending="Envoi en cours…" data-err-generic="Un problème est survenu. Veuillez réessayer." data-err-connection="Impossible d’envoyer le message. Vérifiez votre connexion et réessayez.">
         <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
         <div class="kinds">
           <label><input type="radio" name="type" value="feedback" checked><span>Commentaires</span></label>
@@ -82,7 +83,7 @@
       <div class="sent" id="contactSuccess" tabindex="-1" hidden>
         <h2>Message envoyé.</h2>
         <p>Merci de nous avoir contactés. Nous vous répondrons très bientôt.</p>
-        <a href="/fr/">Retour à l'accueil</a>
+        <a href="/fr/">Retour à l’accueil</a>
       </div>
     </div>
   </main>

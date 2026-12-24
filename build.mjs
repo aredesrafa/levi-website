@@ -37,6 +37,7 @@ const first = ({ code }, page) => `
       try { theme = localStorage.getItem('theme'); look = localStorage.getItem('look'); } catch {}
       if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
       if (${JSON.stringify(LOOKS.slice(1))}.includes(look)) root.dataset.look = look; else look = '';
+      if (/iPhone/.test(navigator.userAgent)) root.dataset.iphone = '';
       const mode = root.dataset.mode = root.dataset.theme || (dark ? 'dark' : 'light');${page === 'home' ? `
       window.shotURL = (name, look, mode) => '/assets/shots/${code}/' + name + (look ? '-' + look : '') + (mode === 'dark' ? '-dark' : '') + '.webp?v=${shotsVersion[code]}';
       document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'image', fetchPriority: 'high', href: shotURL('hero', look, mode) }));
@@ -56,7 +57,7 @@ ${LOOKS.map((look) => `        <label data-v="${look}"><input type="radio" name=
 // Two screens of the iPhone app, live HTML from tools/phone.mjs: they follow the language, the style and the theme by themselves.
 const screens = Object.fromEntries(LANGS.map(({ code }) => [code, JSON.parse(readFileSync(`assets/phone/${code}.json`))]));
 const status = '<l-status><b>9:41</b><svg viewBox="0 0 66 13"><path d="M0 8.5h3V12H0zM5 6h3v6H5zM10 3.2h3V12h-3zM15 .5h3V12h-3zM30.500 2.600a10 10 0 0 1 7 2.800l1.200-1.300a11.800 11.800 0 0 0-16.400 0l1.200 1.300a10 10 0 0 1 7-2.800zm0 4a6 6 0 0 1 4.200 1.700L36 7a7.800 7.800 0 0 0-11 0l1.300 1.300a6 6 0 0 1 4.200-1.700zm0 5.400 2.200-2.300a3.100 3.100 0 0 0-4.400 0z"/><rect x="43.500" y=".5" width="19" height="11.500" rx="3.500" fill="none" stroke="currentColor" opacity=".4"/><path d="M64 4.500v3.600a2 2 0 0 0 0-3.600z" opacity=".5"/><rect x="45" y="2" width="16" height="8.500" rx="2.200"/></svg></l-status>';
-const iphone = ({ code }, screen, cls) => `<div class="iphone ${cls}"><div class="glass"><div class="levi" data-platform="ios">${status}${screens[code][screen]}</div></div></div>`;
+const iphone = ({ code }, screen, cls) => `<div class="iphone ${cls}"><div class="glass"><div class="levi" data-platform="ios">${status}${screens[code][screen].replace(/assets\/phone\/[\w-]+\.webp/g, (path) => asset(path).slice(1))}</div></div></div>`;
 // The table seen from above. Each voice leaves its seat towards the phone, in the color it gets in the transcript.
 const arc = (x, y, r) => { const a = Math.atan2(300 - y, 300 - x), at = (d) => `${(x + r * Math.cos(a + d)).toFixed(1)} ${(y + r * Math.sin(a + d)).toFixed(1)}`; return `<path d="M${at(-.52)}A${r} ${r} 0 0 1 ${at(.52)}"/>`; };
 const SEATS = [[123, 123], [477, 123], [477, 477], [123, 477]];
@@ -127,6 +128,7 @@ ${body}
 }
 
 // On a phone the store button cannot install a Mac app, so CSS swaps it for sharing the link.
+// An iPhone can install its own app: there the opening starts with it (html[data-iphone]).
 // The badge is Apple's own artwork, untouched, and their rules allow one per layout: the opening has it.
 const badge = ({ code, t }) => `<a class="store badge" href="${STORE}"><img src="${asset(`assets/badges/${code}.svg`)}" width="219" height="56" alt="${esc(t.get)}"></a>`;
 const get = (lang, { t } = lang, store = `<a class="btn store" href="${STORE}">${t.get}</a>`) => `<div class="get">
@@ -135,7 +137,7 @@ const get = (lang, { t } = lang, store = `<a class="btn store" href="${STORE}">$
           <p>${t.req}</p>
         </div>`;
 
-// What Levi 2.0 transcribes. The model claims more; only these are offered and tested.
+// What Levi transcribes. The model claims more; only these are offered and tested.
 const SPOKEN = { English: 'en', Português: 'pt', Español: 'es', Français: 'fr', Italiano: 'it', Русский: 'ru', Українська: 'uk' };
 
 function home(lang) {
@@ -155,6 +157,7 @@ function home(lang) {
           <p class="free">${t['hero.free']}</p>
           ${get(lang, lang, badge(lang))}
           <p class="also"><a href="#iphone">${t['phone.also']}</a></p>
+          <div class="get here"><a class="btn" href="${PHONE}">${t['phone.get']}</a><p>${t['phone.req']}</p></div>
         </div>
       </div>
       <div class="stage">${shot(lang, 'hero')}</div>

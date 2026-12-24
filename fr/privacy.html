@@ -10,10 +10,11 @@
       try { theme = localStorage.getItem('theme'); look = localStorage.getItem('look'); } catch {}
       if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
       if (["brutal","terminal","vapor","retro"].includes(look)) root.dataset.look = look; else look = '';
+      if (/iPhone/.test(navigator.userAgent)) root.dataset.iphone = '';
       const mode = root.dataset.mode = root.dataset.theme || (dark ? 'dark' : 'light');
     })();
   </script>
-  <title>Politique de confidentialité — Levi Recorder</title>
+  <title>Politique de confidentialité · Levi Recorder</title>
   <meta name="description" content="Ce que Levi Recorder fait de vos enregistrements, ce qu’il télécharge et ce que ce site reçoit.">
   <link rel="canonical" href="https://levirecorder.app/fr/privacy.html">
   <link rel="alternate" hreflang="en" href="https://levirecorder.app/privacy.html">
@@ -26,7 +27,7 @@
   <meta property="og:site_name" content="Levi">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:url" content="https://levirecorder.app/fr/privacy.html">
-  <meta property="og:title" content="Politique de confidentialité — Levi Recorder">
+  <meta property="og:title" content="Politique de confidentialité · Levi Recorder">
   <meta property="og:description" content="Ce que Levi Recorder fait de vos enregistrements, ce qu’il télécharge et ce que ce site reçoit.">
   <meta property="og:image" content="https://levirecorder.app/assets/shots/fr/og.jpg">
   <meta property="og:image:width" content="1200">
@@ -35,9 +36,9 @@
   <link rel="icon" href="/assets/icon-180.png">
   <link rel="apple-touch-icon" href="/assets/icon-180.png">
   <link rel="preload" href="/assets/fonts/InterTight.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=cdcc17c3">
+  <link rel="stylesheet" href="/styles.css?v=61253ef4">
   <link rel="stylesheet" href="/looks.css?v=7c126ec6">
-  <script src="/script.js?v=a875c8cb" defer></script>
+  <script src="/script.js?v=f99d0370" defer></script>
 </head>
 <body>
   <header class="top"><div class="wrap">
@@ -62,17 +63,17 @@
       <header>
         <h1>Politique de confidentialité</h1>
         <p class="lead">La version courte : Levi Recorder ne collecte pas vos données, ne nous envoie pas votre audio et ne sait pas qui vous êtes. La version longue est ci-dessous, et nous avons essayé de la rendre lisible.</p>
-        <p class="note">Dernière mise à jour — Décembre 2026</p>
+        <p class="note">Dernière mise à jour : 24 décembre 2026</p>
       </header>
       <section>
         <h2>Pourquoi cette politique est plus courte que la plupart</h2>
-        <p>La plupart des applications ont besoin d'une longue politique de confidentialité car elles font beaucoup de choses en arrière-plan : collecte d'analyses, synchronisation de vos données sur leur serveur, création d'un profil, exécution de télémétrie. Levi Recorder ne fait rien de tout cela. C’est une application native pour Mac et iPhone qui enregistre vos conversations, sauvegarde les fichiers sur votre appareil et, si vous le souhaitez, les transcrit à l'aide de modèles exécutés entièrement sur votre appareil. Il n'y a pas de compte auquel se connecter, pas de tableau de bord, pas de backend qui connaît votre nom ou votre adresse e-mail. Ce n'est pas un argument marketing, c'est simplement le fonctionnement de l'application.</p>
-        <p>C'est pourquoi cette politique vise principalement à confirmer ce que nous ne faisons <em>pas</em>, avec quelques notes sincères sur les rares moments où l'application utilise le réseau.</p>
+        <p>La plupart des applications ont besoin d’une longue politique de confidentialité car elles font beaucoup de choses en arrière-plan : collecte d’analyses, synchronisation de vos données sur leur serveur, création d’un profil, exécution de télémétrie. Levi Recorder ne fait rien de tout cela. C’est une application native pour Mac et iPhone qui enregistre vos conversations, sauvegarde les fichiers sur votre appareil et, si vous le souhaitez, les transcrit à l’aide de modèles exécutés entièrement sur votre appareil. Il n’y a pas de compte auquel se connecter, pas de tableau de bord, pas de backend qui connaît votre nom ou votre adresse e-mail. Ce n’est pas un argument marketing, c’est simplement le fonctionnement de l’application.</p>
+        <p>C’est pourquoi cette politique vise principalement à confirmer ce que nous ne faisons <em>pas</em>, avec quelques notes sincères sur les rares moments où l’application utilise le réseau.</p>
       </section>
       <section>
         <h2>Vos enregistrements et transcriptions sur le Mac</h2>
-        <p>Lorsque Levi enregistre une réunion, il capture l'entrée de votre microphone et l'audio provenant de votre Mac : l'autre côté de l'appel, la musique, les sons système ou tout ce qui est en cours de lecture. Ces deux flux sont mixés ensemble et sauvegardés dans un fichier audio compact dans un dossier que vous choisissez sur votre propre machine. Si vous avez activé la transcription, Levi génère une transcription en texte brut à côté de l'audio, également sauvegardée localement dans le même dossier.</p>
-        <p>Levi ne nous envoie pas ces fichiers audio. Nous n’avons aucun serveur pour les traiter. Ils ne sont envoyés nulle part pour la transcription. Le processus d'enregistrement s'exécute entièrement sur votre Mac, du moment où vous commencez jusqu'au moment où le fichier final arrive dans votre dossier. Sauf si vous activez les copies pour l’iPhone décrites plus bas, Levi n’envoie jamais vos enregistrements ni vos transcriptions sur le réseau. Si le dossier que vous choisissez est synchronisé par un autre service, comme iCloud Drive, ce service fait sa propre copie.</p>
+        <p>Lorsque Levi enregistre une réunion, il capture l’entrée de votre microphone et l’audio provenant de votre Mac : l’autre côté de l’appel, la musique, les sons système ou tout ce qui est en cours de lecture. Ces deux flux sont mixés ensemble et sauvegardés dans un fichier audio compact dans un dossier que vous choisissez sur votre propre machine. Si vous avez activé la transcription, Levi génère une transcription en texte brut à côté de l’audio, également sauvegardée localement dans le même dossier.</p>
+        <p>Levi ne nous envoie pas ces fichiers audio. Nous n’avons aucun serveur pour les traiter. Ils ne sont envoyés nulle part pour la transcription. Le processus d’enregistrement s’exécute entièrement sur votre Mac, du moment où vous commencez jusqu’au moment où le fichier final arrive dans votre dossier. Sauf si vous activez les copies pour l’iPhone décrites plus bas, Levi n’envoie jamais vos enregistrements ni vos transcriptions sur le réseau. Si le dossier que vous choisissez est synchronisé par un autre service, comme iCloud Drive, ce service fait sa propre copie.</p>
       </section>
       <section>
         <h2>Vos enregistrements sur l’iPhone</h2>
@@ -86,18 +87,18 @@
       </section>
       <section>
         <h2>Quand l’app utilise le réseau</h2>
-        <p>La fonction de transcription de Levi est alimentée par des modèles d'apprentissage automatique exécutés sur l'appareil. Ces modèles ne sont pas regroupés dans l'application : ce sont de gros fichiers qui rendraient le téléchargement initial depuis l'App Store beaucoup trop lent. À la place, la première fois que vous utilisez la transcription, Levi télécharge les modèles sur votre appareil et les y garde. Sur iPhone, il demande d’abord votre accord, car ils occupent environ 740 Mo. Un petit modèle supplémentaire peut venir plus tard, la première fois qu’une conversation compte beaucoup de voix. Une fois les modèles en place, la transcription fonctionne hors ligne.</p>
+        <p>La fonction de transcription de Levi est alimentée par des modèles d’apprentissage automatique exécutés sur l’appareil. Ces modèles ne sont pas regroupés dans l’application : ce sont de gros fichiers qui rendraient le téléchargement initial depuis l’App Store beaucoup trop lent. À la place, la première fois que vous utilisez la transcription, Levi télécharge les modèles sur votre appareil et les y garde. Sur iPhone, il demande d’abord votre accord, car ils occupent environ 740 Mo. Un petit modèle supplémentaire peut venir plus tard, la première fois qu’une conversation compte beaucoup de voix. Une fois les modèles en place, la transcription fonctionne hors ligne.</p>
         <p>Les modèles viennent de Hugging Face, une bibliothèque publique de modèles. La requête ne contient rien de vos réunions mais, comme tout serveur web, le leur reçoit votre adresse IP. En dehors de cela, Levi n’utilise le réseau que pour ce que décrit cette politique : les copies pour l’iPhone, si vous les activez, et l’achat dans l’App Store. Il ne recherche pas de mises à jour en arrière-plan et n’envoie aucune donnée d’utilisation nulle part.</p>
       </section>
       <section>
         <h2>Achats et App Store</h2>
-        <p>Levi pour Mac est gratuit et n’a rien à vendre. Levi pour iPhone propose un essai de 7 jours, qui ne déclenche jamais de paiement tout seul, puis un achat unique. Apple gère l’essai et le paiement, et nous ne voyons jamais votre nom, votre carte ni votre adresse : l’app apprend seulement par l’App Store si vous avez accès. Si vous avez acheté Levi Pro sur le Mac par le passé, cet achat débloque aussi l’app iPhone. Pour toute question sur un paiement, adressez-vous à l’assistance Apple.</p>
+        <p>Levi pour Mac est gratuit et il n’y a rien à acheter. Levi pour iPhone propose un essai de 7 jours, qui ne déclenche jamais de paiement tout seul, puis un achat unique. Apple gère l’essai et le paiement, et nous ne voyons jamais votre nom, votre carte ni votre adresse : l’app apprend seulement par l’App Store si vous avez accès. Si vous avez acheté Levi Pro sur le Mac par le passé, cet achat débloque aussi l’app iPhone. Pour toute question sur un paiement, adressez-vous à l’assistance Apple.</p>
         <p>Apple nous donne aussi des totaux, comme les téléchargements et les ventes, qui n’identifient personne. Si vous avez choisi, dans les réglages de votre appareil, de partager les données d’analyse avec les développeurs d’apps, ces totaux comprennent l’utilisation et les plantages.</p>
       </section>
       <section>
         <h2>Autorisations macOS</h2>
-        <p>Pour fonctionner, Levi Recorder demande quelques autorisations à macOS. Il a besoin d'accéder à votre microphone pour capter votre voix, et il a besoin de l'autorisation d'utiliser l'audio du système pour capter l'autre côté d'un appel. Ce sont deux invites de confidentialité standard de macOS : vous verrez une boîte de dialogue la première fois que Levi en aura besoin, et vous pourrez les révoquer à tout moment dans les Paramètres Système. Levi demande également l'accès au dossier que vous choisissez comme destination d'enregistrement, et il mémorise ce choix à l'aide d'un signet de sécurité macOS afin de ne pas avoir à vous le redemander.</p>
-        <p>Ces autorisations existent uniquement sur votre appareil. Les accorder ne nous donne aucun accès à votre microphone ou à vos fichiers : cela donne un accès limité à l'application dans son bac à sable (sandbox) sur votre Mac.</p>
+        <p>Pour fonctionner, Levi Recorder demande quelques autorisations à macOS. Il a besoin d’accéder à votre microphone pour capter votre voix, et il a besoin de l’autorisation d’utiliser l’audio du système pour capter l’autre côté d’un appel. Ce sont deux invites de confidentialité standard de macOS : vous verrez une boîte de dialogue la première fois que Levi en aura besoin, et vous pourrez les révoquer à tout moment dans les Réglages Système. Levi demande également l’accès au dossier que vous choisissez comme destination d’enregistrement, et il mémorise ce choix à l’aide d’un signet de sécurité macOS afin de ne pas avoir à vous le redemander.</p>
+        <p>Ces autorisations existent uniquement sur votre appareil. Les accorder ne nous donne aucun accès à votre microphone ou à vos fichiers : cela donne un accès limité à l’application dans son bac à sable (sandbox) sur votre Mac.</p>
         <p>Deux autorisations sont facultatives. L’enregistrement de l’écran ne sert que si vous activez la capture des diapositives : pendant l’enregistrement d’une réunion, Levi garde des images de la fenêtre de la réunion quand la diapositive change, dans le dossier de cette réunion. Le calendrier ne sert que si vous demandez à Levi de nommer les réunions d’après vos événements, et il est lu sur votre Mac. Si vous utilisez l’app Tomas et y choisissez un tableau pour Levi, Levi lui remet le texte, les diapositives et les informations de la réunion, sur le même Mac, jamais l’audio.</p>
       </section>
       <section>
@@ -105,8 +106,8 @@
         <p>À partir de la version 2.2, Levi pour Mac peut laisser un agent d’IA du même Mac consulter vos réunions. Rien n’est préparé tant que vous n’avez pas copié les instructions dans les réglages de Levi. Dès lors, Levi garde sur le Mac une copie des titres, des dates, des noms, du texte et des diapositives pour que les agents la lisent, jamais l’audio. Levi n’envoie rien, mais l’agent que vous connectez peut envoyer ce qu’il lit à son fournisseur, selon la politique de ce fournisseur. Désactiver l’option supprime la copie.</p>
       </section>
       <section>
-        <h2>Pas d'analyses, pas de signalement de crash, pas de suivi</h2>
-        <p>Levi Recorder n'inclut aucun SDK d'analyse, de bibliothèque de rapport de crash ou de cadre de suivi tiers. Nous ne savons pas combien de fois vous avez ouvert l'application, quelles fonctionnalités vous utilisez, ni si vous avez rencontré une erreur. C'est un choix délibéré : ajouter ce type d'instrumentation signifierait envoyer des données depuis votre appareil, ce qui contredit le principe même du produit. Si vous rencontrez un bug et que vous souhaitez nous en informer, la page de contact est là exactement pour cela.</p>
+        <h2>Pas d’analyses, pas de signalement de crash, pas de suivi</h2>
+        <p>Levi Recorder n’inclut aucun SDK d’analyse, de bibliothèque de rapport de crash ou de cadre de suivi tiers. Nous ne savons pas combien de fois vous avez ouvert l’application, quelles fonctionnalités vous utilisez, ni si vous avez rencontré une erreur. C’est un choix délibéré : ajouter ce type d’instrumentation signifierait envoyer des données depuis votre appareil, ce qui contredit le principe même du produit. Si vous rencontrez un bug et que vous souhaitez nous en informer, la page de contact est là exactement pour cela.</p>
       </section>
       <section>
         <h2>Ce site web</h2>
@@ -115,15 +116,15 @@
       </section>
       <section>
         <h2>Enfants</h2>
-        <p>Levi Recorder ne s'adresse pas aux enfants et nous ne collectons sciemment aucune information auprès de personnes de moins de 13 ans. Étant donné que l’app ne collecte aucune information personnelle, il s'agit principalement d'une formalité, mais il est bon de le préciser clairement.</p>
+        <p>Levi Recorder ne s’adresse pas aux enfants et nous ne collectons sciemment aucune information auprès de personnes de moins de 13 ans. Étant donné que l’app ne collecte aucune information personnelle, il s’agit principalement d’une formalité, mais il est bon de le préciser clairement.</p>
       </section>
       <section>
         <h2>Modifications de cette politique</h2>
-        <p>Si un aspect du fonctionnement de Levi Recorder venait à changer d'une manière qui affecte votre vie privée, nous mettrions à jour cette page et indiquerions la date en haut. Nous ne prévoyons pas de changements majeurs (la nature du produit rend cela peu probable) mais nous serons francs en cas d'évolution.</p>
+        <p>Si un aspect du fonctionnement de Levi Recorder venait à changer d’une manière qui affecte votre vie privée, nous mettrions à jour cette page et indiquerions la date en haut. Nous ne prévoyons pas de changements majeurs (la nature du produit rend cela peu probable) mais nous serons francs en cas d’évolution.</p>
       </section>
       <section>
         <h2>Questions</h2>
-        <p>Si vous avez une question sur la confidentialité à laquelle cette page ne répond pas, ou si vous voulez simplement une confirmation, n'hésitez pas à nous contacter via la <a href="/fr/contact">page de contact</a>. Nous lisons chaque message.</p>
+        <p>Si vous avez une question sur la confidentialité à laquelle cette page ne répond pas, ou si vous voulez simplement une confirmation, n’hésitez pas à nous contacter via la <a href="/fr/contact">page de contact</a>. Nous lisons chaque message.</p>
       </section>
     </article>
   </main>
