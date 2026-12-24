@@ -28,6 +28,12 @@
   "search.p": "Escribe una palabra y verás todas las reuniones en las que apareció, con la frase que la rodea.",
   "search.alt": "Resultados de búsqueda en Levi: la palabra «mostrador» resaltada en frases de seis reuniones.",
 
+  "phone.h2": "En el iPhone, las reuniones alrededor de una mesa",
+  "phone.p": "Toca Grabar y deja el teléfono en la mesa, incluso con la pantalla bloqueada. Levi escribe quién dijo qué, en el propio iPhone. Las reuniones del Mac también llegan ahí, por tu propio iCloud. No graba llamadas telefónicas ni videollamadas.",
+  "phone.get": "Descargar Levi para iPhone",
+  "phone.req": "iOS 17 o posterior · 7 días gratis, después una compra única",
+  "phone.also": "También en el iPhone",
+
   "spoken.h2": "Reuniones en siete idiomas",
   "spoken.p": "Levi los transcribe todos y averigua por sí solo cuál se está hablando. Los menús de la app también están en alemán.",
   "spoken.list": "Español, English, Português, Français, Italiano, Русский, Українська",
@@ -51,18 +57,18 @@
 
   "faq.h2": "Preguntas",
   "faq.q1": "¿De verdad es gratis?",
-  "faq.a1": "Sí. La app para Mac no tiene nada que comprar ni límite de grabación.",
+  "faq.a1": "Sí. La app para Mac no tiene nada que comprar ni límite de grabación. En el iPhone hay 7 días gratis y después una compra única.",
   "faq.q2": "¿Con qué apps de reuniones funciona?",
   "faq.a2": "Con cualquier app o navegador que use el micrófono, como Zoom, Google Meet, Teams, Slack y Discord. También puedes empezar una grabación cuando quieras.",
   "faq.q3": "¿Qué sale de mi Mac?",
-  "faq.a3": "Levi no sube tus grabaciones ni tus transcripciones. Solo usa internet para descargar los modelos de transcripción. Si la carpeta de reuniones está en iCloud Drive o en otro servicio de sincronización, ese servicio guarda su propia copia.",
+  "faq.a3": "Levi no nos envía tus grabaciones ni tus transcripciones. Usa internet para descargar los modelos de transcripción y, solo si activas iPhone en los ajustes, para copiar tus reuniones a tu propio iCloud. Si la carpeta de reuniones está en iCloud Drive o en otro servicio de sincronización, ese servicio guarda su propia copia.",
   "faq.q4": "¿Tengo que avisar a los participantes?",
   "faq.a4": "Sí, avísales. Levi no aparece en la llamada, así que nadie lo sabrá si no lo dices, y en muchos lugares grabar exige el consentimiento de todos.",
 
   "footer.privacy": "Privacidad",
   "footer.contact": "Contacto",
   "footer.appstore": "Mac App Store",
-  "footer.apple": "Apple, el logotipo de Apple, Mac y Mac App Store son marcas de Apple Inc., registradas en EE. UU. y en otros países.",
+  "footer.apple": "Apple, el logotipo de Apple, iPhone, Mac y Mac App Store son marcas de Apple Inc., registradas en EE. UU. y en otros países.",
 
   "contact.page.title": "Contacto — Levi Recorder",
   "contact.page.description": "Ponte en contacto con el equipo de Levi Recorder para comentarios, soporte o consultas generales.",

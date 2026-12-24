@@ -28,6 +28,12 @@
   "search.p": "Type a word to see every meeting where it came up, with the sentence around it.",
   "search.alt": "Search results in Levi: the word “counter” highlighted in sentences from six meetings.",
 
+  "phone.h2": "On your iPhone, the meetings around a table",
+  "phone.p": "Tap Record and leave the phone on the table, even with the screen locked. Levi writes down who said what, right on the iPhone. The meetings from your Mac arrive there too, through your own iCloud. It doesn’t record phone or video calls.",
+  "phone.get": "Get Levi for iPhone",
+  "phone.req": "iOS 17 or later · 7 days free, then a one-time purchase",
+  "phone.also": "Also on iPhone",
+
   "spoken.h2": "Meetings in seven languages",
   "spoken.p": "Levi transcribes all of them and works out on its own which one is being spoken. The app’s menus also come in German.",
   "spoken.list": "English, Português, Español, Français, Italiano, Русский, Українська",
@@ -51,18 +57,18 @@
 
   "faq.h2": "Questions",
   "faq.q1": "Is it really free?",
-  "faq.a1": "Yes. The Mac app has nothing to buy and no recording limit.",
+  "faq.a1": "Yes. The Mac app has nothing to buy and no recording limit. On iPhone there are 7 free days, then a one-time purchase.",
   "faq.q2": "Which meeting apps does it work with?",
   "faq.a2": "Any app or browser that uses the microphone, including Zoom, Google Meet, Teams, Slack and Discord. You can also start a recording yourself.",
   "faq.q3": "What leaves my Mac?",
-  "faq.a3": "Levi doesn’t upload your recordings or transcripts. It connects to the internet only to download the transcription models. If your meetings folder is in iCloud Drive or another syncing service, that service keeps its own copy.",
+  "faq.a3": "Levi doesn’t send us your recordings or transcripts. It uses the internet to download the transcription models and, only if you turn on iPhone in the settings, to copy your meetings to your own iCloud. If your meetings folder is in iCloud Drive or another syncing service, that service keeps its own copy.",
   "faq.q4": "Do I need to tell the other people?",
   "faq.a4": "Yes, tell them. Levi doesn’t appear in the call, so nobody will know unless you say so, and in many places recording requires everyone’s consent.",
 
   "footer.privacy": "Privacy",
   "footer.contact": "Contact",
   "footer.appstore": "Mac App Store",
-  "footer.apple": "Apple, the Apple logo, Mac and Mac App Store are trademarks of Apple Inc., registered in the U.S. and other countries.",
+  "footer.apple": "Apple, the Apple logo, iPhone, Mac and Mac App Store are trademarks of Apple Inc., registered in the U.S. and other countries.",
 
   "contact.page.title": "Contact — Levi Recorder",
   "contact.page.description": "Get in touch with the Levi Recorder team for feedback, support, or general enquiries.",

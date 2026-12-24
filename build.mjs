@@ -5,6 +5,7 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
 const SITE = 'https://levirecorder.app';
 const STORE = 'https://apps.apple.com/app/levi-meeting-audio-recorder/id6765791159?ct=website&amp;mt=12';
+const PHONE = 'https://apps.apple.com/app/levi-meeting-audio-recorder/id6765791159?ct=website&amp;mt=8';
 // English lives at the root: the app opens /contact and the store links to /privacy.html.
 const LANGS = [
   { code: 'en', file: 'en', dir: '', name: 'English', og: 'en_US' },
@@ -144,6 +145,7 @@ function home(lang) {
         <div class="offer">
           <p class="free">${t['hero.free']}</p>
           ${get(lang, lang, badge(lang))}
+          <p class="also"><a href="#iphone">${t['phone.also']}</a></p>
         </div>
       </div>
       <div class="stage">${shot(lang, 'hero')}</div>
@@ -158,6 +160,14 @@ ${scene('start')}
       <div class="view">${shot(lang, 'hero', '')}</div>
     </section>
 ${['slides', 'search'].map(scene).join('\n')}
+
+    <section class="phone wrap" id="iphone">
+      <div class="say"><h2>${t['phone.h2']}</h2><p>${t['phone.p']}</p></div>
+      <div class="get">
+        <a class="btn" href="${PHONE}">${t['phone.get']}</a>
+        <p>${t['phone.req']}</p>
+      </div>
+    </section>
 
     <section class="spoken wrap">
       <div class="say"><h2>${t['spoken.h2']}</h2><p>${t['spoken.p']}</p></div>
