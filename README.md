@@ -14,7 +14,7 @@ node build.mjs
 
 **Never edit the generated pages by hand**: change `locales/` (text),
 `build.mjs` (structure) or `styles.css`, run the build and commit the result.
-There are no dependencies to install.
+`build.mjs` has no dependencies to install.
 
 | Language | Home | Contact | Privacy |
 | --- | --- | --- | --- |
@@ -43,6 +43,23 @@ It reads the page from a git tag of the `levi` repo (`LEVI_TAG`, default
 `mac-2.0.0-28`) and the meetings from `levi-marketing/capturas`, both expected
 under `~/Developer/LABS` (`LABS` changes that). It needs Google Chrome and
 `cwebp`. Show only what the published version of the app has.
+
+### The iPhone screens
+
+The two phones in the "iPhone" section are not pictures: `tools/phone.mjs` runs
+the real page of the iPhone app, with the conversation that comes with it, and
+writes the screens as HTML (`assets/phone/`) and what they use of the app's
+style sheet (`phone.css`). They stay sharp at any size and follow the language,
+the style and the theme of the site. Do not edit either by hand.
+
+```bash
+npm install --no-save jsdom postcss
+node tools/phone.mjs   # LEVI_IOS_TAG picks another version of the app
+node build.mjs
+```
+
+The table, the seats and the voices around the phone are in `build.mjs` and
+`styles.css` (`.room`). Each voice has the color it gets in the transcript.
 
 ### Styles, light and dark
 

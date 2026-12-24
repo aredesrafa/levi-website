@@ -143,6 +143,9 @@
   --a-voice-1: oklch(72% 0.17 45);
 }
 
+/* The voices around the table keep the color of each style. */
+:root:is([data-look=vapor], [data-look=retro]) .room { --v1: var(--a-voice-1); }
+
 /* ---------- the same jobs as in styles.css ---------- */
 :root:is([data-look=brutal], [data-look=terminal], [data-look=vapor], [data-look=retro]) {
   --paper: var(--a-paper);
@@ -209,7 +212,7 @@
 [data-look=brutal] .langs li a:hover { background: var(--a-accent); color: var(--a-on-accent); }
 [data-look=brutal] .btn { border: var(--edge-line); box-shadow: var(--hard); font-weight: 800; transition: transform 80ms, box-shadow 80ms; }
 [data-look=brutal] .btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
-[data-look=brutal] .stage { border: 3px solid var(--ink); }
+[data-look=brutal] :is(.stage, .room) { border: 3px solid var(--ink); }
 [data-look=brutal] .hero .stage { border-inline: 0; }
 [data-look=brutal] .styles { border-block: 3px solid var(--ink); }
 [data-look=brutal] img[data-shot] { box-shadow: 0 0 0 3px var(--shot), 12px 12px 0 3px var(--shot-shade); }
@@ -299,9 +302,9 @@
 [data-look=vapor] .langs li a:hover { background: var(--title); color: var(--on-title); }
 [data-look=vapor] .btn { box-shadow: 0 0 0 1px var(--ink), var(--up); font-size: 16px; font-weight: 700; }
 [data-look=vapor] .btn:active { box-shadow: 0 0 0 1px var(--ink), var(--down); }
-[data-look=vapor] :is(.stage, .styles) { background: var(--scene), var(--stage); }
+[data-look=vapor] :is(.stage, .styles, .room) { background: var(--scene), var(--stage); }
 [data-look=vapor] .hero .stage { background: var(--sun) calc(50% + min(34vw, 440px)) 18px/clamp(110px, 13vw, 190px) no-repeat, var(--scene), var(--stage); }
-[data-look=vapor] .scene .stage { box-shadow: 0 0 0 1px var(--edge), 0 0 0 4px var(--plastic), 0 0 0 5px var(--edge); }
+[data-look=vapor] :is(.scene .stage, .room) { box-shadow: 0 0 0 1px var(--edge), 0 0 0 4px var(--plastic), 0 0 0 5px var(--edge); }
 [data-look=vapor] .free { font-size: 20px; letter-spacing: 0; }
 [data-look=vapor] .say p { font-size: 17px; }
 [data-look=vapor] .spoken ul { font-size: clamp(17px, 1.9vw, 25px); letter-spacing: 0; }
@@ -342,7 +345,7 @@
 [data-look=retro] .langs li a { border-radius: 14px; }
 [data-look=retro] .btn { font-family: var(--head); font-weight: 500; letter-spacing: .01em; }
 [data-look=retro] .btn:hover { color: var(--a-on-accent); }
-[data-look=retro] :is(.hero .stage, .view, .scene .stage) { background: linear-gradient(var(--bands)) 0 calc(100% - 72px)/100% 48px no-repeat, var(--stage); }
+[data-look=retro] :is(.hero .stage, .view, .scene .stage, .room) { background: linear-gradient(var(--bands)) 0 calc(100% - 72px)/100% 48px no-repeat, var(--stage); }
 [data-look=retro] .free { font: 500 25px/1.2 var(--head); }
 [data-look=retro] .spoken ul { border-top: 0; padding-top: 0; gap: 10px; font: 500 clamp(19px, 2vw, 27px)/1.25 var(--head); }
 [data-look=retro] .spoken li { display: flex; align-items: center; gap: .5em; padding: .4em .8em .4em .6em; border-radius: 999px; background: var(--shell); }
@@ -376,5 +379,5 @@
   [data-look=vapor] .hero .stage { background-position: calc(100% - 24px) 6px, bottom, bottom, 0 0, 0 0; }
   :root[data-look=retro] { --r-stage: 30px/26px; }
   [data-look=retro] .top { padding-bottom: 12px; background-size: 100% 12px, auto; }
-  [data-look=retro] :is(.hero .stage, .view, .scene .stage) { background-position: 0 calc(100% - 40px), 0 0; background-size: 100% 32px, auto; }
+  [data-look=retro] :is(.hero .stage, .view, .scene .stage, .room) { background-position: 0 calc(100% - 40px), 0 0; background-size: 100% 32px, auto; }
 }

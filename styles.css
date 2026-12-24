@@ -152,6 +152,32 @@ h2 { font-size: clamp(32px, 4.2vw, 56px); }
 .also { margin-top: 10px; font-size: 15px; }
 .phone { padding-top: var(--gap); }
 .phone .get { margin-top: clamp(24px, 3vw, 40px); }
+/* The table seen from above and, beside it, what became of the conversation. --k sizes the table, --z each phone. */
+.room { --k: 1; --hand: 1; --v1: oklch(70% .16 50); --v2: oklch(68% .13 250); --v3: oklch(70% .11 165); --v4: oklch(70% .13 320); display: flex; justify-content: space-evenly; height: 700px; margin-top: clamp(28px, 3.5vw, 48px); overflow: hidden; border-radius: var(--r-stage); background: var(--stage); color: var(--on-stage); }
+:root[data-mode=dark] .room { --v1: oklch(58% .17 50); --v2: oklch(52% .13 250); --v3: oklch(52% .11 165); --v4: oklch(52% .14 320); }
+.talk { position: relative; flex: none; align-self: center; width: calc(600px * var(--k)); height: calc(600px * var(--k)); }
+.talk > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.top-edge { fill: color-mix(in oklab, var(--on-stage) 9%, transparent); stroke: color-mix(in oklab, var(--on-stage) 22%, transparent); stroke-width: 1.5; }
+.voice { fill: none; stroke: var(--v); stroke-width: 5; stroke-linecap: round; }
+.voice circle { fill: var(--v); stroke: none; }
+.voice path:nth-of-type(2) { opacity: .7; }
+.voice path:nth-of-type(3) { opacity: .4; }
+.v1 { --v: var(--v1); } .v2 { --v: var(--v2); } .v3 { --v: var(--v3); } .v4 { --v: var(--v4); }
+.seat { position: absolute; font-size: 20px; font-weight: 600; line-height: 1; }
+.s1, .s2 { top: calc(98px * var(--k) - 1em); } .s3, .s4 { bottom: calc(98px * var(--k) - 1em); }
+.s1, .s4 { right: calc(100% - 112px * var(--k)); } .s2, .s3 { left: calc(100% - 112px * var(--k)); }
+.iphone { position: relative; flex: none; width: calc(393px * var(--z)); height: calc(852px * var(--z)); border-radius: calc(55px * var(--z)); background: #0b0b0a; box-shadow: 0 0 0 calc(11px * var(--z)) #0b0b0a, 0 0 0 calc(11px * var(--z) + 1.5px) #6d6a63, 0 calc(26px * var(--z)) calc(60px * var(--z)) rgb(0 0 0 / .4); }
+.glass { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.on-table { --z: calc(.5 * var(--k)); position: absolute; left: calc(50% - 196.5px * var(--z)); top: calc(50% - 426px * var(--z)); }
+/* It comes in from above, so the lines and the map of voices stay in sight at the real size. */
+.in-hand { --z: var(--hand); align-self: flex-end; margin-bottom: 60px; }
+/* One voice at a time, once, when the table comes into view. */
+@media (prefers-reduced-motion: no-preference) {
+  .speaking path { animation: speak .9s var(--ease) both; }
+  .speaking .v2 path { animation-delay: .8s; } .speaking .v3 path { animation-delay: 1.6s; } .speaking .v4 path { animation-delay: 2.4s; }
+  .speaking path:nth-of-type(2) { animation-duration: 1.15s; } .speaking path:nth-of-type(3) { animation-duration: 1.4s; }
+  @keyframes speak { from { opacity: 0; } }
+}
 
 /* Languages, each in its own name */
 .spoken { padding-top: var(--gap); }
@@ -244,8 +270,12 @@ html:not([data-mode]) .looks { display: none; } /* without JavaScript there is n
 .policy h2 { grid-row: span 4; font-size: 24px; letter-spacing: -.015em; line-height: 1.2; }
 .policy section p { grid-column: 2; max-width: 40em; }
 
+@media (max-width: 1180px) { .room { --k: .78; --hand: .9; height: 630px; } }
+@media (max-width: 940px) { .room { --k: .66; --hand: .8; height: 560px; } }
 @media (max-width: 820px) {
   body { font-size: 17px; }
+  .room { --k: .8; --hand: .8; flex-direction: column; align-items: center; justify-content: start; height: auto; padding-bottom: 44px; }
+  .in-hand { align-self: auto; margin: 24px 0 0; }
   .top .wrap { height: 68px; gap: 18px; }
   .langs summary span { display: none; }
   .langs ul { right: 0; }
@@ -274,7 +304,13 @@ html:not([data-mode]) .looks { display: none; } /* without JavaScript there is n
   .foot .wrap > span { align-self: start; }
 }
 @media (max-width: 820px) and (hover: none) and (pointer: coarse) { .get p, .also { text-align: center; } }
+@media (max-width: 560px) {
+  .room { --k: .56; --hand: .74; padding-bottom: 32px; }
+  .seat { font-size: 15px; }
+  .voice { stroke-width: 6; }
+}
 @media (max-width: 374px) {
+  .room { --k: .48; --hand: .66; }
   .top .wrap { gap: 14px; }
   .suggest { font-size: 14px; white-space: nowrap; }
   .wordmark { gap: 8px; }

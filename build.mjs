@@ -53,6 +53,14 @@ const first = ({ code }, page) => `
 const picker = ({ t }, label) => `<fieldset class="looks" ${label}>
 ${LOOKS.map((look) => `        <label data-v="${look}"><input type="radio" name="look" value="${look}"${look === 'ink' ? ' checked' : ''}><i class="lk"></i><span>${t['look.' + look]}</span></label>`).join('\n')}
       </fieldset>`;
+// Two screens of the iPhone app, live HTML from tools/phone.mjs: they follow the language, the style and the theme by themselves.
+const screens = Object.fromEntries(LANGS.map(({ code }) => [code, JSON.parse(readFileSync(`assets/phone/${code}.json`))]));
+const status = '<l-status><b>9:41</b><svg viewBox="0 0 66 13"><path d="M0 8.5h3V12H0zM5 6h3v6H5zM10 3.2h3V12h-3zM15 .5h3V12h-3zM30.500 2.600a10 10 0 0 1 7 2.800l1.200-1.300a11.800 11.800 0 0 0-16.400 0l1.200 1.300a10 10 0 0 1 7-2.800zm0 4a6 6 0 0 1 4.200 1.700L36 7a7.800 7.800 0 0 0-11 0l1.300 1.300a6 6 0 0 1 4.200-1.700zm0 5.400 2.200-2.300a3.100 3.100 0 0 0-4.400 0z"/><rect x="43.500" y=".5" width="19" height="11.500" rx="3.500" fill="none" stroke="currentColor" opacity=".4"/><path d="M64 4.500v3.600a2 2 0 0 0 0-3.600z" opacity=".5"/><rect x="45" y="2" width="16" height="8.500" rx="2.200"/></svg></l-status>';
+const iphone = ({ code }, screen, cls) => `<div class="iphone ${cls}"><div class="glass"><div class="levi" data-platform="ios">${status}${screens[code][screen]}</div></div></div>`;
+// The table seen from above. Each voice leaves its seat towards the phone, in the color it gets in the transcript.
+const arc = (x, y, r) => { const a = Math.atan2(300 - y, 300 - x), at = (d) => `${(x + r * Math.cos(a + d)).toFixed(1)} ${(y + r * Math.sin(a + d)).toFixed(1)}`; return `<path d="M${at(-.52)}A${r} ${r} 0 0 1 ${at(.52)}"/>`; };
+const SEATS = [[123, 123], [477, 123], [477, 477], [123, 477]];
+const table = ({ code }) => `<svg viewBox="0 0 600 600"><circle class="top-edge" cx="300" cy="300" r="250"/>${SEATS.map(([x, y], i) => `<g class="voice v${i + 1}"><circle cx="${x}" cy="${y}" r="13"/>${[42, 68, 94].map((r) => arc(x, y, r)).join('')}</g>`).join('')}</svg>${screens[code].people.map((name, i) => `<span class="seat s${i + 1}">${esc(name)}</span>`).join('')}`;
 const icon = `<img class="icon" src="${asset('assets/icon.webp')}" width="320" height="320" alt="">`;
 
 const url = (lang, page) => `/${lang.dir}${PAGES[page][1]}`;
@@ -84,7 +92,8 @@ ${LANGS.map((l) => `  <link rel="alternate" hreflang="${l.code}" href="${SITE}${
   <link rel="apple-touch-icon" href="/assets/icon-180.png">
   <link rel="preload" href="/assets/fonts/InterTight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${asset('styles.css')}">
-  <link rel="stylesheet" href="${asset('looks.css')}">
+  <link rel="stylesheet" href="${asset('looks.css')}">${page === 'home' ? `
+  <link rel="stylesheet" href="${asset('phone.css')}">` : ''}
   <script src="${asset('script.js')}" defer></script>${script}
 </head>
 <body>
@@ -166,6 +175,10 @@ ${['slides', 'search'].map(scene).join('\n')}
       <div class="get">
         <a class="btn" href="${PHONE}">${t['phone.get']}</a>
         <p>${t['phone.req']}</p>
+      </div>
+      <div class="room" role="img" aria-label="${esc(t['phone.alt'])}">
+        <div class="talk">${table(lang)}${iphone(lang, 'record', 'on-table')}</div>
+        ${iphone(lang, 'read', 'in-hand')}
       </div>
     </section>
 

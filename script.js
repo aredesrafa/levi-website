@@ -110,6 +110,10 @@ document.querySelectorAll('.share').forEach((button) => {
   });
 });
 
+// The voices around the table speak once, when the table comes into view.
+const room = document.querySelector('.room');
+if (room) new IntersectionObserver(([entry], seen) => { if (entry.isIntersecting) { room.classList.add('speaking'); seen.disconnect(); } }, { threshold: .35 }).observe(room);
+
 // Offers the visitor's own language instead of switching the page under them.
 const langs = document.querySelector('.langs');
 const options = [...langs.querySelectorAll('a')];
