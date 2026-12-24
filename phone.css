@@ -1,4 +1,14 @@
 /* Written by tools/phone.mjs from the app's own style sheet (ios-2.2.0-7). Do not edit. */
+.room{--v1:oklch(72% 0.15 55);--v2:oklch(70% 0.12 250);--v3:oklch(72% 0.11 165);--v4:oklch(72% 0.12 320)}
+:root[data-mode="dark"] .room{--v1:oklch(62% 0.17 50);--v2:oklch(55% 0.13 250);--v3:oklch(58% 0.11 165);--v4:oklch(55% 0.14 320)}
+:root[data-look="brutal"] .room{--v1:oklch(72% 0.15 55);--v2:oklch(70% 0.12 250);--v3:oklch(72% 0.11 165);--v4:oklch(72% 0.12 320)}
+:root[data-look="brutal"][data-mode="dark"] .room{--v1:oklch(62% 0.17 50);--v2:oklch(55% 0.13 250);--v3:oklch(58% 0.11 165);--v4:oklch(55% 0.14 320)}
+:root[data-look="terminal"] .room{--v1:oklch(72% 0.15 55);--v2:oklch(70% 0.12 250);--v3:oklch(72% 0.11 165);--v4:oklch(72% 0.12 320)}
+:root[data-look="terminal"][data-mode="dark"] .room{--v1:oklch(62% 0.17 50);--v2:oklch(55% 0.13 250);--v3:oklch(58% 0.11 165);--v4:oklch(55% 0.14 320)}
+:root[data-look="vapor"] .room{--v1:oklch(74% 0.18 350);--v2:oklch(82% 0.12 200);--v3:oklch(70% 0.15 295);--v4:oklch(82% 0.13 75)}
+:root[data-look="vapor"][data-mode="dark"] .room{--v1:oklch(58% 0.21 350);--v2:oklch(58% 0.10 205);--v3:oklch(50% 0.20 290);--v4:oklch(68% 0.15 60)}
+:root[data-look="retro"] .room{--v1:oklch(72% 0.17 45);--v2:oklch(77% 0.10 195);--v3:oklch(85% 0.14 88);--v4:oklch(68% 0.16 15)}
+:root[data-look="retro"][data-mode="dark"] .room{--v1:oklch(62% 0.19 42);--v2:oklch(50% 0.085 200);--v3:oklch(72% 0.14 80);--v4:oklch(44% 0.12 20)}
 .levi.levi{position:absolute;inset:0 auto auto 0;width:393px;height:852px;overflow:hidden;transform:scale(var(--z));transform-origin:0 0;text-align:left;pointer-events:none;user-select:none;-webkit-user-select:none}
 .levi :is(l-body,l-main,l-section,l-header,l-footer,l-nav,l-div,l-p,l-h1,l-h2,l-h3,l-article,l-aside,l-form){display:block}
 .levi l-body{position:relative;height:100%;overflow:hidden}

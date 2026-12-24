@@ -159,6 +159,23 @@ const DEFAULTS = `.levi.levi{position:absolute;inset:0 auto auto 0;width:${SCREE
 .levi l-body::after{content:"";position:absolute;z-index:30;bottom:8px;left:50%;width:138px;height:5px;margin-left:-69px;border-radius:3px;background:var(--color-ink)}
 `;
 
+// The voices around the table take the colors the app gives them in each style. The table is the opposite of the
+// page, dark on a light one, so it uses the color of the same person in the other theme.
+function voices() {
+  const weight = (s) => (s.match(/:root|\[/g) || []).length, rules = [], out = [];
+  postcss.parse(css).walkRules((rule) => split(rule.selector).forEach((s) => { if (/^(:root|\[data-(look|theme)="\w+"\])+$/.test(s)) rules.push([s, weight(s), rule]); }));
+  rules.sort((a, b) => a[1] - b[1]);
+  for (const look of ['', 'brutal', 'terminal', 'vapor', 'retro']) for (const mode of ['light', 'dark']) {
+    const theme = mode === 'light' ? 'dark' : 'light', v = {};
+    for (const [s, , rule] of rules) {
+      const l = /look="(\w+)"/.exec(s)?.[1], th = /theme="(\w+)"/.exec(s)?.[1];
+      if ((!l || l === look) && (!th || th === theme)) rule.walkDecls(/^--color-voice-[1-4]$/, (d) => { v[d.prop.slice(-1)] = d.value; });
+    }
+    out.push(`${look || mode === 'dark' ? ':root' : ''}${look && `[data-look="${look}"]`}${mode === 'dark' ? '[data-mode="dark"]' : ''}${look || mode === 'dark' ? ' ' : ''}.room{${Object.entries(v).map(([n, c]) => `--v${n}:${c}`).join(';')}}`);
+  }
+  return out.join('\n') + '\n';
+}
+
 /* ---------- everything ---------- */
 rmSync(OUT, { recursive: true, force: true }); mkdirSync(OUT, { recursive: true });
 const documents = [];
@@ -177,6 +194,6 @@ for (const lang of Object.keys(LOCALES)) {
 // The same screens in every style and theme, so no rule of theirs is taken for unused.
 for (const look of ['brutal', 'terminal', 'vapor', 'retro']) for (const theme of ['light', 'dark']) for (const screen of ['record', 'read']) documents.push((await open('en', look, theme, screen)).document);
 documents.push((await open('en', 'ink', 'dark', 'read')).document);
-writeFileSync(join(ROOT, 'phone.css'), `/* Written by tools/phone.mjs from the app's own style sheet (${TAG}). Do not edit. */\n` + DEFAULTS + sheet(documents));
+writeFileSync(join(ROOT, 'phone.css'), `/* Written by tools/phone.mjs from the app's own style sheet (${TAG}). Do not edit. */\n` + voices() + DEFAULTS + sheet(documents));
 console.log(Object.keys(LOCALES).length, 'languages');
 process.exit(0);

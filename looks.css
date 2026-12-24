@@ -143,9 +143,6 @@
   --a-voice-1: oklch(72% 0.17 45);
 }
 
-/* The voices around the table keep the color of each style. */
-:root:is([data-look=vapor], [data-look=retro]) .room { --v1: var(--a-voice-1); }
-
 /* ---------- the same jobs as in styles.css ---------- */
 :root:is([data-look=brutal], [data-look=terminal], [data-look=vapor], [data-look=retro]) {
   --paper: var(--a-paper);

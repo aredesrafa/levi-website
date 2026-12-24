@@ -152,9 +152,9 @@ h2 { font-size: clamp(32px, 4.2vw, 56px); }
 .also { margin-top: 10px; font-size: 15px; }
 .phone { padding-top: var(--gap); }
 .phone .get { margin-top: clamp(24px, 3vw, 40px); }
-/* The table seen from above and, beside it, what became of the conversation. --k sizes the table, --z each phone. */
-.room { --k: 1; --hand: 1; --v1: oklch(70% .16 50); --v2: oklch(68% .13 250); --v3: oklch(70% .11 165); --v4: oklch(70% .13 320); display: flex; justify-content: space-evenly; height: 700px; margin-top: clamp(28px, 3.5vw, 48px); overflow: hidden; border-radius: var(--r-stage); background: var(--stage); color: var(--on-stage); }
-:root[data-mode=dark] .room { --v1: oklch(58% .17 50); --v2: oklch(52% .13 250); --v3: oklch(52% .11 165); --v4: oklch(52% .14 320); }
+/* The table seen from above and, beside it, what became of the conversation. --k sizes the table, --z each phone,
+   and the colors of the voices, --v1 to --v4, are the app's own (phone.css). */
+.room { --k: 1; --hand: 1; display: flex; justify-content: space-evenly; height: 700px; margin-top: clamp(28px, 3.5vw, 48px); overflow: hidden; border-radius: var(--r-stage); background: var(--stage); color: var(--on-stage); }
 .talk { position: relative; flex: none; align-self: center; width: calc(600px * var(--k)); height: calc(600px * var(--k)); }
 .talk > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .top-edge { fill: color-mix(in oklab, var(--on-stage) 9%, transparent); stroke: color-mix(in oklab, var(--on-stage) 22%, transparent); stroke-width: 1.5; }
