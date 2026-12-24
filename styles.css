@@ -180,9 +180,9 @@ h2 { font-size: clamp(32px, 4.2vw, 56px); }
 /* One voice at a time, once, when the table comes into view. */
 @media (prefers-reduced-motion: no-preference) {
   html[data-mode] .room:not(.speaking) .voice path { opacity: 0; }
-  .speaking path { animation: speak .9s var(--ease) both; }
+  .speaking .voice path { animation: speak .9s var(--ease) both; }
   .speaking .v2 path { animation-delay: .8s; } .speaking .v3 path { animation-delay: 1.6s; } .speaking .v4 path { animation-delay: 2.4s; }
-  .speaking path:nth-of-type(2) { animation-duration: 1.15s; } .speaking path:nth-of-type(3) { animation-duration: 1.4s; }
+  .speaking .voice path:nth-of-type(2) { animation-duration: 1.15s; } .speaking .voice path:nth-of-type(3) { animation-duration: 1.4s; }
   @keyframes speak { from { opacity: 0; } }
 }
 

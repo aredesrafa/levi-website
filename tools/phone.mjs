@@ -159,6 +159,7 @@ const DEFAULTS = `.levi.levi{position:absolute;inset:0 auto auto 0;width:${SCREE
 .levi l-status::before{content:"";position:absolute;top:11px;left:50%;width:124px;height:36px;margin-left:-62px;border-radius:18px;background:#000}
 .levi l-status svg{width:78px;height:15px;fill:currentColor}
 .levi l-body::after{content:"";position:absolute;z-index:30;bottom:8px;left:50%;width:138px;height:5px;margin-left:-69px;border-radius:3px;background:var(--color-ink)}
+[data-look="retro"]:not([data-mode="dark"]) .in-hand l-body::after{background:var(--color-paper)}
 `;
 
 // The voices around the table take the colors the app gives them in each style. The table is the opposite of the
