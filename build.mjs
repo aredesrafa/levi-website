@@ -231,7 +231,7 @@ ${['feedback', 'support', 'contact'].map((k, i) => `          <label><input type
 
 function privacy(lang) {
   const { t } = lang;
-  const sections = ['s1', 's2', 's3', 's4', 's5', 's6', 's10', 's7', 's8', 's9'].map((s) => `
+  const sections = ['s1', 's2', 's11', 's12', 's3', 's4', 's5', 's13', 's6', 's10', 's7', 's8', 's9'].map((s) => `
       <section>
         <h2>${t[`privacy.${s}.h2`]}</h2>
 ${['p', 'p1', 'p2', 'p3'].map((p) => t[`privacy.${s}.${p}`]).filter(Boolean).map((p) => `        <p>${p.replace('href="contact.html"', `href="${url(lang, 'contact')}"`)}</p>`).join('\n')}

@@ -61,33 +61,48 @@
     <article class="policy wrap">
       <header>
         <h1>Política de privacidad</h1>
-        <p class="lead">La versión corta: Levi Recorder no recopila tus datos, no sube tu audio y no sabe quién eres. La versión larga está a continuación, y tratamos de mantenerla legible.</p>
+        <p class="lead">La versión corta: Levi Recorder no recopila tus datos, no nos envía tu audio y no sabe quién eres. La versión larga está a continuación, y tratamos de mantenerla legible.</p>
         <p class="note">Última actualización — Diciembre de 2026</p>
       </header>
       <section>
         <h2>Por qué esta política es más corta que la mayoría</h2>
-        <p>La mayoría de las apps necesitan una política de privacidad larga porque hacen muchas cosas en segundo plano — recopilan analíticas, sincronizan tus datos con un servidor, construyen un perfil, ejecutan telemetría. Levi Recorder no hace nada de eso. Es una app nativa para Mac que graba audio de tu micrófono y tu sistema, guarda los archivos localmente en tu equipo y, opcionalmente, los transcribe usando modelos que se ejecutan completamente en tu dispositivo. No hay cuenta que iniciar, no hay panel al que acceder, no hay un backend que conozca tu nombre o correo. Eso no es un argumento de marketing — así es como funciona la app.</p>
+        <p>La mayoría de las apps necesitan una política de privacidad larga porque hacen muchas cosas en segundo plano — recopilan analíticas, sincronizan tus datos con un servidor propio, construyen un perfil, ejecutan telemetría. Levi Recorder no hace nada de eso. Es una app nativa para Mac y iPhone que graba tus conversaciones, guarda los archivos en tu dispositivo y, opcionalmente, los transcribe usando modelos que se ejecutan completamente en tu dispositivo. No hay cuenta que iniciar, no hay panel al que acceder, no hay un backend que conozca tu nombre o correo. Eso no es un argumento de marketing — así es como funciona la app.</p>
         <p>Por eso, esta política trata principalmente de confirmar lo que <em>no</em> hacemos, con algunas notas honestas sobre los pocos momentos en que la app sí usa la red.</p>
       </section>
       <section>
-        <h2>Tus grabaciones y transcripciones</h2>
+        <h2>Tus grabaciones y transcripciones en el Mac</h2>
         <p>Cuando Levi graba una reunión, captura la entrada de tu micrófono y el audio que sale de tu Mac — el otro lado de la llamada, música, sonidos del sistema, lo que sea que esté reproduciendo. Esas dos fuentes se mezclan y se guardan como un archivo de audio compacto en una carpeta que tú eliges en tu propio equipo. Si tienes la transcripción activada, Levi genera una transcripción en texto plano junto al audio, también guardada localmente en la misma carpeta.</p>
-        <p>Levi no sube este audio. No existe un servidor nuestro que lo procese. No se envía a ningún lugar para transcribirse. El proceso de grabación ocurre completamente en tu Mac, desde el momento en que comienzas hasta que el archivo final llega a tu carpeta. Puedes verificarlo revisando tu monitor de red — Levi no hace conexiones salientes durante la grabación ni la transcripción. Si otro servicio sincroniza la carpeta que elijas, como iCloud Drive, ese servicio hace su propia copia.</p>
+        <p>Levi no nos envía este audio. No existe un servidor nuestro que lo procese. No se envía a ningún lugar para transcribirse. El proceso de grabación ocurre completamente en tu Mac, desde el momento en que comienzas hasta que el archivo final llega a tu carpeta. Salvo que actives las copias para el iPhone que se describen más abajo, Levi nunca envía tus grabaciones ni tus transcripciones por la red. Si otro servicio sincroniza la carpeta que elijas, como iCloud Drive, ese servicio hace su propia copia.</p>
       </section>
       <section>
-        <h2>El único momento en que usamos la red</h2>
-        <p>La función de transcripción de Levi usa modelos de aprendizaje automático que se ejecutan en el dispositivo. Estos modelos no están incluidos en la app — son archivos grandes que harían que la descarga inicial desde el App Store fuera muy lenta. En cambio, la primera vez que activas la transcripción, Levi descarga los modelos directamente a tu Mac y los guarda en caché de forma local. Después de eso, todo funciona sin conexión.</p>
-        <p>Durante esa descarga del modelo, tu dispositivo se conecta a un servidor de distribución de contenido para obtener los archivos. No se envía ninguna información de identificación personal en esa solicitud — es una descarga de archivos estándar, igual que cualquier actualización de software. Una vez que los modelos están en tu equipo, eso es todo. Levi no se comunica con servidores, no busca actualizaciones en segundo plano y no envía ningún dato de uso a ningún lado.</p>
+        <h2>Tus grabaciones en el iPhone</h2>
+        <p>Levi para iPhone graba conversaciones en persona. Usa solo el micrófono, y solo después de que tocas Grabar. No graba llamadas telefónicas ni videollamadas. Mientras graba, también con la pantalla bloqueada, iOS muestra que el micrófono está en uso.</p>
+        <p>El audio, la transcripción, los nombres y tus notas se quedan en la app, en ese iPhone. Levi no los copia al Mac ni a iCloud. Si haces copias de seguridad del iPhone, la copia los incluye. El texto sale de la app solo cuando eliges compartirlo.</p>
+      </section>
+      <section>
+        <h2>Tus reuniones del Mac en el iPhone</h2>
+        <p>Esto está desactivado hasta que activas iPhone en los ajustes de Levi para Mac, a partir de la versión 2.2. Entonces Levi copia las reuniones de tu carpeta en el área privada de tu propia cuenta de iCloud, para que tu iPhone pueda mostrarlas: título, fecha, duración, nombres, transcripción y diapositivas. El audio va solo si también activas Incluir audio.</p>
+        <p>Esa área pertenece a tu cuenta de Apple y usa tu espacio de iCloud. Nosotros no tenemos acceso a ella. Cuando borras una reunión en Levi en el Mac, también se borra su copia, y cuando desactivas la función, Levi pregunta si quieres conservar o eliminar las copias.</p>
+      </section>
+      <section>
+        <h2>Cuándo usa la red la app</h2>
+        <p>La función de transcripción de Levi usa modelos de aprendizaje automático que se ejecutan en el dispositivo. Estos modelos no están incluidos en la app — son archivos grandes que harían que la descarga inicial desde el App Store fuera muy lenta. En cambio, la primera vez que usas la transcripción, Levi descarga los modelos en tu dispositivo y los guarda ahí. En el iPhone pregunta antes, porque ocupan unos 740 MB. Un modelo adicional, pequeño, puede llegar después, la primera vez que una conversación tenga muchas voces. Con los modelos en su sitio, la transcripción funciona sin conexión.</p>
+        <p>Los modelos vienen de Hugging Face, una biblioteca pública de modelos. La solicitud no lleva nada de tus reuniones, pero, como cualquier servidor web, el suyo recibe tu dirección IP. Aparte de eso, Levi usa la red solo para lo que describe esta política: las copias para el iPhone, si las activas, y la compra en el App Store. No busca actualizaciones en segundo plano y no envía datos de uso a ningún lado.</p>
       </section>
       <section>
         <h2>Compras y el App Store</h2>
-        <p>Levi Recorder es gratis y se distribuye en la App Store de Apple. No hay nada que comprar en la app para Mac. Si compraste Levi Pro en el pasado, Apple gestionó ese pago y nosotros nunca vimos tu tarjeta ni tu dirección. El soporte de Apple es el lugar adecuado para preguntar por ese cobro.</p>
+        <p>Levi para Mac es gratis y no tiene nada que comprar. Levi para iPhone tiene una prueba de 7 días, que nunca cobra por sí sola, y después una compra única. Apple gestiona la prueba y el pago, y nosotros nunca vemos tu nombre, tu tarjeta ni tu dirección: la app solo sabe por el App Store si tienes acceso. Si compraste Levi Pro en el Mac en el pasado, esa compra también desbloquea la app para iPhone. El soporte de Apple es el lugar adecuado para preguntar por un cobro.</p>
+        <p>Apple también nos da totales, como descargas y ventas, que no identifican a nadie. Si elegiste en los ajustes de tu dispositivo compartir análisis con los desarrolladores de apps, esos totales incluyen el uso y los fallos.</p>
       </section>
       <section>
         <h2>Permisos de macOS</h2>
         <p>Para hacer su trabajo, Levi Recorder solicita a macOS algunos permisos. Necesita acceso a tu micrófono para capturar tu voz, y necesita permiso para escuchar el audio del sistema para capturar el otro lado de una llamada. Ambos son permisos estándar de privacidad de macOS — verás un diálogo la primera vez que Levi necesite cada uno, y puedes revocarlos en cualquier momento desde Configuración del Sistema. Levi también solicita acceso a la carpeta que elijas como destino de tus grabaciones, y recuerda esa elección usando un marcador con ámbito de seguridad de macOS para no tener que pedírtelo de nuevo.</p>
         <p>Estos permisos existen completamente en tu dispositivo. Concederlos no nos da acceso a tu micrófono ni a tus archivos — le da acceso a la app, que permanece en un entorno de pruebas en tu Mac.</p>
         <p>Dos permisos son opcionales. Grabación de pantalla se usa solo si activas la captura de diapositivas: mientras se graba una reunión, Levi guarda imágenes de la ventana de la reunión cuando cambia la diapositiva, en la carpeta de esa reunión. Calendario se usa solo si pides que Levi nombre las reuniones según tus eventos, y se lee en tu Mac. Si usas la app Tomas y eliges en ella un tablero para Levi, Levi le entrega el texto, las diapositivas y los datos de la reunión, en el mismo Mac, nunca el audio.</p>
+      </section>
+      <section>
+        <h2>Agentes de IA en tu Mac</h2>
+        <p>A partir de la versión 2.2, Levi para Mac puede dejar que un agente de IA del mismo Mac consulte tus reuniones. No se prepara nada hasta que copias las instrucciones en los ajustes de Levi. Desde ese momento, Levi mantiene en el Mac una copia de los títulos, las fechas, los nombres, el texto y las diapositivas para que los agentes la lean, nunca el audio. Levi no envía nada, pero el agente que conectas puede enviar lo que lee a su proveedor, según la política de ese proveedor. Desactivar la opción borra la copia.</p>
       </section>
       <section>
         <h2>Sin analíticas, sin informes de errores, sin rastreo</h2>
